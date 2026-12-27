@@ -1,0 +1,33 @@
+# Build outputs & caches
+build/
+.gradle/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+app/build/
+app/.dart_tool/
+
+# Android / signing secrets (NEVER commit)
+*.jks
+*.keystore
+key.properties
+local.properties
+*.apk
+*.aab
+*.ap_
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Native & temporary outputs
+native/out/
+runtime/.cache/
+dist/
+*.log
