@@ -95,6 +95,9 @@ jobs:
           mkdir -p dist
           raw_apk=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
           test -f "$raw_apk"
+          echo "Packaged APK: $raw_apk"
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
+          "$APKSIGNER" verify --print-certs "$raw_apk"
           safe_ref="${GITHUB_REF_NAME//\//-}"
           versioned="soul-mobile-${safe_ref}-arm64.apk"
           cp "$raw_apk" "dist/$versioned"

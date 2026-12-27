@@ -100,7 +100,7 @@ android {
             dimension = "store"
             applicationId = editionId("github")
             minSdk = editionMinSdk("github")
-            signingConfig = signingConfigs.findByName("release")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         create("fdroid") {
             dimension = "store"
