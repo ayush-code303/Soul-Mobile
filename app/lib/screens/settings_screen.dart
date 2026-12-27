@@ -19,7 +19,7 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> {
+class _SettingsScreenState extends State<SettingsScreen> with WidgetsBindingObserver {
   late SoulSystemStatus _status;
   late TextEditingController _baseUrlCtrl;
   late TextEditingController _modelCtrl;
@@ -28,6 +28,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _status = widget.status;
     _baseUrlCtrl = TextEditingController(text: widget.apiConfig.baseUrl);
     _modelCtrl = TextEditingController(text: widget.apiConfig.model);
@@ -36,10 +37,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _baseUrlCtrl.dispose();
     _modelCtrl.dispose();
     _apiKeyCtrl.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _reload();
+    }
   }
 
   Future<void> _reload() async {

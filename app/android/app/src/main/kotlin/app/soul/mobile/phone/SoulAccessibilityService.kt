@@ -144,8 +144,10 @@ class SoulAccessibilityService : AccessibilityService() {
             val viewId = node.viewIdResourceName.orEmpty()
             val cls = node.className?.toString().orEmpty()
             val isSecret = SoulSafetyRules.isSecretField(hint, desc.ifBlank { txt }, viewId, node.isPassword)
-            val interesting = node.isClickable || node.isEditable || node.isScrollable ||
-                txt.isNotEmpty() || desc.isNotEmpty()
+            val interesting = node.isVisibleToUser && (
+                node.isClickable || node.isEditable || node.isScrollable ||
+                    txt.isNotEmpty() || desc.isNotEmpty()
+                )
             if (interesting && bounds.width() > 0 && bounds.height() > 0) {
                 out.add(
                     SoulScreenNode(

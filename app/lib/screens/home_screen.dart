@@ -152,6 +152,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
 
     if (!mounted) return;
+    if (_cancelled) {
+      setState(() {
+        _running = false;
+        _pendingApproval = null;
+        _liveSteps.clear();
+      });
+      return;
+    }
     setState(() {
       _running = false;
       _pendingApproval = null;

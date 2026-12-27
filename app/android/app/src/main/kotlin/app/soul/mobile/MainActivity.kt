@@ -27,7 +27,9 @@ class MainActivity : FlutterActivity() {
         val aChannel = MethodChannel(messenger, "soul/agent")
         agentChannel = aChannel
 
-        val server = SoulMcpServer(
+        val server = mcpServer
+        server?.stop()
+        val newServer = SoulMcpServer(
             context = applicationContext,
             requestApproval = { id, summary, detail ->
                 mainHandler.post {
@@ -48,11 +50,11 @@ class MainActivity : FlutterActivity() {
                 }
             },
         )
-        server.start()
-        mcpServer = server
+        Thread({ runCatching { newServer.start() } }, "soul-mcp-start").start()
+        mcpServer = newServer
 
         SoulAccessibilityService.onEmergencyStop = { reason ->
-            server.resolveAllPending(false)
+            newServer.resolveAllPending(false)
             mainHandler.post {
                 SoulFloatingBubbleService.setMood("idle")
                 aChannel.invokeMethod("onEmergencyStop", mapOf("reason" to reason))
@@ -63,18 +65,18 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "getMcpInfo" -> result.success(
                     mapOf(
-                        "running" to server.isRunning,
-                        "endpoint" to server.endpointUrl,
-                        "token" to server.token,
+                        "running" to newServer.isRunning,
+                        "endpoint" to newServer.endpointUrl,
+                        "token" to newServer.token,
                     ),
                 )
                 "resolveApproval" -> {
                     val id = call.argument<String>("id").orEmpty()
                     val approved = call.argument<Boolean>("approved") ?: false
-                    result.success(server.resolveApproval(id, approved))
+                    result.success(newServer.resolveApproval(id, approved))
                 }
                 "emergencyStop" -> {
-                    server.resolveAllPending(false)
+                    newServer.resolveAllPending(false)
                     SoulFloatingBubbleService.setMood("idle")
                     result.success(true)
                 }

@@ -9,7 +9,9 @@ import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.provider.Settings
 import android.util.TypedValue
 import android.view.Gravity
@@ -29,11 +31,13 @@ import kotlin.math.abs
  * and pulses its halo color to mirror live agent mood.
  */
 class SoulFloatingBubbleService : Service() {
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var windowManager: WindowManager? = null
     private var rootView: FrameLayout? = null
     private var haloDrawable: GradientDrawable? = null
     private var params: WindowManager.LayoutParams? = null
     private var pulseAnimator: ValueAnimator? = null
+    private var snapAnimator: ValueAnimator? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -107,6 +111,7 @@ class SoulFloatingBubbleService : Service() {
         container.setOnTouchListener { v: View, event: MotionEvent ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
+                    snapAnimator?.cancel()
                     startX = lp.x
                     startY = lp.y
                     touchX = event.rawX
@@ -134,7 +139,9 @@ class SoulFloatingBubbleService : Service() {
                         stopSelf()
                     } else if (!moved) {
                         val open = Intent(this, MainActivity::class.java).apply {
-                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                                Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                                Intent.FLAG_ACTIVITY_CLEAR_TOP
                         }
                         startActivity(open)
                     } else {
@@ -172,7 +179,8 @@ class SoulFloatingBubbleService : Service() {
         } else {
             (screenW - lp.width - margin).coerceAtLeast(margin)
         }
-        ValueAnimator.ofInt(lp.x, targetX).apply {
+        snapAnimator?.cancel()
+        snapAnimator = ValueAnimator.ofInt(lp.x, targetX).apply {
             duration = 260L
             interpolator = OvershootInterpolator(0.9f)
             addUpdateListener { anim ->
@@ -200,7 +208,9 @@ class SoulFloatingBubbleService : Service() {
 
     fun updateMood(mood: String) {
         currentMood = mood
-        haloDrawable?.setStroke(dp(3), moodColor(mood))
+        mainHandler.post {
+            haloDrawable?.setStroke(dp(3), moodColor(mood))
+        }
     }
 
     private fun moodColor(mood: String): Int = when (mood) {
@@ -217,6 +227,8 @@ class SoulFloatingBubbleService : Service() {
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics).toInt()
 
     override fun onDestroy() {
+        snapAnimator?.cancel()
+        snapAnimator = null
         pulseAnimator?.cancel()
         pulseAnimator = null
         rootView?.let { runCatching { windowManager?.removeView(it) } }

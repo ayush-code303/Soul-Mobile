@@ -6,8 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.BufferedReader
-import java.io.InputStreamReader
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import java.io.OutputStream
 import java.net.InetAddress
 import java.net.ServerSocket
@@ -211,7 +211,7 @@ class SoulMcpServer(
                     val svc = SoulAccessibilityService.instance
                         ?: return Pair("Accessibility service is not connected.", true)
                     val snap = svc.captureSnapshot()
-                    if (snap != null && SoulSafetyRules.isDeniedPackage(snap.packageName)) {
+                    if (snap != null && (SoulSafetyRules.isDeniedPackage(snap.packageName) || SoulSafetyRules.isSystemPackage(snap.packageName))) {
                         return Pair("BLOCKED: ${snap.packageName} is protected.", true)
                     }
                     if (snap != null && SoulSafetyRules.requiresEveryWriteConfirm(snap.packageName)) {
@@ -315,17 +315,23 @@ class SoulMcpServer(
         pendingDecisions[id] = Pair(latch, approved)
         onToolEvent("approval", summary, "needs_approval")
         requestApproval(id, summary, detail)
-        latch.await(90, TimeUnit.SECONDS)
-        pendingDecisions.remove(id)
+        try {
+            latch.await(90, TimeUnit.SECONDS)
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+            approved.set(false)
+        } finally {
+            pendingDecisions.remove(id)
+        }
         return approved.get()
     }
 
     private fun handleClient(socket: Socket) {
         socket.use { s ->
             s.soTimeout = 15_000
-            val reader = BufferedReader(InputStreamReader(s.getInputStream(), Charsets.UTF_8))
+            val input = s.getInputStream()
             val out = s.getOutputStream()
-            val requestLine = reader.readLine() ?: return
+            val requestLine = readAsciiLine(input) ?: return
             val parts = requestLine.split(' ')
             if (parts.size < 2) return
             val method = parts[0]
@@ -334,7 +340,7 @@ class SoulMcpServer(
             var contentLength = 0
             var authHeader = ""
             while (true) {
-                val line = reader.readLine() ?: break
+                val line = readAsciiLine(input) ?: break
                 if (line.isEmpty()) break
                 val idx = line.indexOf(':')
                 if (idx > 0) {
@@ -360,26 +366,50 @@ class SoulMcpServer(
                 return
             }
 
-            val bodyChars = CharArray(contentLength.coerceIn(0, 1_048_576))
-            var read = 0
-            while (read < bodyChars.size) {
-                val n = reader.read(bodyChars, read, bodyChars.size - read)
-                if (n <= 0) break
-                read += n
-            }
-            val body = String(bodyChars, 0, read)
+            val bodyBytes = readExactBytes(input, contentLength.coerceIn(0, 1_048_576))
+            val body = String(bodyBytes, Charsets.UTF_8)
             val reply = handleJsonRpc(body)
-            writeHttp(out, 200, reply)
+            if (reply == null) {
+                writeHttp(out, 204, "")
+            } else {
+                writeHttp(out, 200, reply)
+            }
         }
     }
 
-    private fun handleJsonRpc(body: String): String {
+    private fun readAsciiLine(input: InputStream): String? {
+        val buf = ByteArrayOutputStream()
+        var sawAny = false
+        while (true) {
+            val b = input.read()
+            if (b == -1) return if (sawAny) buf.toString("UTF-8") else null
+            sawAny = true
+            if (b == '\n'.code) break
+            if (b != '\r'.code) buf.write(b)
+            if (buf.size() > 16_384) break
+        }
+        return buf.toString("UTF-8")
+    }
+
+    private fun readExactBytes(input: InputStream, length: Int): ByteArray {
+        val out = ByteArray(length)
+        var offset = 0
+        while (offset < length) {
+            val n = input.read(out, offset, length - offset)
+            if (n <= 0) break
+            offset += n
+        }
+        return if (offset == length) out else out.copyOf(offset)
+    }
+
+    private fun handleJsonRpc(body: String): String? {
         val req = try {
             JSONObject(body)
         } catch (_: Exception) {
             return rpcError(JSONObject.NULL, -32700, "Parse error")
         }
-        val id = if (req.has("id")) req.get("id") else JSONObject.NULL
+        if (!req.has("id")) return null
+        val id = req.get("id")
         val method = req.optString("method")
         val params = req.optJSONObject("params") ?: JSONObject()
 
@@ -422,6 +452,7 @@ class SoulMcpServer(
         val bytes = json.toByteArray(Charsets.UTF_8)
         val reason = when (status) {
             200 -> "OK"
+            204 -> "No Content"
             401 -> "Unauthorized"
             404 -> "Not Found"
             else -> "Error"
