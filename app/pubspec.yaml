@@ -1,7 +1,7 @@
 name: soul_mobile
-description: "Soul Mobile — AI mobile automation assistant with animated companion, Accessibility control, and multi-provider agents."
+description: "Soul Mobile — AI mobile automation assistant with animated floating companion, Accessibility control, background mode, and multi-provider agents."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -18,4 +18,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/brand/
     - assets/companion/soul-whale/
