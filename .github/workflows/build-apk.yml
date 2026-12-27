@@ -13,7 +13,7 @@ on:
         default: false
         type: boolean
       release_tag:
-        description: Release tag (e.g. v0.2.1; required if publish_release is true)
+        description: Release tag (e.g. v1.0.0; required if publish_release is true)
         required: false
         default: ""
         type: string
@@ -25,13 +25,14 @@ jobs:
   build-apk:
     name: Build Soul Mobile arm64 APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          submodules: true
+          persist-credentials: false
 
       - name: Setup Java 21
         uses: actions/setup-java@v5
@@ -39,90 +40,64 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Bootstrap Android Gradle wrapper for CI
-        working-directory: app
+      - name: Fetch pinned native C sources (proot & libandroid-shmem)
         run: |
           set -euo pipefail
-          tmp="$(mktemp -d)"
-          # Generate a version-matched Android Gradle skeleton in a temp directory
-          # so tracked kotlin/, res/, AndroidManifest.xml, lib/, and test/ are never overwritten.
-          flutter create --platforms android --org app.soul --project-name soul_mobile "$tmp/skel"
-          mkdir -p "$tmp/saved_main"
-          cp -r android/app/src/main/kotlin "$tmp/saved_main/kotlin"
-          cp -r android/app/src/main/res "$tmp/saved_main/res"
-          cp android/app/src/main/AndroidManifest.xml "$tmp/saved_main/AndroidManifest.xml"
-          rm -rf android
-          cp -r "$tmp/skel/android" android
-          rm -rf android/app/src/main/kotlin
-          cp -r "$tmp/saved_main/kotlin" android/app/src/main/kotlin
-          cp -r "$tmp/saved_main/res/." android/app/src/main/res/
-          cp "$tmp/saved_main/AndroidManifest.xml" android/app/src/main/AndroidManifest.xml
-          rm -rf "$tmp"
+          rm -rf third_party/proot third_party/libandroid-shmem
+          git clone --depth 1 --branch v5.1.107.102 https://github.com/termux/proot.git third_party/proot
+          git clone --depth 1 --branch v0.7 https://github.com/termux/libandroid-shmem.git third_party/libandroid-shmem
 
-          if [ -f android/app/build.gradle.kts ]; then
-            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/' android/app/build.gradle.kts
-            sed -i 's/applicationId = "app.soul.soul_mobile"/applicationId = "app.soul.mobile"/' android/app/build.gradle.kts
-            sed -i 's/namespace = "app.soul.soul_mobile"/namespace = "app.soul.mobile"/' android/app/build.gradle.kts
-          elif [ -f android/app/build.gradle ]; then
-            sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/' android/app/build.gradle
-            sed -i 's/applicationId = "app.soul.soul_mobile"/applicationId = "app.soul.mobile"/' android/app/build.gradle
-            sed -i 's/namespace = "app.soul.soul_mobile"/namespace = "app.soul.mobile"/' android/app/build.gradle
-          fi
+      - name: Build native libraries (proot, talloc, shmem, pty, stt, clshim)
+        env:
+          NDK_VERSION: 27.2.12479018
+        run: |
+          set -euo pipefail
+          chmod +x gradlew build.sh native/build.sh tools/engine_for_gradle.sh
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" >/dev/null
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" native/build.sh
+
+      - name: Build on-phone local model engine (Qwen4 / Vulkan)
+        env:
+          NDK_VERSION: 27.2.12479018
+        run: |
+          set -euo pipefail
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" tools/engine_for_gradle.sh
 
       - name: Decode optional release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.SOUL_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.SOUL_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.SOUL_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.SOUL_KEY_PASSWORD }}
         if: env.KEYSTORE_BASE64 != ''
         run: |
           set -euo pipefail
-          store="$RUNNER_TEMP/soul-release.jks"
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$store"
-          cat > app/android/key.properties <<EOF
-          storeFile=$store
-          storePassword=$STORE_PASSWORD
-          keyAlias=$KEY_ALIAS
-          keyPassword=${KEY_PASSWORD:-$STORE_PASSWORD}
-          EOF
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
-      - name: Install Dart dependencies
-        working-directory: app
-        run: flutter pub get
+      - name: Build Soul Mobile release APK (github flavor)
+        env:
+          BUDDY_KEYSTORE_PASSWORD: ${{ secrets.SOUL_KEYSTORE_PASSWORD }}
+          BUDDY_KEY_ALIAS: ${{ secrets.SOUL_KEY_ALIAS }}
+          BUDDY_KEY_PASSWORD: ${{ secrets.SOUL_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleGithubRelease
 
-      - name: Analyze Dart code
-        working-directory: app
-        run: flutter analyze
-
-      - name: Run widget tests
-        working-directory: app
-        run: flutter test
-
-      - name: Build arm64-v8a APK
-        working-directory: app
-        run: flutter build apk --release --target-platform android-arm64
-
-      - name: Cleanup temporary signing files
+      - name: Remove temporary signing key
         if: always()
-        run: rm -f "$RUNNER_TEMP/soul-release.jks" app/android/key.properties
+        run: rm -f "$RUNNER_TEMP/release.jks"
 
       - name: Package APK & checksum
         run: |
           set -euo pipefail
           mkdir -p dist
+          raw_apk=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
+          test -f "$raw_apk"
           safe_ref="${GITHUB_REF_NAME//\//-}"
-          apk_name="soul-mobile-${safe_ref}-arm64.apk"
-          cp app/build/app/outputs/flutter-apk/app-release.apk "dist/$apk_name"
-          # Fixed asset name so releases/latest/download/soul-mobile.apk always points to the latest release
-          cp app/build/app/outputs/flutter-apk/app-release.apk "dist/soul-mobile.apk"
-          (cd dist && sha256sum "$apk_name" "soul-mobile.apk" > SHA256SUMS)
+          versioned="soul-mobile-${safe_ref}-arm64.apk"
+          cp "$raw_apk" "dist/$versioned"
+          # Fixed filename so releases/latest/download/soul-mobile.apk always resolves to the newest release
+          cp "$raw_apk" "dist/soul-mobile.apk"
+          (cd dist && sha256sum "$versioned" "soul-mobile.apk" > SHA256SUMS)
           ls -lh dist
           cat dist/SHA256SUMS
 
