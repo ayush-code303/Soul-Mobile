@@ -56,7 +56,10 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew build.sh native/build.sh tools/engine_for_gradle.sh
+          sed -i 's/\r$//' gradlew build.sh native/build.sh tools/engine_for_gradle.sh
+          set +o pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" >/dev/null
+          set -o pipefail
           ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" native/build.sh
 
       - name: Build on-phone local model engine (Qwen4 / Vulkan)
