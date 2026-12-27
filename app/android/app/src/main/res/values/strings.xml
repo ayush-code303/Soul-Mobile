@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">Soul</string>
-    <string name="soul_accessibility_description">Lets Soul read the active screen and perform taps, typing, and scrolling when you ask, with approval prompts before sensitive actions.</string>
-</resources>
