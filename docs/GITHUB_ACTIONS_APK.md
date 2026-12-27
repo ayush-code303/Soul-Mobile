@@ -53,8 +53,16 @@ Base64-encode it on Windows PowerShell:
 
 ## Downloading & Installing Your APK
 
+### Auto-Download Latest Release (Recommended)
+- Direct download URL: `https://github.com/ayush-code303/Soul-Mobile/releases/latest/download/soul-mobile.apk`
+- Every `v*` git tag (e.g. `v0.2.0`) automatically attaches:
+  - `soul-mobile.apk` *(fixed name for auto-downloaders)*
+  - `soul-mobile-<tag>-arm64.apk` *(versioned archive)*
+  - `SHA256SUMS`
+
+### Actions Artifacts (Every Push)
 1. Open the **Soul-Mobile** repository on GitHub.
 2. Go to the **Actions** tab and open the latest **Build APK** run.
 3. Under **Artifacts**, download `soul-mobile-arm64-apk`.
-4. Extract and install the `.apk` on your Android device (Android 8.0+, `arm64-v8a` recommended).
+4. Extract and install the `.apk` on your Android device (Android 8.0+, `arm64-v8a`).
 5. On Android 13+, to enable Accessibility for a sideloaded app: open **App info → ⋮ → Allow restricted settings**, then enable **Soul** in **Accessibility settings**.

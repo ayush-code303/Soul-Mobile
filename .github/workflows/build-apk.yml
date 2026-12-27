@@ -6,6 +6,17 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish APK to GitHub Releases
+        required: false
+        default: false
+        type: boolean
+      release_tag:
+        description: Release tag (e.g. v0.2.1; required if publish_release is true)
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -23,7 +34,7 @@ jobs:
           submodules: true
 
       - name: Setup Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -106,9 +117,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          apk_name="soul-mobile-${GITHUB_REF_NAME//\//-}-arm64.apk"
+          safe_ref="${GITHUB_REF_NAME//\//-}"
+          apk_name="soul-mobile-${safe_ref}-arm64.apk"
           cp app/build/app/outputs/flutter-apk/app-release.apk "dist/$apk_name"
-          (cd dist && sha256sum "$apk_name" > SHA256SUMS)
+          # Fixed asset name so releases/latest/download/soul-mobile.apk always points to the latest release
+          cp app/build/app/outputs/flutter-apk/app-release.apk "dist/soul-mobile.apk"
+          (cd dist && sha256sum "$apk_name" "soul-mobile.apk" > SHA256SUMS)
           ls -lh dist
           cat dist/SHA256SUMS
 
@@ -118,12 +132,18 @@ jobs:
           name: soul-mobile-arm64-apk
           path: dist/*
 
-      - name: Publish GitHub Release on tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true && inputs.release_tag != '')
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "Soul Mobile ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            --clobber || gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* \
+              --title "Soul Mobile $TAG" \
+              --latest \
+              --generate-notes
+          fi
