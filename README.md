@@ -1,49 +1,46 @@
-# Soul Mobile (Soul)
+# Soul Mobile
 
-> **Status:** Planning Phase — Architecture, integration roadmap, and CI APK build plan complete. Implementation has not started yet.
+**Soul** is an open-source Android AI mobile automation assistant with an expressive animated companion, on-screen Accessibility control, background execution, and multi-provider agent support.
 
-**Soul** is a unified Android AI mobile automation assistant combining the strengths of two open-source agent repositories:
+> **Status:** Early Development (Phase 1) — Project foundation, architecture, and cloud APK build pipeline in progress.
 
-- **[Buddy Android](../buddy-android-main)** *(Apache-2.0)* — Native Android Java agent runtime with embedded Alpine Linux (`proot`), local MCP phone-control server (`127.0.0.1`), multi-provider CLI runners (**Antigravity CLI**, Claude Code, Codex, OpenCode, Grok Build, GitHub Copilot CLI, Pi, Mistral Vibe, Muse Code, Hermes), Background Mode (hidden virtual display via Wireless debugging), Teams, Routines, Voice, and local on-device models.
-- **[DSH Go](../dsh-Go-main)** *(AGPL-3.0)* — Cross-platform Flutter/Kotlin assistant client featuring **animated companion figures/pets** (floating home-screen overlay + Live2D Companion Room), polished chat UI with collapsible tool steps, OEM-aware Background Running guides, Shizuku/ADB + Accessibility phone control, custom themes, Voice/VAD (`sherpa_onnx` + `silero_vad`), Plugin Market, and remote host control.
+## Key Features
 
-## Planned Core Capabilities
-
-| Capability | Source Reuse | Notes |
-| --- | --- | --- |
-| **Chat & Steering UI** | DSH Go (`app/lib/`) + Buddy (`ChatActivity`, `ChatCards`) | Collapsible tool-call steps, queued messages, approval cards before sensitive actions (Send / Pay / Delete) |
-| **Animated Soul Figure / Pets** | DSH Go (`app/lib/pets/`, `app/android/.../pet/`, `app/lib/companion/`) | Reactive animated character (idle, thinking, working, needs-approval, sleeping) inside chat and as a floating home-screen overlay |
-| **Accessibility & On-Screen Control** | Buddy (`Screen.java`, `ScreenLayer.java`, `McpLocal.java`) + DSH Go (`phone/`) | Read screen, tap, type, scroll, open apps, guided "Show me how" overlay, and mandatory approval gates for sensitive apps |
-| **Background Running** | Buddy (`BackgroundMode.java`, `CoreService.java`) + DSH Go (`CompanionAlwaysOnService.kt`) | Hidden virtual display (Wireless debugging / Shizuku), persistent foreground service, OEM battery optimization shortcuts |
-| **Antigravity & Multi-Provider AI** | Buddy (`linux/buddy-agy`, `linux/buddy-run`, `Providers.java`) + DSH Go providers | Support Google Antigravity CLI, Claude Code, Codex, OpenCode, Grok, Copilot, Pi, Ollama/LM Studio, and OpenAI-compatible APIs |
-| **Voice & Live Interaction** | DSH Go (`sherpa_onnx`, `silero_vad.onnx`, `voice/`) + Buddy (`Voice.java`) | On-device VAD, dictation, spoken replies |
-| **Teams, Routines & MCP** | Buddy (`Team.java`, `McpServer.java`, `DueTasks.java`) + DSH Go (`plugins/`) | Multi-agent workflows, reusable task routines, custom MCP server management |
-| **Cloud APK Builds (No Android Studio)** | GitHub Actions workflow | Automated `arm64-v8a` APK builds with optional release signing via repository secrets |
+- **Conversational Agent Chat** — Clean mobile chat UI with collapsible tool-call steps, message steering while the agent is working, and explicit approval cards before sensitive actions (Send, Post, Buy, Delete).
+- **Animated Soul Figure & Floating Overlay** — Reactive companion character that visually reflects agent states (`idle`, `thinking`, `working`, `needs_approval`, `sleeping`) both inside the app and as a floating overlay across Android.
+- **Accessibility & On-Screen Control** — Native Android `AccessibilityService` to read on-screen UI trees, tap, type, scroll, and launch apps, protected by mandatory confirmation rules and an instant Stop control.
+- **Background Execution** — Persistent foreground service, OEM battery-optimization guidance, and optional hidden virtual display mode so tasks keep running without taking over your screen.
+- **Antigravity & Multi-Provider AI** — Designed to run with Google Antigravity CLI, Claude Code, Codex, OpenCode, Grok, GitHub Copilot, Pi, local models (Ollama / LM Studio), and OpenAI-compatible APIs.
+- **Voice & Hands-Free Mode** — On-device voice activity detection (VAD), dictation, and optional spoken replies.
+- **Teams, Routines & MCP** — Local `127.0.0.1` MCP tool server (token-protected), reusable task routines, and multi-agent team workflows.
+- **Cloud APK Builds** — Automated GitHub Actions workflow compiles installable `arm64-v8a` APKs without requiring Android Studio locally.
 
 ## Documentation
 
-- **[Architecture & Repository Analysis](docs/ARCHITECTURE.md)** — Deep dive into both source codebases, recommended merge strategy, component mapping, SDK reconciliation, and licensing notes.
-- **[Implementation Plan](docs/IMPLEMENTATION_PLAN.md)** — Phased execution roadmap with concrete migration steps, risks, and verification criteria.
-- **[GitHub Actions APK Build Guide](docs/GITHUB_ACTIONS_APK.md)** — How Soul Mobile builds APKs entirely in the cloud without Android Studio, including signing secrets and release flow.
+- **[Architecture](docs/ARCHITECTURE.md)** — System layers, platform channel bridge, native runtime design, and security model.
+- **[Implementation Plan](docs/IMPLEMENTATION_PLAN.md)** — Phased roadmap from initial skeleton and CI builds to full automation and release signing.
+- **[GitHub Actions APK Build Guide](docs/GITHUB_ACTIONS_APK.md)** — How to build, sign, and download APKs via GitHub Actions.
 
-## Repository Layout (Target)
+## Project Structure
 
 ```text
 Soul-Mobile/
 ├── .github/workflows/     # Automated CI & APK build workflows
-├── docs/                  # Architecture, integration plan, and build guides
-├── app/                   # Unified Flutter/Android UI (adapted from DSH Go)
-│   └── android/           # Native Kotlin/Java host combining Buddy + DSH Go services
-├── runtime/               # Embedded Linux (proot), buddy-run, buddy-agy, MCP bridge
-├── native/                # C/NDK sources (proot, talloc, libandroid-shmem, pty helper)
-└── third_party/           # Upstream native submodules and license notices
+├── docs/                  # Architecture, roadmap, and build documentation
+├── app/                   # Android/Flutter application source
+│   ├── lib/               # UI, chat, animated companion, settings, state
+│   └── android/           # Native Kotlin/Java host, Accessibility, MCP, services
+├── runtime/               # Embedded Linux runner scripts & provider bridges
+├── native/                # Native C/NDK sources (proot, shmem, pty helpers)
+└── third_party/           # Upstream native dependencies and notices
 ```
 
-## License Notice
+## Security Model
 
-This project combines code from:
+- **Local-only tool server:** Phone control tools bind strictly to `127.0.0.1` with a per-install random token.
+- **User-in-the-loop approvals:** Sensitive apps and actions (messages, payments, deletions) require explicit user approval before execution.
+- **No credential entry:** Passwords, OTPs, and payment details are always handed back to the user.
 
-- **buddy-android** — Licensed under **Apache-2.0**.
-- **dsh-go** — Licensed under **AGPL-3.0**.
+## License
 
-Because `dsh-go` is AGPL-3.0, the combined **Soul Mobile** application must comply with **AGPL-3.0** obligations (disclosing source code for the combined work and any network-accessible modifications). All third-party notices and upstream attributions will be preserved during integration.
+See [LICENSE](LICENSE) and third-party notices in the repository for licensing terms.
