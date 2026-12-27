@@ -16,12 +16,10 @@ class SoulAgentResult {
   final bool isError;
 }
 
-/**
- * Lightweight, zero-dependency OpenAI-compatible tool-calling agent client.
- * Connects user prompts directly to Soul's local 127.0.0.1 MCP phone-control server
- * so compatible cloud or local LAN models (OpenAI, DeepSeek, OpenRouter, Ollama, LM Studio)
- * can read the screen and act safely behind native approval gates.
- */
+/// Lightweight, zero-dependency OpenAI-compatible tool-calling agent client.
+/// Connects user prompts directly to Soul's local 127.0.0.1 MCP phone-control server
+/// so compatible cloud or local LAN models (OpenAI, DeepSeek, OpenRouter, Ollama, LM Studio)
+/// can read the screen and act safely behind native approval gates.
 class SoulAgentEngine {
   static const _systemPrompt =
       'You are Soul, a helpful Android mobile automation assistant. '
@@ -56,9 +54,9 @@ class SoulAgentEngine {
     final status = await SoulBridge.getSystemStatus();
     if (provider.id == 'openai_compat' && apiConfig.apiKey.trim().isEmpty) {
       onMood(SoulMood.needsApproval);
-      return SoulAgentResult(
+      return const SoulAgentResult(
         reply: 'Add your API key under **Settings → Providers & Models** (or switch to **Ollama / LM Studio** for a local server with no key).',
-        steps: const [SoulToolStep(tool: 'config', summary: 'API key missing', isError: true)],
+        steps: [SoulToolStep(tool: 'config', summary: 'API key missing', isError: true)],
         isError: true,
       );
     }
