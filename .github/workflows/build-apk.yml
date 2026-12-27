@@ -39,17 +39,21 @@ jobs:
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          # Preserve our tracked native files (MainActivity.kt, AndroidManifest.xml).
-          mkdir -p "$tmp/saved"
-          cp -r android/app/src/main/kotlin "$tmp/saved/kotlin"
-          cp android/app/src/main/AndroidManifest.xml "$tmp/saved/AndroidManifest.xml"
+          # Generate a version-matched Android Gradle skeleton in a temp directory
+          # so tracked kotlin/, res/, AndroidManifest.xml, lib/, and test/ are never overwritten.
+          flutter create --platforms android --org app.soul --project-name soul_mobile "$tmp/skel"
+          mkdir -p "$tmp/saved_main"
+          cp -r android/app/src/main/kotlin "$tmp/saved_main/kotlin"
+          cp -r android/app/src/main/res "$tmp/saved_main/res"
+          cp android/app/src/main/AndroidManifest.xml "$tmp/saved_main/AndroidManifest.xml"
           rm -rf android
-          flutter create --platforms android --org app.soul --project-name soul_mobile .
+          cp -r "$tmp/skel/android" android
           rm -rf android/app/src/main/kotlin
-          cp -r "$tmp/saved/kotlin" android/app/src/main/kotlin
-          cp "$tmp/saved/AndroidManifest.xml" android/app/src/main/AndroidManifest.xml
+          cp -r "$tmp/saved_main/kotlin" android/app/src/main/kotlin
+          cp -r "$tmp/saved_main/res/." android/app/src/main/res/
+          cp "$tmp/saved_main/AndroidManifest.xml" android/app/src/main/AndroidManifest.xml
           rm -rf "$tmp"
-          # Ensure minSdk >= 26 and clean app label
+
           if [ -f android/app/build.gradle.kts ]; then
             sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 26/' android/app/build.gradle.kts
             sed -i 's/applicationId = "app.soul.soul_mobile"/applicationId = "app.soul.mobile"/' android/app/build.gradle.kts
@@ -61,7 +65,6 @@ jobs:
           fi
 
       - name: Decode optional release keystore
-        id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.SOUL_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.SOUL_KEYSTORE_PASSWORD }}
@@ -78,7 +81,6 @@ jobs:
           keyAlias=$KEY_ALIAS
           keyPassword=${KEY_PASSWORD:-$STORE_PASSWORD}
           EOF
-          echo "signed=true" >> "$GITHUB_OUTPUT"
 
       - name: Install Dart dependencies
         working-directory: app
@@ -87,6 +89,10 @@ jobs:
       - name: Analyze Dart code
         working-directory: app
         run: flutter analyze
+
+      - name: Run widget tests
+        working-directory: app
+        run: flutter test
 
       - name: Build arm64-v8a APK
         working-directory: app
@@ -97,14 +103,12 @@ jobs:
         run: rm -f "$RUNNER_TEMP/soul-release.jks" app/android/key.properties
 
       - name: Package APK & checksum
-        id: pkg
         run: |
           set -euo pipefail
           mkdir -p dist
           apk_name="soul-mobile-${GITHUB_REF_NAME//\//-}-arm64.apk"
           cp app/build/app/outputs/flutter-apk/app-release.apk "dist/$apk_name"
           (cd dist && sha256sum "$apk_name" > SHA256SUMS)
-          echo "apk=dist/$apk_name" >> "$GITHUB_OUTPUT"
           ls -lh dist
           cat dist/SHA256SUMS
 
