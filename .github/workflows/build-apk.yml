@@ -98,6 +98,57 @@ jobs:
           echo "Packaged APK: $raw_apk"
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
           "$APKSIGNER" verify --print-certs "$raw_apk"
+          python3 - "$raw_apk" <<'PY'
+          import sys, zipfile
+          required = [
+              "assets/linux/buddy-run",
+              "assets/linux/codex-remote",
+              "assets/linux/buddy-browser",
+              "assets/linux/buddy-copilot",
+              "assets/linux/buddy-claude-notes",
+              "assets/linux/buddy-vibe",
+              "assets/linux/buddy-agy",
+              "assets/linux/buddy-hermes",
+              "assets/linux/buddy-hermes.py",
+              "assets/linux/buddy-update",
+              "assets/linux/buddy-progress",
+              "assets/linux/profile.sh",
+              "assets/linux/arecord",
+              "assets/linux/asound-cards",
+              "assets/linux/onphone-get",
+              "assets/linux/opencode-db.js",
+              "assets/linux/AGENTS.md",
+              "assets/linux/system-prompt.md",
+              "assets/linux/lite-prompt.md",
+              "assets/linux/browser-prompt.md",
+              "assets/linux/android-app/SKILL.md",
+              "assets/linux/android-app/build-apk.sh",
+              "assets/linux/android-app/setup-toolchain.sh",
+              "assets/linux/android-app/new-app.sh",
+              "assets/linux-edition/GUIDE.md",
+              "assets/third_party/README.md",
+              "assets/third_party/proot-LICENSE.txt",
+              "assets/third_party/talloc-LICENSE.txt",
+              "assets/third_party/libandroid-shmem-LICENSE.txt",
+              "assets/third_party/jlatexmath-LICENSE.txt",
+              "assets/third_party/sherpa-onnx-LICENSE.txt",
+          ]
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              names = set(z.namelist())
+              bad = []
+              for r in required:
+                  if r not in names:
+                      bad.append(f"MISSING: {r}")
+                  elif z.getinfo(r).file_size < 50:
+                      bad.append(f"TOO SMALL ({z.getinfo(r).file_size}B): {r}")
+              leaked = [n for n in names if n.startswith("assets/linux/test/")]
+              if leaked:
+                  bad.append(f"LEAKED TEST FILES: {len(leaked)}")
+              if bad:
+                  print("\n".join(bad), file=sys.stderr)
+                  sys.exit(1)
+              print(f"Verified {len(required)} required Linux/guide/license APK assets OK.")
+          PY
           safe_ref="${GITHUB_REF_NAME//\//-}"
           versioned="soul-mobile-${safe_ref}-arm64.apk"
           cp "$raw_apk" "dist/$versioned"

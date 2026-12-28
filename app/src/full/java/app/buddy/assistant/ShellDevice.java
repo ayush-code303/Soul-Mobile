@@ -81,7 +81,7 @@ final class ShellDevice {
         }
         Class<?> params = Class.forName(VDM + "VirtualDeviceParams$Builder"), manager = Class.forName(VDM + "VirtualDeviceManager");
         Object b = params.getConstructor().newInstance();
-        params.getMethod("setName", String.class).invoke(b, "Buddy");
+        params.getMethod("setName", String.class).invoke(b, "Soul");
         params.getMethod("setLockState", int.class).invoke(b, 1 /* always unlocked: works while the phone is locked */);
         // copy and paste stays shared with the phone, as on an ordinary display: Buddy pastes into web pages
         params.getMethod("setDevicePolicy", int.class, int.class).invoke(b, 4 /* the clipboard */, 1 /* custom */);

@@ -1431,8 +1431,8 @@
     <!-- Settings screen: chats left over from when Buddy ran its agents in Termux. -->
     <string name="setup_old_chats_title">Remove old Termux chats</string>
     <plurals name="setup_old_chats_body">
-        <item quantity="one">%1$d chat from before Buddy had its own Linux. Agents can\'t continue them.</item>
-        <item quantity="other">%1$d chats from before Buddy had its own Linux. Agents can\'t continue them.</item>
+        <item quantity="one">%1$d chat from before Soul had its own Linux. Agents can\'t continue them.</item>
+        <item quantity="other">%1$d chats from before Soul had its own Linux. Agents can\'t continue them.</item>
     </plurals>
     <plurals name="setup_old_chats_remove">
         <item quantity="one">Remove %1$d old chat?</item>
@@ -1510,8 +1510,8 @@
     <string name="terminal_menu">Menu</string>
     <!-- Status line under the title, lowercase. "buddy linux" is the name of Buddy's Linux: keep it. Only shown for 2 or more. -->
     <plurals name="terminal_sessions_count">
-        <item quantity="one">%1$d session · buddy linux</item>
-        <item quantity="other">%1$d sessions · buddy linux</item>
+        <item quantity="one">%1$d session · soul linux</item>
+        <item quantity="other">%1$d sessions · soul linux</item>
     </plurals>
     <!-- Status line under the title while the microphone is in use, lowercase. -->
     <string name="terminal_listening">listening · microphone on</string>
@@ -3151,8 +3151,8 @@
     <!-- While files are copied to the phone's Downloads. %1$s = file name, %2$s = how much is copied ("1.2 GB"). -->
     <string name="files_saving">Saving %1$s to Downloads… %2$s</string>
     <plurals name="files_saved_many">
-        <item quantity="one">Saved %1$d file to Downloads/Buddy.</item>
-        <item quantity="other">Saved %1$d files to Downloads/Buddy.</item>
+        <item quantity="one">Saved %1$d file to Downloads/Soul.</item>
+        <item quantity="other">Saved %1$d files to Downloads/Soul.</item>
     </plurals>
     <!-- %1$s = file name, %2$s = the system's error. -->
     <string name="files_save_failed">Couldn’t save %1$s: %2$s</string>
@@ -3354,8 +3354,8 @@
     <string name="storage_steps_info">What View steps shows, for the last 3 runs of each chat</string>
     <string name="storage_backups">Backups</string>
     <plurals name="storage_backups_count">
-        <item quantity="one">%1$d backup in Downloads/Buddy, not counted in the total</item>
-        <item quantity="other">%1$d backups in Downloads/Buddy, not counted in the total</item>
+        <item quantity="one">%1$d backup in Downloads/Soul, not counted in the total</item>
+        <item quantity="other">%1$d backups in Downloads/Soul, not counted in the total</item>
     </plurals>
     <string name="storage_backups_info">In Downloads/Soul, made on this phone</string>
     <string name="storage_backup_delete">Delete this backup?</string>

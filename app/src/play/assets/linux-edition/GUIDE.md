@@ -1,1 +1,0 @@
-../../../../../docs/GUIDE-CODE.md

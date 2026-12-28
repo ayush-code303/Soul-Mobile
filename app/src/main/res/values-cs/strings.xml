@@ -7,14 +7,14 @@
     <string name="onboarding_continue">Pokračovat</string>
     <string name="onboarding_continue_with">Pokračovat: %1$s</string>
     <string name="onboarding_stuck">Nevíte si rady?</string>
-    <string name="onboarding_welcome_title">Poznejte Buddy</string>
+    <string name="onboarding_welcome_title">Poznejte Soul</string>
     <string name="onboarding_welcome_text">Agenti, kteří za vás ovládají telefon.</string>
     <string name="onboarding_welcome_ask_title">Stačí říct, co potřebujete</string>
     <string name="onboarding_welcome_ask_text">„Napiš Samovi, že se opozdím“</string>
     <string name="onboarding_welcome_plan_title">Využijte předplatné, které máte</string>
     <string name="onboarding_welcome_plan_text">Claude, ChatGPT, Google a další, nebo začněte zdarma</string>
     <string name="onboarding_welcome_control_title">Rozhodujete vy</string>
-    <string name="onboarding_welcome_control_text">Buddy se zeptá, než něco pošle, zveřejní, koupí nebo smaže</string>
+    <string name="onboarding_welcome_control_text">Soul se zeptá, než něco pošle, zveřejní, koupí nebo smaže</string>
     <string name="onboarding_welcome_time">Zabere asi 5 minut</string>
     <string name="onboarding_get_started">Začít</string>
     <string name="onboarding_plan_title">Jaké předplatné máte?</string>
@@ -41,7 +41,7 @@
     <string name="onboarding_agents_done_title">Připraveno</string>
     <string name="onboarding_agents_done">Agent %1$s je nainstalovaný a přihlášený.</string>
     <string name="onboarding_agents_done_both">Claude Code a Codex jsou nainstalované a přihlášené.</string>
-    <string name="onboarding_agents_text">Buddy nainstaluje %1$s přímo do aplikace a vy se pak jednou přihlásíte. Termux není potřeba.</string>
+    <string name="onboarding_agents_text">Soul nainstaluje %1$s přímo do aplikace a vy se pak jednou přihlásíte. Termux není potřeba.</string>
     <string name="onboarding_agent_names_both">Claude Code a Codex</string>
     <string name="onboarding_agent_ready">připraveno · %1$s</string>
     <string name="onboarding_agent_free_models">bezplatné modely</string>
@@ -50,12 +50,12 @@
     <string name="onboarding_agent_installing">instalace…</string>
     <string name="onboarding_agent_installed">nainstalováno · nepřihlášeno</string>
     <string name="onboarding_agent_not_installed">není nainstalováno</string>
-    <string name="onboarding_agent_sign_in_claude">Přihlaste se svým účtem Claude. Otevře se prohlížeč; klepněte na Authorize a Buddy se vrátí sám.</string>
+    <string name="onboarding_agent_sign_in_claude">Přihlaste se svým účtem Claude. Otevře se prohlížeč; klepněte na Authorize a Soul se vrátí sám.</string>
     <string name="onboarding_agent_checking_opencode">Kontroluje se OpenCode…</string>
     <string name="onboarding_agent_sign_in_codex">Přihlaste se v prohlížeči svým účtem ChatGPT a pak se vraťte.</string>
-    <string name="onboarding_agent_sign_in_agy">Přihlaste se svým účtem Google. Otevře se prohlížeč; přihlaste se tam a Buddy si kód převezme sám.</string>
-    <string name="onboarding_agent_sign_in_grok">Přihlaste se svým účtem Grok. Otevře se prohlížeč; potvrďte tam kód a Buddy se vrátí sám.</string>
-    <string name="onboarding_agent_sign_in_copilot">Přihlaste se svým účtem GitHub: Buddy ukáže kód, vy ho zadáte na stránce GitHubu a Buddy přihlášení sám dokončí.</string>
+    <string name="onboarding_agent_sign_in_agy">Přihlaste se svým účtem Google. Otevře se prohlížeč; přihlaste se tam a Soul si kód převezme sám.</string>
+    <string name="onboarding_agent_sign_in_grok">Přihlaste se svým účtem Grok. Otevře se prohlížeč; potvrďte tam kód a Soul se vrátí sám.</string>
+    <string name="onboarding_agent_sign_in_copilot">Přihlaste se svým účtem GitHub: Soul ukáže kód, vy ho zadáte na stránce GitHubu a Soul přihlášení sám dokončí.</string>
     <string name="onboarding_agent_sign_in_pi">Připojte poskytovatele na vlastní obrazovce Pi: napište tam /login a vyberte své předplatné nebo klíč API.</string>
     <string name="onboarding_agent_download_claude">Jednou se stáhne asi 370 MB (Buddyho Linux a Claude Code od Anthropic).</string>
     <string name="onboarding_agent_download_opencode">Jednou se stáhne asi 300 MB (Buddyho Linux, Node.js a OpenCode). Není potřeba žádný účet.</string>
@@ -70,12 +70,12 @@
     <string name="onboarding_sign_in_grok">Přihlásit se přes Grok</string>
     <string name="onboarding_install_agent">Nainstalovat %1$s</string>
     <string name="onboarding_agents_wifi">Pokud můžete, použijte Wi-Fi. Během instalace můžete tuto obrazovku opustit.</string>
-    <string name="onboarding_stuck_sign_in_q">Buddy se po přihlášení nevrátil?</string>
+    <string name="onboarding_stuck_sign_in_q">Soul se po přihlášení nevrátil?</string>
     <string name="onboarding_stuck_sign_in_a">Claude: na stránce Claude klepněte na Copy Code a pak se vraťte do Buddyho; kód si převezme ze schránky.</string>
     <string name="onboarding_stuck_install_q">Instalace se nezdařila?</string>
     <string name="onboarding_stuck_install_a">Zkontrolujte připojení a znovu klepněte na Nainstalovat; instalace naváže tam, kde se zastavila.</string>
     <string name="onboarding_background_title">Nechte Buddyho běžet</string>
-    <string name="onboarding_background_done">Buddy může běžet na pozadí.</string>
+    <string name="onboarding_background_done">Soul může běžet na pozadí.</string>
     <string name="onboarding_background_text">Aby telefon Buddyho kvůli úspoře baterie nezastavil, zatímco agent pracuje.</string>
     <string name="onboarding_allow">Povolit</string>
     <string name="onboarding_skip_for_now">Prozatím přeskočit</string>
@@ -170,12 +170,12 @@
     <string name="card_note_auto_approved">✓ Schváleno po odpočítávání: %1$s</string>
     <string name="card_note_rule_approved">✓ Schváleno vaším pravidlem, bez dotazu: %1$s</string>
     <string name="card_note_countdown_stopped">Odpočítávání zastaveno: čeká se na vaše OK</string>
-    <string name="work_channel_name">Buddy pracuje</string>
+    <string name="work_channel_name">Soul pracuje</string>
     <string name="work_channel_description">Zobrazuje se, když pro vás agent pracuje a když práci dokončí.</string>
-    <string name="control_channel_name">Buddy používá váš telefon</string>
+    <string name="control_channel_name">Soul používá váš telefon</string>
     <string name="control_channel_description">Zobrazuje se ve stavovém řádku, když agent obsluhuje telefon.</string>
     <string name="control_stop">Zastavit</string>
-    <string name="work_title">Buddy pracuje na pozadí</string>
+    <string name="work_title">Soul pracuje na pozadí</string>
     <string name="chat_back">Zpět</string>
     <string name="chat_read_aloud">Číst odpovědi nahlas</string>
     <string name="chat_read_aloud_on">Odpovědi se budou číst nahlas</string>
@@ -190,7 +190,7 @@
     <string name="chat_options">Možnosti chatu</string>
     <string name="chat_keep_awake">Nechat obrazovku zapnutou, dokud pracuje</string>
     <string name="chat_keep_awake_line">Pro dlouhé úkoly; oznámení řekne, jak to dopadlo</string>
-    <string name="chat_keep_awake_bg_info">Pro dlouhé úkoly: obrazovka zůstane zapnutá, dokud tento chat pracuje, a oznámení řekne, jak to dopadlo. Na tomto telefonu skrytá obrazovka usíná spolu s obrazovkou telefonu, takže Buddy obrazovku zapne i tehdy, když ji chat potřebuje při zamčeném telefonu. Telefon zůstane zamčený a obrazovka zapnutá nejdéle 30 minut.</string>
+    <string name="chat_keep_awake_bg_info">Pro dlouhé úkoly: obrazovka zůstane zapnutá, dokud tento chat pracuje, a oznámení řekne, jak to dopadlo. Na tomto telefonu skrytá obrazovka usíná spolu s obrazovkou telefonu, takže Soul obrazovku zapne i tehdy, když ji chat potřebuje při zamčeném telefonu. Telefon zůstane zamčený a obrazovka zapnutá nejdéle 30 minut.</string>
     <string name="chat_allowed">Povoleno bez ptaní</string>
     <string name="chat_approvals">Schvalování</string>
     <string name="chat_approvals_ask">Podle aplikace</string>
@@ -221,7 +221,7 @@
         <item>Nastavení</item>
         <item>Obchody s aplikacemi</item>
     </string-array>
-    <string name="chat_approvals_strict_sum">Buddy se před těmito kroky zeptá i u aplikací v režimu %1$s.</string>
+    <string name="chat_approvals_strict_sum">Soul se před těmito kroky zeptá i u aplikací v režimu %1$s.</string>
     <string name="chat_approvals_strict_goes">Ostatní kroky podle nastavení aplikace</string>
     <string-array name="chat_approvals_strict_asks">
         <item>Odesílání</item>
@@ -251,8 +251,8 @@
     <string name="schedule_title">Rozvrh</string>
     <string name="schedule_set">Nastavit rozvrh</string>
     <string name="schedule_set_info">V nastavený čas se do tohoto chatu sama odešle zpráva, např. každý den ve 14:00.</string>
-    <string name="schedule_info">V nastavený čas Buddy odešle tuto zprávu do chatu, jako byste ji napsali vy, s agentem a možnostmi tohoto chatu. Schvalovací karty na vás dál čekají. Pokud potřebuje obrazovku a telefon je zamčený, požádá vás o odemknutí.</string>
-    <string name="schedule_short">Buddy pošle tuto zprávu do tohoto chatu za vás. Schvalovací karty na vás dál čekají.</string>
+    <string name="schedule_info">V nastavený čas Soul odešle tuto zprávu do chatu, jako byste ji napsali vy, s agentem a možnostmi tohoto chatu. Schvalovací karty na vás dál čekají. Pokud potřebuje obrazovku a telefon je zamčený, požádá vás o odemknutí.</string>
+    <string name="schedule_short">Soul pošle tuto zprávu do tohoto chatu za vás. Schvalovací karty na vás dál čekají.</string>
     <string name="schedule_time">Čas</string>
     <string name="schedule_add_time">Přidat čas</string>
     <string name="schedule_remove_time">Odebrat %1$s</string>
@@ -263,7 +263,7 @@
     <string name="schedule_message_hint">Co odeslat, např. Otevři aplikaci a udělej dnešní check-in</string>
     <string name="schedule_wake">Pro tento úkol telefon probudit</string>
     <string name="schedule_wake_info">Když úkol potřebuje obrazovku, obrazovka se zapne (a zamykací obrazovka bez kódu PIN, gesta nebo otisku prstu se otevře, pokud chat nepracuje na pozadí). Dokud úkol běží, může obrazovku vidět kdokoli v okolí.</string>
-    <string name="schedule_inexact">Buddy nemá povolené přesné budíky, takže může začít o několik minut později.</string>
+    <string name="schedule_inexact">Soul nemá povolené přesné budíky, takže může začít o několik minut později.</string>
     <string name="schedule_allow_exact">Povolit přesné budíky</string>
     <string name="schedule_save">Uložit</string>
     <string name="schedule_remove">Odebrat</string>
@@ -328,7 +328,7 @@
     <string name="live_ended">Živý hlas skončil.</string>
     <string name="live_ended_why">Živý hlas skončil: %1$s</string>
     <string name="live_ended_screen_off">obrazovka zhasla</string>
-    <string name="live_ended_paused">Buddy byl pozastaven</string>
+    <string name="live_ended_paused">Soul byl pozastaven</string>
     <string name="live_ended_idle">5 minut nikdo nic neřekl</string>
     <string name="live_notification_title">Živý hlas: %1$s</string>
     <string name="live_mic_busy">Mikrofon používá živý hlas. Nejdřív ho ukončete.</string>
@@ -408,7 +408,7 @@
     <string name="setup_voice_pause">Skončí po odmlce dlouhé</string>
     <string name="setup_voice_auto">Auto</string>
     <string name="setup_voice_pause_off">Vypnuto</string>
-    <string name="setup_voice_pause_info">Buddy přestane poslouchat a odešle text, když se rozpoznaná slova po tuto dobu nezmění, i když kolem hraje hudba nebo jezdí auta. Auto: o tom, kdy jste domluvili, rozhoduje hlasový modul. Vypnuto: Buddy poslouchá, dokud neklepnete. Mikrofon vedle textového pole pauza neukončí: nahrává, dokud ho nezastavíte.</string>
+    <string name="setup_voice_pause_info">Soul přestane poslouchat a odešle text, když se rozpoznaná slova po tuto dobu nezmění, i když kolem hraje hudba nebo jezdí auta. Auto: o tom, kdy jste domluvili, rozhoduje hlasový modul. Vypnuto: Soul poslouchá, dokud neklepnete. Mikrofon vedle textového pole pauza neukončí: nahrává, dokud ho nezastavíte.</string>
     <string name="setup_voice_max">Nejdelší nahrávka</string>
     <string name="setup_voice_no_limit">Bez omezení</string>
     <string name="chat_copy_whole_reply">Zkopírovat celou odpověď</string>
@@ -493,7 +493,7 @@
     <string name="schedules_reminder">Připomenutí</string>
     <string name="schedule_quiet">Upozornit mě, jen když je něco nového</string>
     <string name="schedule_quiet_line">Na problém vás upozorní vždy</string>
-    <string name="schedule_quiet_info">Když běh nenajde nic nového, skončí bez oznámení. Jeho odpověď zůstane v chatu a na problém vás Buddy upozorní vždy.</string>
+    <string name="schedule_quiet_info">Když běh nenajde nic nového, skončí bez oznámení. Jeho odpověď zůstane v chatu a na problém vás Soul upozorní vždy.</string>
     <string name="schedule_reminder_title">Připomenutí</string>
     <string name="schedule_reminder_line">Připomenutí: %1$s</string>
     <string name="steps_view">Zobrazit kroky</string>
@@ -535,10 +535,10 @@
     <string name="ui_nav_chats">Chaty</string>
     <string name="ui_nav_sessions">Relace</string>
     <string name="ui_nav_settings">Nastavení</string>
-    <string name="service_pause_expired">Pauza trvala 5 minut, takže Buddy úkol zastavil.</string>
+    <string name="service_pause_expired">Pauza trvala 5 minut, takže Soul úkol zastavil.</string>
     <string name="service_stopped_toast">Zastaveno. Váš telefon je opět váš.</string>
     <string name="service_resumed_note">Obnoveno</string>
-    <string name="voice_mic_needed">Buddy potřebuje mikrofon. Otevřete aplikaci Buddy, jednou klepněte na 🎙 a povolte ho.</string>
+    <string name="voice_mic_needed">Soul potřebuje mikrofon. Otevřete aplikaci Soul, jednou klepněte na 🎙 a povolte ho.</string>
     <string name="voice_no_recognizer">Na tomto telefonu není služba rozpoznávání řeči.</string>
     <string name="voice_starting">Spouštění…</string>
     <string name="voice_finishing">Dokončování…</string>
@@ -572,11 +572,11 @@
     <string name="signin_title_google">Přihlášení ke Googlu</string>
     <string name="signin_title_grok">Přihlášení ke Groku</string>
     <string name="signin_title_github">Přihlášení ke GitHubu</string>
-    <string name="signin_sub_claude">Použijte svůj účet Claude (Pro nebo Max). Otevře se prohlížeč; tam přístup schvalte a Buddy se vrátí sám.</string>
-    <string name="signin_sub_chatgpt">Použijte svůj účet ChatGPT (Plus, Pro nebo Business). Otevře se prohlížeč; tam přístup schvalte a Buddy se vrátí sám.</string>
-    <string name="signin_sub_agy">Použijte svůj účet Google. Otevře se prohlížeč; přihlaste se tam a Buddy si kód převezme sám. Antigravity čeká asi minutu.</string>
-    <string name="signin_sub_grok">Použijte svůj účet Grok; přihlásit se můžete i přes Google nebo X. Otevře se prohlížeč s kódem; potvrďte ho tam a Buddy se vrátí sám.</string>
-    <string name="signin_sub_copilot">Použijte účet GitHub, na kterém máte Copilot. Buddy ukáže kód; zadejte ho na stránce GitHubu a Buddy přihlášení sám dokončí.</string>
+    <string name="signin_sub_claude">Použijte svůj účet Claude (Pro nebo Max). Otevře se prohlížeč; tam přístup schvalte a Soul se vrátí sám.</string>
+    <string name="signin_sub_chatgpt">Použijte svůj účet ChatGPT (Plus, Pro nebo Business). Otevře se prohlížeč; tam přístup schvalte a Soul se vrátí sám.</string>
+    <string name="signin_sub_agy">Použijte svůj účet Google. Otevře se prohlížeč; přihlaste se tam a Soul si kód převezme sám. Antigravity čeká asi minutu.</string>
+    <string name="signin_sub_grok">Použijte svůj účet Grok; přihlásit se můžete i přes Google nebo X. Otevře se prohlížeč s kódem; potvrďte ho tam a Soul se vrátí sám.</string>
+    <string name="signin_sub_copilot">Použijte účet GitHub, na kterém máte Copilot. Soul ukáže kód; zadejte ho na stránce GitHubu a Soul přihlášení sám dokončí.</string>
     <string name="signin_with_claude">Přihlásit se přes Claude</string>
     <string name="signin_with_chatgpt">Přihlásit se přes ChatGPT</string>
     <string name="signin_with_google">Přihlásit se přes Google</string>
@@ -592,20 +592,20 @@
     <string name="signin_sign_in">Přihlášení</string>
     <string name="signin_starting">Přihlašování začíná…</string>
     <string name="signin_approve_title">Schvalte přihlášení v prohlížeči</string>
-    <string name="signin_approve_claude">Na stránce Claude klepněte na Authorize. Buddy si kód převezme a vrátí se sám.</string>
+    <string name="signin_approve_claude">Na stránce Claude klepněte na Authorize. Soul si kód převezme a vrátí se sám.</string>
     <string name="signin_approve_codex">Přihlaste se a povolte Codex. Pak se vraťte do Buddyho; zbytek dokončí sám.</string>
-    <string name="signin_approve_agy">Přihlaste se a povolte Antigravity. Buddy si převezme kód, který stránka ukáže, a vrátí se sám. Pokud to trvá déle než minutu, začněte znovu.</string>
-    <string name="signin_approve_grok">Zkontrolujte, že stránka ukazuje %1$s, pak to potvrďte a přihlaste se. Buddy se vrátí sám.</string>
+    <string name="signin_approve_agy">Přihlaste se a povolte Antigravity. Soul si převezme kód, který stránka ukáže, a vrátí se sám. Pokud to trvá déle než minutu, začněte znovu.</string>
+    <string name="signin_approve_grok">Zkontrolujte, že stránka ukazuje %1$s, pak to potvrďte a přihlaste se. Soul se vrátí sám.</string>
     <string name="signin_open_again">Znovu otevřít přihlašovací stránku</string>
     <string name="signin_signing_in">Přihlašování</string>
     <string name="signin_finishing">Dokončování přihlášení…</string>
     <string name="signin_not_finished">Přihlášení nebylo dokončeno. %1$s</string>
     <string name="signin_remote_claude">Otevřete tento odkaz na libovolném zařízení a schvalte přístup. Pak zkopírujte kód, který stránka ukáže, a vložte ho níže.</string>
     <string name="signin_enter_code">Zadejte tento kód</string>
-    <string name="signin_remote_codex">Na libovolném zařízení otevřete odkaz níže, přihlaste se k ChatGPT a zadejte kód. Buddy přihlášení sám dokončí.</string>
+    <string name="signin_remote_codex">Na libovolném zařízení otevřete odkaz níže, přihlaste se k ChatGPT a zadejte kód. Soul přihlášení sám dokončí.</string>
     <string name="signin_remote_agy">Otevřete tento odkaz na libovolném zařízení a přihlaste se. Pak zkopírujte kód, který stránka ukáže, a asi do minuty ho vložte níže.</string>
-    <string name="signin_remote_grok">Na libovolném zařízení otevřete odkaz níže, přihlaste se ke Groku a potvrďte kód. Buddy přihlášení sám dokončí.</string>
-    <string name="signin_remote_copilot">Otevřete odkaz tady nebo na libovolném zařízení, přihlaste se ke GitHubu a zadejte kód. Tlačítko „Otevřít zde“ vám kód zkopíruje. Buddy přihlášení sám dokončí.</string>
+    <string name="signin_remote_grok">Na libovolném zařízení otevřete odkaz níže, přihlaste se ke Groku a potvrďte kód. Soul přihlášení sám dokončí.</string>
+    <string name="signin_remote_copilot">Otevřete odkaz tady nebo na libovolném zařízení, přihlaste se ke GitHubu a zadejte kód. Tlačítko „Otevřít zde“ vám kód zkopíruje. Soul přihlášení sám dokončí.</string>
     <string name="signin_copy_code">Kopírovat kód</string>
     <string name="signin_code_copied">Kód zkopírován</string>
     <string name="signin_code_expiry">Kód platí 15 minut.</string>
@@ -618,8 +618,8 @@
     <string name="signin_clip_label">Přihlášení</string>
     <string name="signin_paste_instead">Vložit kód ručně</string>
     <string name="signin_paste_then">Potom sem vložte kód</string>
-    <string name="signin_paste_help">Pokud se Buddy nevrátí sám: na stránce Claude klepněte na Copy Code a kód vložte sem.</string>
-    <string name="signin_paste_help_agy">Pokud se Buddy nevrátí sám: klepněte na stránce Antigravity na Copy to Clipboard a kód vložte sem.</string>
+    <string name="signin_paste_help">Pokud se Soul nevrátí sám: na stránce Claude klepněte na Copy Code a kód vložte sem.</string>
+    <string name="signin_paste_help_agy">Pokud se Soul nevrátí sám: klepněte na stránce Antigravity na Copy to Clipboard a kód vložte sem.</string>
     <string name="signin_code_hint">kód</string>
     <string name="signin_use_code">Použít</string>
     <string name="signin_start_again">Nejprve spusťte přihlášení znovu.</string>
@@ -667,7 +667,7 @@
     <string name="account_check_failed">Nelze zkontrolovat %1$s: %2$s</string>
     <string name="account_install_failed">Instalace se nezdařila: %1$s</string>
     <string name="account_install_no_space">V telefonu není dostatek volného místa. Uvolněte asi 1 GB a zkuste to znovu.</string>
-    <string name="account_install_network">Buddy se nedostal na server pro stahování. Zkontrolujte Wi-Fi nebo mobilní data (případně VPN nebo soukromé DNS, které ho blokuje) a zkuste to znovu.</string>
+    <string name="account_install_network">Soul se nedostal na server pro stahování. Zkontrolujte Wi-Fi nebo mobilní data (případně VPN nebo soukromé DNS, které ho blokuje) a zkuste to znovu.</string>
     <string name="account_install_refused">Server pro stahování požadavek odmítl nebo požádal o zpomalení. Zkuste to znovu za několik minut.</string>
     <string name="account_install_space_needed">Volných je jen %1$s. Instalace agenta potřebuje asi 1 GB: uvolněte místo a zkuste to znovu.</string>
     <string name="account_removing">Odebírám agenta %1$s…</string>
@@ -710,7 +710,7 @@
     <string name="remote_start_failed">Nelze spustit: %1$s</string>
     <string name="remote_keeps_stopping">Relace se pořád zastavuje. Vypněte ji a znovu zapněte, nebo zkontrolujte přihlášení Claude Code.</string>
     <string name="codex_pair_getting">Získávání kódu…</string>
-    <string name="codex_pair_text">Zadejte tento kód v ChatGPT: v Codexu na telefonu, nebo na počítači v Nastavení → Připojení → Ovládání dalších zařízení. Funguje jednou, do %1$s. Buddy se tam objeví jako „localhost“.</string>
+    <string name="codex_pair_text">Zadejte tento kód v ChatGPT: v Codexu na telefonu, nebo na počítači v Nastavení → Připojení → Ovládání dalších zařízení. Funguje jednou, do %1$s. Soul se tam objeví jako „localhost“.</string>
     <string name="codex_pair_failed">Nepodařilo se získat párovací kód: %1$s</string>
     <string name="codex_keeps_stopping">Relace Codexu se pořád zastavuje: %1$s</string>
     <string name="ssh_keeps_stopping">Server SSH se pořád zastavuje: %1$s</string>
@@ -718,7 +718,7 @@
     <string name="ssh_code_expired">Tento příkaz už byl použit, nebo je starší než 10 minut. Zkopírujte ho znovu v nastavení Buddyho.</string>
     <string name="setup_settings_title">Nastavení</string>
     <string name="settings_group_agents">Agenti</string>
-    <string name="settings_group_how">Jak Buddy funguje</string>
+    <string name="settings_group_how">Jak Soul funguje</string>
     <string name="settings_servers_on">Servery: %1$d</string>
     <string name="settings_rules_on">Zapnutá pravidla: %1$d</string>
     <string name="setup_settings_subtitle">Agenti, hlas, bezpečnost a vzhled Buddyho.</string>
@@ -738,27 +738,27 @@
     <string name="settings_about_sub">Záloha a přenos, úložiště, aktualizace, průvodce, kontrola Buddyho</string>
     <string name="setup_card_title">Nastavení</string>
     <string name="setup_open_guide">Otevřít průvodce krok za krokem</string>
-    <string name="setup_all_set">Vše nastaveno. Buddy je připraven.</string>
+    <string name="setup_all_set">Vše nastaveno. Soul je připraven.</string>
     <string name="setup_next_step">Další: %1$s</string>
     <string name="setup_app_info">Informace o aplikaci</string>
     <string name="setup_step_install_title">Nainstalovat %1$s</string>
     <string name="setup_step_install_done">%1$s: nainstalováno v Buddym.</string>
-    <string name="setup_step_install_claude">Buddy si stáhne vlastní malý Linux a %1$s od Anthropic (asi 370 MB).</string>
-    <string name="setup_step_install_opencode">Buddy si stáhne vlastní malý Linux a %1$s (asi 300 MB s Node.js).</string>
-    <string name="setup_step_install_codex">Buddy si stáhne vlastní malý Linux a %1$s od OpenAI (asi 210 MB).</string>
-    <string name="setup_step_install_grok">Buddy si stáhne vlastní malý Linux a %1$s od xAI (asi 110 MB).</string>
-    <string name="setup_step_install_copilot">Buddy si stáhne vlastní malý Linux a %1$s od GitHubu (asi 230 MB s Node.js).</string>
-    <string name="setup_step_install_pi">Buddy si stáhne vlastní malý Linux a %1$s (asi 80 MB s Node.js).</string>
+    <string name="setup_step_install_claude">Soul si stáhne vlastní malý Linux a %1$s od Anthropic (asi 370 MB).</string>
+    <string name="setup_step_install_opencode">Soul si stáhne vlastní malý Linux a %1$s (asi 300 MB s Node.js).</string>
+    <string name="setup_step_install_codex">Soul si stáhne vlastní malý Linux a %1$s od OpenAI (asi 210 MB).</string>
+    <string name="setup_step_install_grok">Soul si stáhne vlastní malý Linux a %1$s od xAI (asi 110 MB).</string>
+    <string name="setup_step_install_copilot">Soul si stáhne vlastní malý Linux a %1$s od GitHubu (asi 230 MB s Node.js).</string>
+    <string name="setup_step_install_pi">Soul si stáhne vlastní malý Linux a %1$s (asi 80 MB s Node.js).</string>
     <string name="setup_install">Instalovat</string>
     <string name="setup_step_signin_title">Přihlášení</string>
     <string name="setup_step_signin_opencode_done">Přihlášení není potřeba: bezplatné modely OpenCode fungují hned. Vlastní poskytovatele můžete připojit kdykoli.</string>
     <string name="setup_step_signin_opencode">Pro bezplatné modely OpenCode není přihlášení potřeba.</string>
     <string name="setup_step_signin_done">Přihlášeno.</string>
     <string name="setup_step_signin_done_email">Přihlášeno jako %1$s.</string>
-    <string name="setup_step_signin_claude">Svým účtem Claude (Pro nebo Max). Otevře se prohlížeč; tam přístup schvalte a Buddy se vrátí sám.</string>
-    <string name="setup_step_signin_codex">Svým účtem ChatGPT. Otevře se prohlížeč; tam přístup schvalte a Buddy se vrátí sám.</string>
-    <string name="setup_step_signin_grok">Svým účtem Grok. Otevře se prohlížeč; potvrďte tam kód a Buddy se vrátí sám.</string>
-    <string name="setup_step_signin_copilot">Svým účtem GitHub. Buddy ukáže kód, který zadáte na stránce GitHubu, a pak přihlášení sám dokončí.</string>
+    <string name="setup_step_signin_claude">Svým účtem Claude (Pro nebo Max). Otevře se prohlížeč; tam přístup schvalte a Soul se vrátí sám.</string>
+    <string name="setup_step_signin_codex">Svým účtem ChatGPT. Otevře se prohlížeč; tam přístup schvalte a Soul se vrátí sám.</string>
+    <string name="setup_step_signin_grok">Svým účtem Grok. Otevře se prohlížeč; potvrďte tam kód a Soul se vrátí sám.</string>
+    <string name="setup_step_signin_copilot">Svým účtem GitHub. Soul ukáže kód, který zadáte na stránce GitHubu, a pak přihlášení sám dokončí.</string>
     <string name="setup_step_signin_pi">Připojte poskytovatele na vlastní obrazovce Pi (napište tam /login): své předplatné Claude, ChatGPT nebo GitHub Copilot, nebo klíč API.</string>
     <string name="setup_sign_in">Přihlásit se</string>
     <string name="setup_step_background_title">Nechat Buddyho běžet na pozadí</string>
@@ -766,7 +766,7 @@
     <string name="setup_step_background_body">Aby telefon Buddyho kvůli úspoře baterie nezastavil, zatímco agent pracuje.</string>
     <string name="setup_allow">Povolit</string>
     <string name="setup_step_try_title">Vyzkoušet</string>
-    <string name="setup_step_try_done">Buddy vám odpověděl. Když budete chtít něco dalšího, klepněte kdykoli na bublinu.</string>
+    <string name="setup_step_try_done">Soul vám odpověděl. Když budete chtít něco dalšího, klepněte kdykoli na bublinu.</string>
     <string name="setup_step_try_body">Klepněte na bublinu na okraji obrazovky a řekněte si třeba „otevři Messenger“, nebo tady začněte chat.</string>
     <string name="setup_step_try_wait">Nejprve dokončete kroky výše.</string>
     <string name="setup_step_name_install">Nainstalovat agenta</string>
@@ -830,47 +830,47 @@
     <string name="tools_card_pair">Spárovat počítač „%1$s“ (Tailscale %2$s)? Získá Buddyho nástroje telefonu s vlastním klíčem, který můžete odebrat v Nastavení.</string>
     <string name="setup_voice">Hlas</string>
     <string name="voice_you_speak">Když mluvíte</string>
-    <string name="voice_buddy_speaks">Když mluví Buddy</string>
+    <string name="voice_buddy_speaks">Když mluví Soul</string>
     <string name="voice_power">Tlačítko napájení</string>
     <string name="voice_input_phone_short">Text se objevuje, zatímco mluvíte</string>
     <string name="voice_input_parakeet_short">Běží v tomto telefonu</string>
     <string name="voice_output_phone_short">V jazyce odpovědi</string>
     <string name="voice_chatgpt_voice">Hlas ChatGPT</string>
-    <string name="setup_assist">Když je Buddy asistentem telefonu</string>
+    <string name="setup_assist">Když je Soul asistentem telefonu</string>
     <string name="setup_assist_info">V Nastavení Androidu → Aplikace → Výchozí aplikace → Digitální asistent vyberte Buddyho. Dlouhé stisknutí vypínače pak spustí Buddyho: Mluvit odešle jeden požadavek, Živý hlas zahájí mluvený rozhovor (potřebuje přihlášený Codex; jinak se použije Mluvit).</string>
     <string name="setup_assist_unlocked">Jen když je telefon odemčený</string>
     <string name="setup_assist_unlocked_info">Na zamykací obrazovce ani v pohotovostním režimu dlouhé stisknutí vypínače nic neudělá a hlasové tlačítko sluchátek nebo auta také ne. Chcete-li je používat i se zamčeným telefonem, tuto možnost vypněte.</string>
     <string name="setup_assist_unlocked_short">Na zamykací obrazovce ani v pohotovosti se nic nespustí</string>
     <string name="setup_voice_input">Rozpoznávání řeči</string>
     <string name="setup_voice_phone">Telefon</string>
-    <string name="setup_voice_input_claude">Diktování Claude Code s vaším předplatným Claude: velmi přesné. Podporuje angličtinu, francouzštinu, němčinu, španělštinu, italštinu, portugalštinu, nizozemštinu, turečtinu, ruštinu, japonštinu a další jazyky, ale ne arabštinu: pro ni Buddy použije rozpoznávání řeči telefonu. Slova se objeví, když se odmlčíte.</string>
+    <string name="setup_voice_input_claude">Diktování Claude Code s vaším předplatným Claude: velmi přesné. Podporuje angličtinu, francouzštinu, němčinu, španělštinu, italštinu, portugalštinu, nizozemštinu, turečtinu, ruštinu, japonštinu a další jazyky, ale ne arabštinu: pro ni Soul použije rozpoznávání řeči telefonu. Slova se objeví, když se odmlčíte.</string>
     <string name="setup_voice_input_chatgpt">Hlas ChatGPT přes Codex s vaším předplatným ChatGPT. Rozumí každému jazyku, i několika v jedné větě. Použijí se jen vaše slova: mluvené odpovědi ChatGPT jsou ztlumené a nemůže nic spouštět.</string>
     <string name="setup_voice_input_phone">Rozpoznávání řeči vašeho telefonu (na většině telefonů od Googlu). Text se objevuje, už když mluvíte; pozná, kterým z vašich jazyků mluvíte.</string>
-    <string name="setup_voice_input_parakeet">Model řeči Parakeet od společnosti NVIDIA, který běží přímo v tomto telefonu: je zdarma a to, co řeknete, telefon nikdy neopustí. Velmi přesný v angličtině a 24 dalších evropských jazycích, které sám rozliší. Pro ostatní jazyky, například arabštinu, turečtinu nebo japonštinu, Buddy použije rozpoznávání řeči telefonu. Slova se objeví, když přestanete mluvit.</string>
+    <string name="setup_voice_input_parakeet">Model řeči Parakeet od společnosti NVIDIA, který běží přímo v tomto telefonu: je zdarma a to, co řeknete, telefon nikdy neopustí. Velmi přesný v angličtině a 24 dalších evropských jazycích, které sám rozliší. Pro ostatní jazyky, například arabštinu, turečtinu nebo japonštinu, Soul použije rozpoznávání řeči telefonu. Slova se objeví, když přestanete mluvit.</string>
     <string name="parakeet_low_memory">Tento telefon má %1$s paměti. Načtený Parakeet jí zabere asi 1,2 GB: od otevření chatu nebo bubliny do 5 minut po posledním použití. Android ho proto může zavřít.</string>
-    <string name="parakeet_source">Od NVIDIA (CC BY 4.0), z Hugging Face. Buddy stažený soubor před použitím ověří.</string>
+    <string name="parakeet_source">Od NVIDIA (CC BY 4.0), z Hugging Face. Soul stažený soubor před použitím ověří.</string>
     <string name="setup_voice_output">Hlasový výstup</string>
     <string name="setup_voice_output_chatgpt">Odpovědi se čtou přirozeným hlasem ChatGPT (s vaším předplatným ChatGPT, přes Codex). Počítá se to do vašeho využití hlasu ChatGPT; když není k dispozici, čte místo něj hlas telefonu.</string>
     <string name="setup_voice_output_phone">Hlasy telefonu pro převod textu na řeč, v jazyce odpovědi.</string>
     <string name="setup_voice_output_elevenlabs">Odpovědi se čtou hlasem ElevenLabs z vašeho vlastního účtu ElevenLabs (jeho bezplatný tarif zahrnuje určité množství měsíčně). Vlastní hlas Claude není jiným aplikacím dostupný. Když ElevenLabs odpověď přečíst nedokáže, zobrazí se jeho chyba a přečte ji hlas telefonu.</string>
     <string name="setup_voice_server">Váš server</string>
-    <string name="setup_voice_output_server">Odpovědi čte váš vlastní řečový server nebo libovolná služba s formátem řeči OpenAI. Text, který Buddy čte nahlas, se odesílá na tuto adresu. Pokud server odpověď přečíst nedokáže, zobrazí se jeho chyba a přečte ji hlas telefonu.</string>
+    <string name="setup_voice_output_server">Odpovědi čte váš vlastní řečový server nebo libovolná služba s formátem řeči OpenAI. Text, který Soul čte nahlas, se odesílá na tuto adresu. Pokud server odpověď přečíst nedokáže, zobrazí se jeho chyba a přečte ji hlas telefonu.</string>
     <string name="setup_tts_engine">Modul převodu textu na řeč</string>
     <string name="setup_tts_system_default">Výchozí systémový</string>
-    <string name="setup_tts_engine_info">Modul telefonu pro převod textu na řeč, kterým Buddy čte odpovědi. Výchozí systémový se řídí modulem zvoleným v nastavení telefonu; když nějaký vyberete, Buddy u něj zůstane.</string>
+    <string name="setup_tts_engine_info">Modul telefonu pro převod textu na řeč, kterým Soul čte odpovědi. Výchozí systémový se řídí modulem zvoleným v nastavení telefonu; když nějaký vyberete, Soul u něj zůstane.</string>
     <string name="voice_elevenlabs_sign_in">Přihlásit se k ElevenLabs</string>
     <string name="voice_elevenlabs_signed_in">Přihlášeno k ElevenLabs</string>
     <string name="voice_elevenlabs_cancel">Zrušit přihlášení</string>
     <string name="voice_elevenlabs_signing_in">Otevře se stránka ElevenLabs: přístup tam schvalte a pak se vraťte. Klíč, který vytvoří, zůstane v Buddyho šifrovaném úložišti.</string>
     <string name="voice_elevenlabs_not_signed_in">Nepřihlášeno k ElevenLabs</string>
     <string name="voice_elevenlabs_paste_key">Vložit klíč ručně</string>
-    <string name="voice_elevenlabs_paste_info">Klíč API z elevenlabs.io → Developers → API keys. Buddy ho má ve svém šifrovaném úložišti, kam se agenti nedostanou.</string>
+    <string name="voice_elevenlabs_paste_info">Klíč API z elevenlabs.io → Developers → API keys. Soul ho má ve svém šifrovaném úložišti, kam se agenti nedostanou.</string>
     <string name="voice_elevenlabs_save_key">Uložit klíč</string>
     <string name="voice_elevenlabs_voice">Hlas ElevenLabs</string>
     <string name="voice_elevenlabs_pick">Vybrat hlas</string>
     <string name="voice_elevenlabs_sign_out">Odhlásit se z ElevenLabs</string>
     <string name="voice_elevenlabs_sign_out_title">Odhlásit se z ElevenLabs?</string>
-    <string name="voice_elevenlabs_sign_out_info">Buddy zapomene klíč. Samotný klíč zůstane ve vašem účtu ElevenLabs, dokud jej tam nesmažete.</string>
+    <string name="voice_elevenlabs_sign_out_info">Soul zapomene klíč. Samotný klíč zůstane ve vašem účtu ElevenLabs, dokud jej tam nesmažete.</string>
     <string name="voice_elevenlabs_failed">ElevenLabs to nedokázal přečíst: %1$s</string>
     <string name="voice_server_set_up">Nastavit váš server</string>
     <string name="voice_server_info">Adresa končí na /v1. Posílají se tam odpovědi čtené nahlas. Model a hlas zadejte tak, jak je pojmenovává váš server.</string>
@@ -878,7 +878,7 @@
     <string name="voice_server_remove_title">Odebrat váš řečový server?</string>
     <string name="voice_server_save">Uložit a poslechnout</string>
     <string name="voice_server_failed">Váš řečový server to nedokázal přečíst: %1$s</string>
-    <string name="setup_voice_sample">Bonjour! Ahoj, já jsem Buddy. Takhle zním.</string>
+    <string name="setup_voice_sample">Bonjour! Ahoj, já jsem Soul. Takhle zním.</string>
     <string name="setup_languages">Vaše jazyky</string>
     <string name="setup_languages_default">Výchozí jazyk</string>
     <string name="setup_languages_pick">Vyberte jazyky, kterými mluvíte.</string>
@@ -908,9 +908,9 @@
     <string name="setup_ssh_how">Zkopírujte tento příkaz a do 10 minut ho jednou spusťte v Termuxu. Buddyho Linux pak otevřete tak, že v Termuxu zadáte ssh buddy.</string>
     <string name="setup_old_chats_title">Odebrat staré chaty z Termuxu</string>
     <plurals name="setup_old_chats_body">
-        <item quantity="one">%1$d chat z doby, kdy Buddy ještě neměl vlastní Linux. V těchto chatech agenti nemohou pokračovat.</item>
-        <item quantity="few">%1$d chaty z doby, kdy Buddy ještě neměl vlastní Linux. V těchto chatech agenti nemohou pokračovat.</item>
-        <item quantity="other">%1$d chatů z doby, kdy Buddy ještě neměl vlastní Linux. V těchto chatech agenti nemohou pokračovat.</item>
+        <item quantity="one">%1$d chat z doby, kdy Soul ještě neměl vlastní Linux. V těchto chatech agenti nemohou pokračovat.</item>
+        <item quantity="few">%1$d chaty z doby, kdy Soul ještě neměl vlastní Linux. V těchto chatech agenti nemohou pokračovat.</item>
+        <item quantity="other">%1$d chatů z doby, kdy Soul ještě neměl vlastní Linux. V těchto chatech agenti nemohou pokračovat.</item>
     </plurals>
     <plurals name="setup_old_chats_remove">
         <item quantity="one">Odebrat %1$d starý chat?</item>
@@ -923,12 +923,12 @@
     <string name="setup_read_aloud">Číst odpovědi nahlas</string>
     <string name="setup_read_aloud_info">Odpovědi v každém chatu, hlasem vybraným níže</string>
     <string name="setup_pause_media">Pozastavit média při čtení nahlas</string>
-    <string name="setup_pause_media_info">Přehrávaná hudba nebo video se pozastaví, zatímco Buddy čte odpověď, a potom pokračuje. Buddy znovu spustí jen to, co sám pozastavil, a ne tehdy, když jste mezitím přehrávání změnili. Vyžaduje možnost „Číst odpovědi nahlas“ a přístup k oznámením.</string>
+    <string name="setup_pause_media_info">Přehrávaná hudba nebo video se pozastaví, zatímco Soul čte odpověď, a potom pokračuje. Soul znovu spustí jen to, co sám pozastavil, a ne tehdy, když jste mezitím přehrávání změnili. Vyžaduje možnost „Číst odpovědi nahlas“ a přístup k oznámením.</string>
     <string name="setup_pause_listening">Pozastavit média při poslouchání</string>
     <string name="voice_pause_short">Potom zase pokračují. Vyžaduje přístup k oznámením</string>
-    <string name="setup_pause_listening_info">Přehrávaná hudba nebo video se pozastaví, zatímco vás Buddy poslouchá, aby slyšel váš hlas, a ne video, a potom pokračuje. Pokud je zapnuté i „Pozastavit média při čtení nahlas“, zůstane pozastavené, dokud se odpověď nepřečte. Buddy znovu spustí jen to, co sám pozastavil, a ne tehdy, když jste mezitím přehrávání změnili. Vyžaduje přístup k oznámením.</string>
+    <string name="setup_pause_listening_info">Přehrávaná hudba nebo video se pozastaví, zatímco vás Soul poslouchá, aby slyšel váš hlas, a ne video, a potom pokračuje. Pokud je zapnuté i „Pozastavit média při čtení nahlas“, zůstane pozastavené, dokud se odpověď nepřečte. Soul znovu spustí jen to, co sám pozastavil, a ne tehdy, když jste mezitím přehrávání změnili. Vyžaduje přístup k oznámením.</string>
     <string name="setup_app_permissions">Oprávnění aplikací</string>
-    <string name="setup_app_permissions_info">Vyberte pro každou aplikaci zvlášť: „Důvěra“ nechá agenta pracovat bez vyskakovacích oken; „Nejdřív se ptát“ znamená, že se vás Buddy sám zeptá před odesláním, zaplacením, smazáním…</string>
+    <string name="setup_app_permissions_info">Vyberte pro každou aplikaci zvlášť: „Důvěra“ nechá agenta pracovat bez vyskakovacích oken; „Nejdřív se ptát“ znamená, že se vás Soul sám zeptá před odesláním, zaplacením, smazáním…</string>
     <string name="setup_app_permissions_short">Které aplikace smí agent používat sám a kde se ptá</string>
     <string name="safety_apps">Ve vašich aplikacích</string>
     <string name="safety_testing">Pro testování</string>
@@ -960,9 +960,9 @@
     <string name="terminal_hide_keyboard">Skrýt klávesnici</string>
     <string name="terminal_menu">Menu</string>
     <plurals name="terminal_sessions_count">
-        <item quantity="one">%1$d relace · buddy linux</item>
-        <item quantity="few">%1$d relace · buddy linux</item>
-        <item quantity="other">%1$d relací · buddy linux</item>
+        <item quantity="one">%1$d relace · soul linux</item>
+        <item quantity="few">%1$d relace · soul linux</item>
+        <item quantity="other">%1$d relací · soul linux</item>
     </plurals>
     <string name="terminal_listening">poslouchá · mikrofon zapnutý</string>
     <string name="terminal_session_ended">Relace skončila</string>
@@ -1048,7 +1048,7 @@
     <string name="perms_rules_intro">Pro aplikace v režimu „Nejdřív se ptát“ nebo „Chytrý“. Pravidlo vybrané z návrhů platí pro danou aplikaci; napsaný text platí pro všechny aplikace.</string>
     <string name="perms_rule_remove_title">Odebrat toto pravidlo?</string>
     <string name="perms_builtin_title">Vestavěná riziková slova</string>
-    <string name="perms_builtin_sub">Odeslat, Zveřejnit, Zaplatit, Koupit, Objednat, Smazat, Zavolat, Odhlásit… se vždy ptají, ve všech jazycích, do kterých je Buddy přeložen.</string>
+    <string name="perms_builtin_sub">Odeslat, Zveřejnit, Zaplatit, Koupit, Objednat, Smazat, Zavolat, Odhlásit… se vždy ptají, ve všech jazycích, do kterých je Soul přeložen.</string>
     <string name="perms_always_ask">Vždy se ptát</string>
     <string name="perms_never_ask">Nikdy se neptat</string>
     <string name="perms_ask">Ptát se</string>
@@ -1079,7 +1079,7 @@
     <string name="tools_handoff_location">Zjistit polohu tohoto telefonu</string>
     <string name="tools_handoff_locating">Zjišťuji polohu…</string>
     <string name="tools_handoff_calendar">Povolit Buddymu číst váš kalendář</string>
-    <string name="tools_handoff_over">Buddy už na toto nečeká.</string>
+    <string name="tools_handoff_over">Soul už na toto nečeká.</string>
     <string name="tools_handoff_missed">Nespuštěno: bylo potřeba vaše klepnutí.</string>
     <string name="tools_handoff_signed_in">Přihlášení ke službě %1$s je hotové. Zpět do Buddyho.</string>
     <string name="tools_handoff_approve">Schválit v prohlížeči přihlášení ke službě %1$s</string>
@@ -1087,8 +1087,8 @@
     <string name="tools_card_tap_in">Klepnout na „%1$s“ v aplikaci %2$s</string>
     <string name="tools_card_tap_this">Klepnout na „toto“</string>
     <string name="tools_card_tap_this_in">Klepnout na „toto“ v aplikaci %1$s</string>
-    <string name="tools_card_blind">Buddy tuto obrazovku nedokáže přečíst, takže neví, co toto klepnutí udělá.</string>
-    <string name="tools_card_blind_app">Buddy tuto obrazovku nedokáže přečíst, takže neví, co klepnutí udělá. Váš souhlas platí pro všechna klepnutí tam po dobu 10 minut.</string>
+    <string name="tools_card_blind">Soul tuto obrazovku nedokáže přečíst, takže neví, co toto klepnutí udělá.</string>
+    <string name="tools_card_blind_app">Soul tuto obrazovku nedokáže přečíst, takže neví, co klepnutí udělá. Váš souhlas platí pro všechna klepnutí tam po dobu 10 minut.</string>
     <string name="tools_card_enter">Odeslat stisknutím klávesy Enter</string>
     <string name="tools_card_enter_in">Odeslat stisknutím klávesy Enter v aplikaci %1$s</string>
     <string name="tools_card_open_url">Otevřít %1$s</string>
@@ -1096,7 +1096,7 @@
     <string name="tools_status_checking_tap">Kontroluje se toto klepnutí…</string>
     <string name="tools_card_detail">%1$s:\n%2$s</string>
     <string name="tools_card_quote">„%1$s“</string>
-    <string name="tools_card_no_reviewer">Druhá AI není přihlášená, takže se vás ptá Buddy.</string>
+    <string name="tools_card_no_reviewer">Druhá AI není přihlášená, takže se vás ptá Soul.</string>
     <string name="tools_card_reviewer_block">%1$s to nedoporučuje: %2$s</string>
     <string name="tools_card_reviewer_ask">%1$s říká, že se vás má zeptat: %2$s</string>
     <string name="reviewer_failed">druhá AI nemohla odpovědět (%1$s)</string>
@@ -1134,11 +1134,11 @@
     <string name="dictation_request_timed_out">vypršel časový limit: %1$s</string>
     <string name="dictation_codex_stopped">Codex se zastavil: %1$s</string>
     <string name="dictation_no_details">žádné podrobnosti</string>
-    <string name="rules_service_label">Buddy – pravidla pro oznámení</string>
+    <string name="rules_service_label">Soul – pravidla pro oznámení</string>
     <string name="rules_title">Pravidla pro oznámení</string>
-    <string name="rules_intro">Když přijde oznámení, které jste vybrali, Buddy předá váš pokyn agentovi, jako byste mu napsali zprávu. Oznámení, která neodpovídají žádnému pravidlu, se ignorují.</string>
+    <string name="rules_intro">Když přijde oznámení, které jste vybrali, Soul předá váš pokyn agentovi, jako byste mu napsali zprávu. Oznámení, která neodpovídají žádnému pravidlu, se ignorují.</string>
     <string name="rules_access_off_title">Přístup k oznámením je vypnutý</string>
-    <string name="rules_access_off_text">Buddy ho potřebuje, aby viděl oznámení, která vaše pravidla sledují.</string>
+    <string name="rules_access_off_text">Soul ho potřebuje, aby viděl oznámení, která vaše pravidla sledují.</string>
     <string name="rules_access_restricted">Je přepínač šedý („Omezené nastavení“)? Android to blokuje u aplikací nainstalovaných ze souboru. Klepněte na Informace o aplikaci, potom vpravo nahoře na ⋮ → Povolit omezená nastavení a zkuste to znovu.</string>
     <string name="rules_access_turn_on">Zapnout</string>
     <string name="rules_run">Pravidla běží</string>
@@ -1186,7 +1186,7 @@
     <string name="waiting_open_chat">Otevřít chat</string>
     <string name="waiting_state_wrote_again">%1$s mezitím znovu píše: tato odpověď už nemusí být aktuální.</string>
     <string name="waiting_state_answered">Už jste odpověděli v aplikaci %1$s.</string>
-    <string name="waiting_state_gone">Oznámení už tu není: Buddy odpověď zkopíruje a otevře %1$s, kam ji vložíte.</string>
+    <string name="waiting_state_gone">Oznámení už tu není: Soul odpověď zkopíruje a otevře %1$s, kam ji vložíte.</string>
     <string name="waiting_sent">Odesláno: %1$s</string>
     <string name="waiting_copied">Zkopírováno. Vložte odpověď do aplikace %1$s.</string>
     <string name="waiting_note_sent">✓ Odesláno ze seznamu „Čeká na vás“: %1$s</string>
@@ -1204,7 +1204,7 @@
     <string name="rules_from_hint">Kdokoli nebo jména oddělená čárkami</string>
     <string name="rules_words">Obsahuje (volitelné)</string>
     <string name="rules_words_hint">Cokoli nebo slova oddělená čárkami</string>
-    <string name="rules_instruction">Co má Buddy udělat?</string>
+    <string name="rules_instruction">Co má Soul udělat?</string>
     <string name="rules_instruction_hint">Například: Odpovídej mým stylem. Máme otevřeno od 8 do 18, v neděli zavřeno.</string>
     <string name="rules_example_reply">Odpovědět za mě</string>
     <string name="rules_example_reply_text">Odpověz mým stylem, krátce a přátelsky.</string>
@@ -1227,11 +1227,11 @@
     <string name="rules_delete">Smazat</string>
     <string name="rules_delete_title">Smazat toto pravidlo?</string>
     <string name="rules_need_app">Nejprve vyberte aplikaci.</string>
-    <string name="rules_need_instruction">Napište, co má Buddy dělat.</string>
+    <string name="rules_need_instruction">Napište, co má Soul dělat.</string>
     <string name="rules_access_title">Povolit přístup k oznámením?</string>
-    <string name="rules_access_what">Buddy porovnává každé nové oznámení s vašimi pravidly. Agenti mohou také číst právě zobrazená oznámení, například když se zeptáte, co přišlo. Díky tomuto přístupu Buddy také vidí, co se přehrává, a může přehrávání pozastavit a znovu spustit.</string>
-    <string name="rules_access_data">Když oznámení odpovídá pravidlu, jeho aplikace, odesílatel a text se předají agentovi uvedenému v pravidle spolu s vaším pokynem. Agent, který čte vaše oznámení, dostane totéž z každého z nich. Agenti to odesílají své službě AI. Žádná jiná oznámení Buddy neukládá ani neodesílá.</string>
-    <string name="rules_access_reply">Buddy může odpovědět tlačítkem Odpovědět v oznámení. Nejprve se vás zeptá, pokud u pravidla nezvolíte „Odpočítávání“ nebo „Neptat se“.</string>
+    <string name="rules_access_what">Soul porovnává každé nové oznámení s vašimi pravidly. Agenti mohou také číst právě zobrazená oznámení, například když se zeptáte, co přišlo. Díky tomuto přístupu Soul také vidí, co se přehrává, a může přehrávání pozastavit a znovu spustit.</string>
+    <string name="rules_access_data">Když oznámení odpovídá pravidlu, jeho aplikace, odesílatel a text se předají agentovi uvedenému v pravidle spolu s vaším pokynem. Agent, který čte vaše oznámení, dostane totéž z každého z nich. Agenti to odesílají své službě AI. Žádná jiná oznámení Soul neukládá ani neodesílá.</string>
+    <string name="rules_access_reply">Soul může odpovědět tlačítkem Odpovědět v oznámení. Nejprve se vás zeptá, pokud u pravidla nezvolíte „Odpočítávání“ nebo „Neptat se“.</string>
     <string name="rules_chat_shown">🔔 %1$s · %2$s: %3$s\n⚡ %4$s</string>
     <string name="rules_status_checking">Porovnává se s vaším pravidlem…</string>
     <string name="rules_channel_results">Pravidla pro oznámení: výsledky</string>
@@ -1242,7 +1242,7 @@
     <string name="rules_approval_auto">Schválí se samo za %1$s, pokud to nezastavíte.\n%2$s</string>
     <string name="browser_section">Prohlížeč na pozadí</string>
     <string name="browser_switch">Prohlížeč na pozadí</string>
-    <string name="browser_switch_info">Prohlížeč uvnitř Buddyho, který agenti používají pro webové stránky, aniž by vám zabrali telefon. V chatu ho můžete sledovat i používat. Při prvním použití Buddy stáhne Chromium (asi 300 MB).</string>
+    <string name="browser_switch_info">Prohlížeč uvnitř Buddyho, který agenti používají pro webové stránky, aniž by vám zabrali telefon. V chatu ho můžete sledovat i používat. Při prvním použití Soul stáhne Chromium (asi 300 MB).</string>
     <string name="browser_state_installing">instaluje se Chromium…</string>
     <string name="browser_state_starting">spouští se…</string>
     <string name="browser_state_running">běží</string>
@@ -1337,8 +1337,8 @@
     <string name="check_helper_bad">V Linuxu je starší kopie, než odpovídá této verzi Buddyho.</string>
     <string name="check_server">Server nástrojů telefonu</string>
     <string name="check_server_bad">Na 127.0.0.1:%1$d nic neodpovídá.</string>
-    <string name="server_port_taken">Port %1$d, který Buddy potřebuje, používá v tomto telefonu jiná aplikace. Zavřete ji nebo restartujte telefon a zkuste to znovu.</string>
-    <string name="server_key_changed">Port Buddyho používala jiná aplikace, proto si Buddy vytvořil nový klíč. Agenti nastavení mimo Buddyho potřebují znovu příkaz z Nastavení.</string>
+    <string name="server_port_taken">Port %1$d, který Soul potřebuje, používá v tomto telefonu jiná aplikace. Zavřete ji nebo restartujte telefon a zkuste to znovu.</string>
+    <string name="server_key_changed">Port Buddyho používala jiná aplikace, proto si Soul vytvořil nový klíč. Agenti nastavení mimo Buddyho potřebují znovu příkaz z Nastavení.</string>
     <string name="check_agent_version">Verze %1$s</string>
     <string name="check_network">Internet</string>
     <string name="check_network_bad">%1$s nelze najít. Zkontrolujte Wi-Fi nebo mobilní data, případně VPN nebo soukromé DNS, které ho blokuje.</string>
@@ -1378,7 +1378,7 @@
     <string name="chat_earlier_gone">Dřívější zprávy se už neuchovávají: chat drží posledních %1$d.</string>
     <string name="rules_recheck">Zkontrolovat znovu</string>
     <string name="setup_help">Nápověda</string>
-    <string name="setup_help_info">Uživatelská příručka Buddyho na GitHubu. Jak Buddy funguje, se můžete zeptat i kteréhokoli agenta.</string>
+    <string name="setup_help_info">Uživatelská příručka Buddyho na GitHubu. Jak Soul funguje, se můžete zeptat i kteréhokoli agenta.</string>
     <string name="signin_api_key">Použít místo toho klíč API</string>
     <string name="signin_api_base_bad">Zadejte adresu, která začíná https:// (nebo http:// v tomto telefonu či ve vaší vlastní síti)</string>
     <string name="account_plan_api_key_at">Běží přes %1$s</string>
@@ -1398,7 +1398,7 @@
     <string name="search_messages">Zprávy: %1$d</string>
     <string name="mcp_title">Servery MCP</string>
     <string name="mcp_row_none">Nástroje z vašich vlastních serverů</string>
-    <string name="mcp_intro">Dejte každému agentovi nástroje dalších služeb: přes adresu jejich serveru MCP, nebo příkazem, který Buddy spustí ve svém Linuxu. Klíč k adrese zůstává v tomto telefonu zašifrovaný a k agentům se nikdy nedostane: Buddy ho přidává ke každému volání.</string>
+    <string name="mcp_intro">Dejte každému agentovi nástroje dalších služeb: přes adresu jejich serveru MCP, nebo příkazem, který Soul spustí ve svém Linuxu. Klíč k adrese zůstává v tomto telefonu zašifrovaný a k agentům se nikdy nedostane: Soul ho přidává ke každému volání.</string>
     <string name="mcp_none">Zatím žádné servery.</string>
     <string name="mcp_add">Přidat server</string>
     <string name="mcp_import">Importovat seznam</string>
@@ -1498,7 +1498,7 @@
     <string name="skills_exists">Dovednost s názvem %1$s už existuje.</string>
     <string name="skills_bad_file">To není dovednost: chybí soubor SKILL.md s názvem.</string>
     <string name="skills_slash_none">Žádná dovednost s tímto názvem. Klepnutím dovednosti přidáte.</string>
-    <string name="github_intro">Přihlaste se ke GitHubu pro nástroje Linuxu: Buddy ve svém Linuxu nainstaluje git a GitHub CLI, přihlásí je k vašemu účtu a v gitu nastaví vaše jméno a soukromý e-mail noreply.</string>
+    <string name="github_intro">Přihlaste se ke GitHubu pro nástroje Linuxu: Soul ve svém Linuxu nainstaluje git a GitHub CLI, přihlásí je k vašemu účtu a v gitu nastaví vaše jméno a soukromý e-mail noreply.</string>
     <string name="github_risk">Agenti v chatech s nástroji Linuxu pak mohou s vaším účtem klonovat, dělat commity, odesílat je (push) a otevírat issues a pull requesty. Mají pokyn se vás nejprve zeptat, než cokoli odešlou nebo zveřejní.</string>
     <string name="github_sign_in">Přihlásit se přes GitHub</string>
     <string name="github_installing">Instaluje se git a GitHub CLI…</string>
@@ -1514,7 +1514,7 @@
     <string name="backup_title">Záloha a přenos</string>
     <string name="backup_row">Vaše chaty a nastavení v jednom souboru</string>
     <string name="backup_last">Poslední záloha: %1$s</string>
-    <string name="backup_last_where">%1$s ve složce Downloads/Buddy</string>
+    <string name="backup_last_where">%1$s ve složce Downloads/Soul</string>
     <string name="backup_has">V záloze</string>
     <string name="backup_has_chats">Chaty, obrázky a nastavení</string>
     <string name="backup_has_rules">Pravidla a dovednosti</string>
@@ -1522,23 +1522,23 @@
     <string name="backup_has_not">Není v ní</string>
     <string name="backup_not_keys">Přihlášení a klíče API: po obnovení se přihlaste znovu</string>
     <string name="backup_not_builds">Složky sestavení vašich projektů</string>
-    <string name="backup_intro">Uloží vaše chaty, nastavení, pravidla, obrázky, dovednosti, projekty agentů a to, co si agenti uchovávají z konverzací, do jednoho souboru v Downloads/Buddy. Obnovit ho můžete tady nebo na jiném telefonu.</string>
+    <string name="backup_intro">Uloží vaše chaty, nastavení, pravidla, obrázky, dovednosti, projekty agentů a to, co si agenti uchovávají z konverzací, do jednoho souboru v Downloads/Soul. Obnovit ho můžete tady nebo na jiném telefonu.</string>
     <string name="backup_left_out">Přihlášení a klíče API v něm nejsou: po obnovení se znovu přihlaste a přidejte své klíče. U projektů se vynechávají složky se sestavením.</string>
     <string name="backup_now">Zálohovat teď</string>
     <string name="backup_restore">Obnovit ze zálohy</string>
     <string name="backup_restore_short">Nahradí chaty a nastavení v tomto telefonu</string>
     <string name="backup_restore_action">Obnovit</string>
     <string name="backup_restore_title">Obnovit tuto zálohu?</string>
-    <string name="backup_restore_text">Vaše chaty a nastavení v tomto telefonu se nahradí těmi ze zálohy. Až to bude hotové, Buddy se restartuje.</string>
+    <string name="backup_restore_text">Vaše chaty a nastavení v tomto telefonu se nahradí těmi ze zálohy. Až to bude hotové, Soul se restartuje.</string>
     <string name="backup_making">Zálohuje se… (projekty mohou chvíli trvat)</string>
     <string name="backup_restoring">Obnovuje se…</string>
-    <string name="backup_made">Uloženo do Downloads/Buddy/%1$s.</string>
-    <string name="backup_restored">Obnoveno. Buddy se teď restartuje.</string>
-    <string name="backup_restored_no_linux">Vaše chaty a nastavení jsou obnovené. Linuxová část zálohy (dovednosti, projekty, záznamy agentů) potřebuje Buddyho Linux: nastavte agenta a pak zálohu obnovte znovu. Buddy se teď restartuje.</string>
+    <string name="backup_made">Uloženo do Downloads/Soul/%1$s.</string>
+    <string name="backup_restored">Obnoveno. Soul se teď restartuje.</string>
+    <string name="backup_restored_no_linux">Vaše chaty a nastavení jsou obnovené. Linuxová část zálohy (dovednosti, projekty, záznamy agentů) potřebuje Buddyho Linux: nastavte agenta a pak zálohu obnovte znovu. Soul se teď restartuje.</string>
     <string name="backup_failed">Nepovedlo se: %1$s</string>
     <string name="backup_not_one">Tento soubor není záloha Buddyho.</string>
     <string name="chat_incognito">Inkognito</string>
-    <string name="chat_incognito_info">Až se Buddy restartuje, tento chat se smaže i s tím, co si z něj agent uchoval.</string>
+    <string name="chat_incognito_info">Až se Soul restartuje, tento chat se smaže i s tím, co si z něj agent uchoval.</string>
     <string name="chat_incognito_restoring">Právě se obnovuje záloha. Režim inkognito zapněte až potom.</string>
     <string name="chat_linux_files_keep">Ponechat soubory odeslané do nástrojů Linuxu i po smazání chatu</string>
     <string name="chat_linux_files_keep_info">Když se chat smaže, přesunou se do ~/.buddy/work/incoming, místo aby se smazaly s ním</string>
@@ -1639,7 +1639,7 @@
     <string name="preload_now">Přednačíst</string>
     <string name="preload_again">Znovu</string>
     <string name="preload_problem">Přednačtení se nedokončilo: %1$s</string>
-    <string name="preload_auto">Buddy přednačítá i sám, když se telefon nabíjí, obrazovka je zhasnutá a je dost volné operační paměti.</string>
+    <string name="preload_auto">Soul přednačítá i sám, když se telefon nabíjí, obrazovka je zhasnutá a je dost volné operační paměti.</string>
     <string name="ready_tokens">%1$s z %2$s tokenů</string>
     <string name="ready_takeover">Chat můžete začít kdykoli: dostane přednost.</string>
     <string name="ready_busy">Model právě odpovídá v chatu.</string>
@@ -1661,7 +1661,7 @@
     <string name="chat_lite_short">Na začátek tucet nástrojů telefonu, další podle potřeby. Dokud je zapnutý, nejsou k dispozici nástroje Linuxu.</string>
     <string name="chat_lite_short_fixed">Jeden krátký seznam nástrojů telefonu. Se zapnutými nástroji Linuxu také příkazy a soubory.</string>
     <string name="chat_lite_auto">Na tomto telefonu automaticky.</string>
-    <string name="chat_allowed_short">Běžná schválení v těchto aplikacích proběhnou bez ptaní, dokud úkol neskončí. Na placení, nákupy, mazání, instalace, hesla a nastavení zabezpečení se vás Buddy ptá dál.</string>
+    <string name="chat_allowed_short">Běžná schválení v těchto aplikacích proběhnou bez ptaní, dokud úkol neskončí. Na placení, nákupy, mazání, instalace, hesla a nastavení zabezpečení se vás Soul ptá dál.</string>
     <string name="chat_allowed_none">Zatím žádné aplikace</string>
     <string name="tools_of_on">z %1$d nástrojů zapnuto</string>
     <string name="tools_group_on">Zapnuto %1$d z %2$d</string>
@@ -1689,7 +1689,7 @@
     <string name="onphone_delete_part">Odstranit staženou část (%1$s)</string>
     <string name="onphone_delete_title">Odebrat %s?</string>
     <string name="onphone_delete_text">Smaže se z telefonu. Kdykoli si ho můžete znovu stáhnout.</string>
-    <string name="onphone_source">Modul je oficiální sestavení llama.cpp pro Android (%s) z GitHubu; modely pocházejí z Hugging Face. Buddy ověří každé stažení podle kontrolního součtu.</string>
+    <string name="onphone_source">Modul je oficiální sestavení llama.cpp pro Android (%s) z GitHubu; modely pocházejí z Hugging Face. Soul ověří každé stažení podle kontrolního součtu.</string>
     <string name="onphone_service">Na tomto telefonu</string>
     <string name="onphone_note_gemma_e2b">Na NPU Snapdragonu rychlý: pro jednoduché požadavky na jeden krok.</string>
     <string name="onphone_note_gemma_e2b_buddy">Vycvičený k ovládání telefonu: pro úkoly ve vašich aplikacích.</string>
@@ -1745,7 +1745,7 @@
     <string name="tool_media">Ovládání médií</string>
     <string name="tool_media_info">Přehrává, pozastavuje nebo přeskakuje hudbu a videa</string>
     <string name="tool_clipboard_read">Čtení schránky</string>
-    <string name="tool_clipboard_read_info">Přečte, co jste naposledy zkopírovali; Buddy se vás pokaždé zeptá</string>
+    <string name="tool_clipboard_read_info">Přečte, co jste naposledy zkopírovali; Soul se vás pokaždé zeptá</string>
     <string name="tool_clipboard_write">Kopírování do schránky</string>
     <string name="tool_clipboard_write_info">Dá do schránky text, který pak můžete vložit</string>
     <string name="tool_set_alarm">Nastavení budíku</string>
@@ -1806,7 +1806,7 @@
     <string name="hub_tool_routine_save">Ukládání rutiny „%1$s“</string>
     <string name="web_title">Ostatní zařízení</string>
     <string name="web_row">Vaše chaty a karty v prohlížeči na počítači</string>
-    <string name="web_intro">Používejte Buddy v prohlížeči na počítači nebo jiném telefonu. Bez účtu a bez serveru: spojení jde přes Tailscale přímo do tohoto telefonu.\n\nSpárované zařízení může číst vaše chaty, posílat zprávy, odpovídat na karty a měnit nastavení.\n\nJen na tomto telefonu: karty o penězích (platby, nákupy, aplikace s penězi), povolení dalších zařízení a rozšíření přístupu agentů. Obrazovky telefonu se spárované zařízení nikdy nemůže dotknout.</string>
+    <string name="web_intro">Používejte Soul v prohlížeči na počítači nebo jiném telefonu. Bez účtu a bez serveru: spojení jde přes Tailscale přímo do tohoto telefonu.\n\nSpárované zařízení může číst vaše chaty, posílat zprávy, odpovídat na karty a měnit nastavení.\n\nJen na tomto telefonu: karty o penězích (platby, nákupy, aplikace s penězi), povolení dalších zařízení a rozšíření přístupu agentů. Obrazovky telefonu se spárované zařízení nikdy nemůže dotknout.</string>
     <string name="web_switch">Pouštět spárovaná zařízení</string>
     <string name="web_switch_info">Vypnuto: stránku nemůže otevřít žádné zařízení, ani spárované.</string>
     <string name="web_screens_switch">Obrazovky na spárovaných zařízeních</string>
@@ -1832,7 +1832,7 @@
         <item quantity="other">%d spárovaných zařízení</item>
     </plurals>
     <string name="watch_title">Hodinky</string>
-    <string name="watch_intro">Buddy na zápěstí, přes Bluetooth: mluvte se svými agenty, čtěte jejich odpovědi a odpovídejte na jejich otázky. Chaty v režimu inkognito se tam nikdy nezobrazí.</string>
+    <string name="watch_intro">Soul na zápěstí, přes Bluetooth: mluvte se svými agenty, čtěte jejich odpovědi a odpovídejte na jejich otázky. Chaty v režimu inkognito se tam nikdy nezobrazí.</string>
     <string name="watch_add">Přidat hodinky</string>
     <string name="watch_add_wait">Otevřete Buddyho na hodinkách a vyberte tento telefon. Hodinky musí být s telefonem spárované přes Bluetooth.</string>
     <string name="watch_add_again">Tento pokus se nepovedl. Začněte na hodinkách znovu.</string>
@@ -1840,7 +1840,7 @@
     <string name="watch_add_tap">Teď na hodinkách klepněte na ✓.</string>
     <string name="watch_add_failed">Žádné hodinky nebyly přidány.</string>
     <string name="watch_added">Přidáno: %1$s.</string>
-    <string name="watch_need_bluetooth">Aby se Buddy spojil s hodinkami, potřebuje Bluetooth a oprávnění „Zařízení v okolí“.</string>
+    <string name="watch_need_bluetooth">Aby se Soul spojil s hodinkami, potřebuje Bluetooth a oprávnění „Zařízení v okolí“.</string>
     <string name="watch_battery">Android může Buddyho zastavit, když telefon spí. Hodinky se s ním pak nespojí.</string>
     <string name="watch_locked_switch">Schvalovat, i když je telefon zamčený</string>
     <string name="watch_locked_info">Souhlas na těchto hodinkách pak platí i bez odemčení telefonu, u kroků, které nepotřebují obrazovku.</string>
@@ -1851,9 +1851,9 @@
     <string name="watch_why">Hodinky se mohou připojit</string>
     <string name="watch_locked">Nejdřív odemkněte hodinky.</string>
     <string name="watch_refused">Z hodinek to udělat nejde.</string>
-    <string name="watch_no_answer">Buddy neodpověděl. Zkuste to znovu.</string>
+    <string name="watch_no_answer">Soul neodpověděl. Zkuste to znovu.</string>
     <string name="watch_too_long">Na odeslání je to moc dlouhé.</string>
-    <string name="watch_unsure">Buddy neví, jestli se to odeslalo. Podívejte se do chatu.</string>
+    <string name="watch_unsure">Soul neví, jestli se to odeslalo. Podívejte se do chatu.</string>
     <string name="watch_not_running">To už skončilo.</string>
     <string name="watch_card_gone">Tento krok už nečeká.</string>
     <string name="watch_card_other">Jiná relace</string>
@@ -1868,7 +1868,7 @@
     <string name="watch_rule_gone">Toto pravidlo už neexistuje.</string>
     <string name="watch_screen_off">Zapněte pro tyto hodinky „Zobrazovat obrazovku telefonu“ v Buddym na telefonu, v části Ostatní zařízení.</string>
     <string name="watch_no_picture">Teď tu není žádný obraz.</string>
-    <string name="watch_talk_busy">Buddy teď poslouchá něco jiného.</string>
+    <string name="watch_talk_busy">Soul teď poslouchá něco jiného.</string>
     <string name="watch_talk_engine">Hlasový modul telefonu hodinky neslyší. Vyberte jiný v nastavení Buddyho na telefonu.</string>
     <string name="watch_talk_failed">Nepovedlo se to. Zkuste to znovu.</string>
     <string name="watch_talk_taken">Mezitím se použil mikrofon telefonu.</string>
@@ -1885,7 +1885,7 @@
     <string name="computers_port">SSH port</string>
     <string name="computers_key_info">Přidejte tento řádek do souboru ~/.ssh/authorized_keys na počítači (ve Windows: zapněte OpenSSH Server a pak stejný soubor ve své uživatelské složce, nebo administrators_authorized_keys u účtu správce):</string>
     <string name="computers_key_making">Vytváří se Buddyho klíč…</string>
-    <string name="computers_key_failed">Buddy nemohl vytvořit svůj klíč: %1$s</string>
+    <string name="computers_key_failed">Soul nemohl vytvořit svůj klíč: %1$s</string>
     <string name="computers_copy_key">Kopírovat klíč</string>
     <string name="computers_key_copied">Klíč zkopírován</string>
     <string name="computers_check_add">Zkontrolovat a přidat</string>
@@ -1920,7 +1920,7 @@
     <string name="walk_step">%1$s (%2$d z %3$d): povolte to a pak se vraťte do Buddyho</string>
     <string name="walk_all_set">Vše nastaveno</string>
     <string name="walk_left_title">Stále chybí</string>
-    <string name="walk_left_text">Toto je stále vypnuté: %1$s. Buddy funguje i bez toho, ale umí méně.</string>
+    <string name="walk_left_text">Toto je stále vypnuté: %1$s. Soul funguje i bez toho, ale umí méně.</string>
     <string name="walk_again">Projít je znovu</string>
     <string name="walk_notify">Oznámení</string>
     <string name="walk_exact">Budíky a připomenutí</string>
@@ -1938,7 +1938,7 @@
     <string name="schedule_events_info">Zpráva se odešle i tehdy, když nastane některá z těchto událostí, nejméně 10 minut po sobě.</string>
     <string name="schedule_wifi_any">Jakákoli síť</string>
     <string name="schedule_wifi_location">Povolte polohu, abyste mohli vybrat síť: Android ukazuje názvy sítí Wi-Fi jen aplikacím s přístupem k poloze.</string>
-    <string name="schedule_wifi_named_note">Tohle potřebuje režim na pozadí. Bez něj Android skrývá název sítě, když Buddy není otevřený, a úkol se nespustí.</string>
+    <string name="schedule_wifi_named_note">Tohle potřebuje režim na pozadí. Bez něj Android skrývá název sítě, když Soul není otevřený, a úkol se nespustí.</string>
     <string name="schedule_bt_any">Jakékoli zařízení</string>
     <string name="schedule_bt_allow">Povolte zařízení v okolí: bez toho Android Buddymu o zařízeních Bluetooth neřekne.</string>
     <string name="schedule_bt_none">Žádná spárovaná zařízení.</string>
@@ -2057,7 +2057,7 @@
     <string name="conn_signed_in">Přihlášeno</string>
     <string name="conn_ready">Připraveno</string>
     <string name="conn_add_foot">Když se přihlásíte k předplatnému a jeho agent tu ještě není, nejdřív se nainstaluje.</string>
-    <string name="conn_keys_lead">Klíč od služby, která účtuje podle spotřeby, na účet majitele klíče. Buddy má klíče v telefonu zašifrované a agenti je nikdy neuvidí.</string>
+    <string name="conn_keys_lead">Klíč od služby, která účtuje podle spotřeby, na účet majitele klíče. Soul má klíče v telefonu zašifrované a agenti je nikdy neuvidí.</string>
     <string name="conn_keys_many">Mnoho modelů za jedním klíčem</string>
     <string name="conn_keys_makers">Přímo od společnosti, která modely vytváří</string>
     <string name="conn_keys_fast">Rychlé</string>
@@ -2079,7 +2079,7 @@
     <string name="conn_servers_yours">Vaše servery</string>
     <string name="conn_servers_title">Váš vlastní server s modelem</string>
     <string name="conn_servers_what">Jakýkoli server, který používá formát OpenAI: %1$s a další.</string>
-    <string name="conn_servers_address">Zadejte jeho adresu a Buddy načte modely, které nabízí. U serveru na počítači je to adresa počítače ve vaší síti, ne localhost.</string>
+    <string name="conn_servers_address">Zadejte jeho adresu a Soul načte modely, které nabízí. U serveru na počítači je to adresa počítače ve vaší síti, ne localhost.</string>
     <string name="conn_servers_private">Soukromé: co odešlete, jde na váš server a zůstává ve vaší síti.</string>
     <string name="conn_servers_key">Klíč není potřeba, pokud ho váš server nevyžaduje.</string>
     <string name="conn_servers_start">S předvyplněnou obvyklou adresou:</string>
@@ -2141,7 +2141,7 @@
     <string name="signin_pi_paste_hint">Kód, který stránka ukáže</string>
     <string name="signin_pi_send_code">Odeslat kód</string>
     <string name="signin_pi_enter_code">Zadejte na stránce tento kód (zkopíruje se, když ji otevřete):</string>
-    <string name="signin_pi_copy_code">Přihlaste se na stránce, zkopírujte kód, který ukáže, a vraťte se: o zbytek se postará Buddy.</string>
+    <string name="signin_pi_copy_code">Přihlaste se na stránce, zkopírujte kód, který ukáže, a vraťte se: o zbytek se postará Soul.</string>
     <string name="signin_pi_checking">Kontrola…</string>
     <string name="signin_pi_signed_in">Pi je přihlášené přes %1$s</string>
     <string name="signin_pi_failed">Nepřihlášeno:\n%1$s</string>
@@ -2209,11 +2209,11 @@
     <string name="files_show_more">Zobrazit více (zbývá %1$d)</string>
     <string name="files_list_failed">Tuto složku nelze zobrazit: %1$s</string>
     <string name="files_link">Odkaz na %1$s</string>
-    <string name="files_link_info">Odkaz vytvořený uvnitř Buddyho Linuxu. Buddy tu odkazy nikdy neotevírá ani nesleduje: mohou vést mimo tyto složky.</string>
+    <string name="files_link_info">Odkaz vytvořený uvnitř Buddyho Linuxu. Soul tu odkazy nikdy neotevírá ani nesleduje: mohou vést mimo tyto složky.</string>
     <string name="files_open">Otevřít</string>
     <string name="files_share">Sdílet</string>
     <string name="files_save">Uložit do stažených souborů</string>
-    <string name="files_apk_install">Buddy nemůže instalovat aplikace. Chcete-li nainstalovat tuto, otevřete ji ve správci souborů telefonu ve složce Downloads/Buddy.</string>
+    <string name="files_apk_install">Soul nemůže instalovat aplikace. Chcete-li nainstalovat tuto, otevřete ji ve správci souborů telefonu ve složce Downloads/Soul.</string>
     <string name="files_show_downloads">Zobrazit ve stažených souborech</string>
     <string name="files_rename">Přejmenovat</string>
     <string name="files_delete">Smazat</string>
@@ -2240,9 +2240,9 @@
     <string name="files_delete_failed">Ne vše šlo smazat. %1$s</string>
     <string name="files_saving">Ukládání do stažených souborů: %1$s… %2$s</string>
     <plurals name="files_saved_many">
-        <item quantity="one">Do složky Downloads/Buddy byl uložen %1$d soubor.</item>
-        <item quantity="few">Do složky Downloads/Buddy byly uloženy %1$d soubory.</item>
-        <item quantity="other">Do složky Downloads/Buddy bylo uloženo %1$d souborů.</item>
+        <item quantity="one">Do složky Downloads/Soul byl uložen %1$d soubor.</item>
+        <item quantity="few">Do složky Downloads/Soul byly uloženy %1$d soubory.</item>
+        <item quantity="other">Do složky Downloads/Soul bylo uloženo %1$d souborů.</item>
     </plurals>
     <string name="files_save_failed">Nepodařilo se uložit %1$s: %2$s</string>
     <string name="files_rename_failed">Soubor %1$s se nepodařilo přejmenovat: %2$s</string>
@@ -2378,8 +2378,8 @@
     <string name="signin_opencode_signed_in">Přihlášeno k OpenCode: %1$s</string>
     <string name="signin_opencode_account_note">Účet OpenCode přidá jeho placené modely. Modely Zen se účtují na váš účet a s ním přijdou i pokyny, dovednosti a nástroje vaší organizace.</string>
     <string name="signin_opencode_needs_update">Přihlášení potřebuje OpenCode 2.3 nebo novější. Nejdřív zkontrolujte aktualizace.</string>
-    <string name="signin_approve_opencode">Zkontrolujte, že stránka ukazuje %1$s, a pak přihlášení schvalte. Buddy se vrátí sám.</string>
-    <string name="signin_remote_opencode">Na libovolném zařízení otevřete odkaz níže, přihlaste se k OpenCode a schvalte kód. Buddy přihlášení sám dokončí.</string>
+    <string name="signin_approve_opencode">Zkontrolujte, že stránka ukazuje %1$s, a pak přihlášení schvalte. Soul se vrátí sám.</string>
+    <string name="signin_remote_opencode">Na libovolném zařízení otevřete odkaz níže, přihlaste se k OpenCode a schvalte kód. Soul přihlášení sám dokončí.</string>
     <string name="signin_opencode_sign_out">Odhlásit se z OpenCode</string>
     <string name="signin_opencode_sign_out_title">Odhlásit se z OpenCode?</string>
     <string name="signin_opencode_sign_out_text">Modely Zen, a bez klíče Go i modely Go, přestanou v Buddym fungovat, dokud se znovu nepřihlásíte. Bezplatné modely zůstanou. Odebere se tím i účet OpenCode přidaný v terminálu.</string>
@@ -2387,7 +2387,7 @@
     <string name="go_key_add">Přidat klíč OpenCode Go</string>
     <string name="go_key_change">Změnit klíč OpenCode Go</string>
     <string name="go_key_title">Klíč OpenCode Go</string>
-    <string name="go_key_info">Vložte klíč API ze své OpenCode Console. Buddy ho předá OpenCode, který ho uchovává v Buddyho Linuxu: modely Go fungují jen přes samotný OpenCode. Buddy si žádnou kopii nenechává a v zálohách klíč není.</string>
+    <string name="go_key_info">Vložte klíč API ze své OpenCode Console. Soul ho předá OpenCode, který ho uchovává v Buddyho Linuxu: modely Go fungují jen přes samotný OpenCode. Soul si žádnou kopii nenechává a v zálohách klíč není.</string>
     <string name="go_key_hint">Váš klíč OpenCode</string>
     <string name="go_key_wrong">To nevypadá jako klíč.</string>
     <string name="go_key_saving">Předává se klíč do OpenCode…</string>
@@ -2397,7 +2397,7 @@
     <string name="go_key_on">Klíč OpenCode Go uložen.</string>
     <string name="go_key_remove">Odebrat klíč</string>
     <string name="go_key_remove_title">Odebrat klíč OpenCode Go?</string>
-    <string name="go_key_remove_text">Buddy svůj klíč z OpenCode odebere. Modely Go pak potřebují váš účet OpenCode nebo klíč Go, který jste přidali v terminálu.</string>
+    <string name="go_key_remove_text">Soul svůj klíč z OpenCode odebere. Modely Go pak potřebují váš účet OpenCode nebo klíč Go, který jste přidali v terminálu.</string>
     <string name="go_key_remove_failed">OpenCode klíč neodebral. %1$s</string>
     <string name="go_key_removed">Klíč OpenCode Go byl odebrán.</string>
     <string name="conn_opencode_go">OpenCode Go</string>
@@ -2405,12 +2405,12 @@
     <string name="conn_opencode_account_in">Účet OpenCode je přihlášený</string>
     <string name="models_opencode_zen">OpenCode Zen (účtuje se na váš účet)</string>
     <string name="agents_opencode_account">Účet OpenCode</string>
-    <string name="backup_opencode_left_out">Záznamy OpenCode o jeho chatech v ní nejsou: Buddy z nich nedokázal odstranit přihlašovací údaje OpenCode.</string>
-    <string name="backup_opencode_kept">Záznamy OpenCode o jeho chatech se neobnovily: Buddy z nich nedokázal odstranit přihlašovací údaje. Nainstalujte OpenCode a pak zálohu obnovte znovu.</string>
-    <string name="backup_opencode_not_restored">Záznamy OpenCode o jeho chatech se neobnovily: Buddy z nich nedokázal odstranit přihlašovací údaje a ponechat ty, které patří tomuto telefonu.</string>
+    <string name="backup_opencode_left_out">Záznamy OpenCode o jeho chatech v ní nejsou: Soul z nich nedokázal odstranit přihlašovací údaje OpenCode.</string>
+    <string name="backup_opencode_kept">Záznamy OpenCode o jeho chatech se neobnovily: Soul z nich nedokázal odstranit přihlašovací údaje. Nainstalujte OpenCode a pak zálohu obnovte znovu.</string>
+    <string name="backup_opencode_not_restored">Záznamy OpenCode o jeho chatech se neobnovily: Soul z nich nedokázal odstranit přihlašovací údaje a ponechat ty, které patří tomuto telefonu.</string>
     <string name="storage_title">Úložiště</string>
-    <string name="storage_row">Co Buddy uchovává v tomto telefonu a co můžete uvolnit</string>
-    <string name="storage_uses">Buddy zabírá %1$s</string>
+    <string name="storage_row">Co Soul uchovává v tomto telefonu a co můžete uvolnit</string>
+    <string name="storage_uses">Soul zabírá %1$s</string>
     <string name="storage_free">V telefonu je volných %1$s</string>
     <string name="storage_measuring">Měření… zatím %1$s</string>
     <string name="storage_measuring_short">Měření…</string>
@@ -2438,11 +2438,11 @@
     <string name="storage_steps_info">Co ukazuje „Zobrazit kroky“, pro poslední 3 běhy každého chatu</string>
     <string name="storage_backups">Zálohy</string>
     <plurals name="storage_backups_count">
-        <item quantity="one">%1$d záloha v Downloads/Buddy, do součtu nezapočítaná</item>
-        <item quantity="few">%1$d zálohy v Downloads/Buddy, do součtu nezapočítané</item>
-        <item quantity="other">%1$d záloh v Downloads/Buddy, do součtu nezapočítaných</item>
+        <item quantity="one">%1$d záloha v Downloads/Soul, do součtu nezapočítaná</item>
+        <item quantity="few">%1$d zálohy v Downloads/Soul, do součtu nezapočítané</item>
+        <item quantity="other">%1$d záloh v Downloads/Soul, do součtu nezapočítaných</item>
     </plurals>
-    <string name="storage_backups_info">V Downloads/Buddy, vytvořeno na tomto telefonu</string>
+    <string name="storage_backups_info">V Downloads/Soul, vytvořeno na tomto telefonu</string>
     <string name="storage_backup_delete">Smazat tuto zálohu?</string>
     <string name="storage_projects_info">Projekty a vlastní složky chatů</string>
     <string name="storage_agent_info">Program, nastavení a konverzace</string>
@@ -2547,7 +2547,7 @@
     <string name="auto_state_no_time">na limitu, čas neuveden</string>
     <string name="auto_state_not_set_up">není nastaveno</string>
     <string name="auto_sheet_title">Agenti režimu Auto</string>
-    <string name="auto_sheet_footer">Časy pocházejí ze zprávy každého agenta. Toho, který čas neuvede, Buddy během čekání zkouší znovu každou hodinu.</string>
+    <string name="auto_sheet_footer">Časy pocházejí ze zprávy každého agenta. Toho, který čas neuvede, Soul během čekání zkouší znovu každou hodinu.</string>
     <string name="auto_untick_running">%1$s dokončí, co právě dělá. Vaši další zprávu dostane %2$s.</string>
     <string name="auto_untick_running_none">%1$s dokončí, co právě dělá. Pro další zprávu zaškrtněte jiného agenta.</string>
     <string name="auto_pick_model">Vybrat místo toho model</string>
@@ -2555,16 +2555,16 @@
     <string name="auto_chip_waiting">Auto · čeká</string>
     <string name="auto_note_before">Auto: %1$s je na limitu, zpět bude asi za %2$s. Pokračuje %3$s.</string>
     <string name="auto_note_before_no_time">Auto: %1$s je na limitu. Pokračuje %2$s.</string>
-    <string name="auto_note_all_out">Auto: všichni bezplatní agenti jsou na limitu. %1$s bude zpět asi za %2$s a Buddy s ním pak bude pokračovat.</string>
-    <string name="auto_note_all_out_mixed">Auto: všichni bezplatní agenti jsou na limitu. %1$s bude zpět asi za %2$s a Buddy každou hodinu zkouší ostatní. Pokračovat bude s prvním, který se vrátí.</string>
-    <string name="auto_note_all_out_hourly">Auto: všichni bezplatní agenti jsou na limitu. Žádný neuvedl čas, takže je Buddy zkouší každou hodinu a bude pokračovat s prvním, který se vrátí.</string>
+    <string name="auto_note_all_out">Auto: všichni bezplatní agenti jsou na limitu. %1$s bude zpět asi za %2$s a Soul s ním pak bude pokračovat.</string>
+    <string name="auto_note_all_out_mixed">Auto: všichni bezplatní agenti jsou na limitu. %1$s bude zpět asi za %2$s a Soul každou hodinu zkouší ostatní. Pokračovat bude s prvním, který se vrátí.</string>
+    <string name="auto_note_all_out_hourly">Auto: všichni bezplatní agenti jsou na limitu. Žádný neuvedl čas, takže je Soul zkouší každou hodinu a bude pokračovat s prvním, který se vrátí.</string>
     <string name="auto_note_busy">Auto: %1$s je teď přetížený. Pokračuje %2$s.</string>
     <string name="auto_note_unavailable">Auto: %1$s není k dispozici. Pokračuje %2$s.</string>
     <string name="auto_skip">Další</string>
     <string name="auto_skip_desc">Přejít na dalšího agenta</string>
     <string name="auto_note_skipped">Auto: %1$s dlouho neodpovídal, takže jste ho přeskočili. Pokračuje %2$s.</string>
     <string name="auto_note_skipped_after">Auto: %1$s dlouho neodpovídal, takže jste ho přeskočili. %2$s naváže na jeho práci a hotové kroky nebude opakovat.</string>
-    <string name="auto_note_all_busy">Auto: všichni bezplatní agenti jsou teď přetížení nebo na limitu. Buddy to zkouší každou minutu a bude pokračovat s prvním, který odpoví.</string>
+    <string name="auto_note_all_busy">Auto: všichni bezplatní agenti jsou teď přetížení nebo na limitu. Soul to zkouší každou minutu a bude pokračovat s prvním, který odpoví.</string>
     <string name="auto_waiting_card">Auto čeká na bezplatného agenta.</string>
     <string name="auto_last_tried">Naposledy vyzkoušen %1$s.</string>
     <string name="auto_stop_waiting">Přestat čekat</string>
@@ -2586,8 +2586,8 @@
     <string name="models_default_muse">Výchozí model Muse Code</string>
     <string name="setup_step_signin_vibe">Svým účtem Mistral, nebo klíčem Mistral API vloženým do Buddyho. Stačí i bezplatný tarif Mistralu.</string>
     <string name="setup_step_signin_muse">Svým účtem Meta (otevře se prohlížeč; potvrďte tam kód), nebo klíčem Meta API vloženým do Buddyho.</string>
-    <string name="setup_step_install_vibe">Buddy si stáhne vlastní malý Linux a %1$s (asi 180 MB s Pythonem).</string>
-    <string name="setup_step_install_muse">Buddy si stáhne vlastní malý Linux a %1$s od Mety (asi 480 MB).</string>
+    <string name="setup_step_install_vibe">Soul si stáhne vlastní malý Linux a %1$s (asi 180 MB s Pythonem).</string>
+    <string name="setup_step_install_muse">Soul si stáhne vlastní malý Linux a %1$s od Mety (asi 480 MB).</string>
     <string name="agents_on_vibe">S vaším klíčem Mistral API</string>
     <string name="agents_on_mistral">S vaším účtem Mistral</string>
     <string name="agents_on_muse">S vaším účtem Meta</string>
@@ -2598,7 +2598,7 @@
     <string name="onboarding_brain_vibe">Používá váš účet Mistral nebo klíč API (stačí i bezplatný tarif Mistralu).</string>
     <string name="onboarding_brain_muse">Používá váš účet Meta nebo klíč Meta API.</string>
     <string name="onboarding_agent_sign_in_vibe">Přihlaste se svým účtem Mistral, nebo vložte klíč Mistral API.</string>
-    <string name="onboarding_agent_sign_in_muse">Přihlaste se svým účtem Meta: otevře se prohlížeč; potvrďte tam kód a Buddy se vrátí sám. Funguje i klíč Meta API.</string>
+    <string name="onboarding_agent_sign_in_muse">Přihlaste se svým účtem Meta: otevře se prohlížeč; potvrďte tam kód a Soul se vrátí sám. Funguje i klíč Meta API.</string>
     <string name="onboarding_agent_download_vibe">Jednou se stáhne asi 180 MB (Buddyho Linux, Python a Mistral Vibe).</string>
     <string name="onboarding_agent_download_muse">Jednou se stáhne asi 480 MB (Buddyho Linux a Muse Code od Mety).</string>
     <string name="signin_install_sub_vibe">Spouští Mistral Vibe uvnitř Buddyho s vaším klíčem Mistral API (stačí i bezplatný tarif Mistralu).</string>
@@ -2606,15 +2606,15 @@
     <string name="signin_install_size_vibe">Jednou se stáhne asi 180 MB: Buddyho Linux, Python a Mistral Vibe. Po instalaci zabere asi 600 MB. Pokud můžete, použijte Wi-Fi.</string>
     <string name="signin_install_size_muse">Jednou se stáhne asi 480 MB: Buddyho Linux a Muse Code od Mety. Pokud můžete, použijte Wi-Fi.</string>
     <string name="signin_title_vibe">Přihlášení k Mistral Vibe</string>
-    <string name="signin_sub_vibe">Použijte svůj účet Mistral: otevře se prohlížeč, přihlásíte se a Buddy sám získá klíč API pro Vibe. Nebo vložte klíč, který jste si vytvořili. Stačí i bezplatný tarif Mistralu.</string>
-    <string name="signin_remote_vibe">Na libovolném zařízení otevřete odkaz níže a přihlaste se ke svému účtu Mistral. Buddy přihlášení sám dokončí.</string>
-    <string name="signin_approve_vibe">Na stránce se přihlaste ke svému účtu Mistral. Buddy získá klíč a vrátí se sám.</string>
+    <string name="signin_sub_vibe">Použijte svůj účet Mistral: otevře se prohlížeč, přihlásíte se a Soul sám získá klíč API pro Vibe. Nebo vložte klíč, který jste si vytvořili. Stačí i bezplatný tarif Mistralu.</string>
+    <string name="signin_remote_vibe">Na libovolném zařízení otevřete odkaz níže a přihlaste se ke svému účtu Mistral. Soul přihlášení sám dokončí.</string>
+    <string name="signin_approve_vibe">Na stránce se přihlaste ke svému účtu Mistral. Soul získá klíč a vrátí se sám.</string>
     <string name="signin_with_mistral">Přihlásit se přes Mistral</string>
     <string name="signin_title_muse">Přihlášení k Muse Code</string>
-    <string name="signin_sub_muse">Použijte svůj účet Meta: otevře se prohlížeč s kódem; potvrďte ho tam a Buddy se vrátí sám. Nebo vložte klíč Meta API.</string>
+    <string name="signin_sub_muse">Použijte svůj účet Meta: otevře se prohlížeč s kódem; potvrďte ho tam a Soul se vrátí sám. Nebo vložte klíč Meta API.</string>
     <string name="signin_with_meta">Přihlásit se přes Meta</string>
     <string name="signin_key_change">Použít jiný klíč</string>
-    <string name="signin_remote_muse">Na libovolném zařízení otevřete odkaz níže, přihlaste se ke svému účtu Meta a potvrďte kód. Buddy přihlášení sám dokončí.</string>
+    <string name="signin_remote_muse">Na libovolném zařízení otevřete odkaz níže, přihlaste se ke svému účtu Meta a potvrďte kód. Soul přihlášení sám dokončí.</string>
     <string name="signin_key_title_vibe">Klíč Mistral API</string>
     <string name="signin_key_title_muse">Klíč Meta API</string>
     <string name="signin_key_info_vibe">Vytvořte klíč na stránce, kterou otevře tlačítko „Získat klíč“, zkopírujte ho a vložte sem. Zůstane v Buddyho Linuxu, ve vlastním souboru Vibe (~/.vibe/.env).</string>
@@ -2624,9 +2624,9 @@
     <string name="signin_key_wrong">To nevypadá jako klíč. Vložte celý klíč bez mezer.</string>
     <string name="signin_key_busy">Nejdřív přihlášení dokončete nebo zrušte, potom klíč uložte.</string>
     <string name="signin_key_failed">Klíč se neuložil:\n%1$s</string>
-    <string name="signin_key_timeout">Trvalo to déle než minutu, takže to Buddy zastavil.</string>
+    <string name="signin_key_timeout">Trvalo to déle než minutu, takže to Soul zastavil.</string>
     <string name="signin_key_saved_vibe">Běží s vaším klíčem Mistral API. Kolik to stojí, záleží na tarifu tohoto klíče u Mistralu.</string>
-    <string name="signin_vibe_account">Přihlášeno vaším účtem Mistral: Buddy z něj získal klíč API pro Vibe. Kolik to stojí, záleží na vašem tarifu u Mistralu.</string>
+    <string name="signin_vibe_account">Přihlášeno vaším účtem Mistral: Soul z něj získal klíč API pro Vibe. Kolik to stojí, záleží na vašem tarifu u Mistralu.</string>
     <string name="signin_key_saved_muse">Běží s klíčem Meta API, který jste přidali.</string>
     <string name="signin_muse_account">Běží s vaším účtem Meta.</string>
     <string name="voice_bar_delete">Smazat nahrávku</string>
@@ -2645,7 +2645,7 @@
     <string name="account_tagline_hermes">Používá připojené předplatné nebo klíč API</string>
     <string name="models_default_hermes">Výchozí model Hermes</string>
     <string name="setup_step_signin_hermes">Přihlaste se pomocí předplatného ChatGPT nebo Claude, případně připojte jiného poskytovatele nebo klíč API.</string>
-    <string name="setup_step_install_hermes">Buddy si stáhne vlastní malý Linux a %1$s (s Pythonem asi 210 MB).</string>
+    <string name="setup_step_install_hermes">Soul si stáhne vlastní malý Linux a %1$s (s Pythonem asi 210 MB).</string>
     <string name="onboarding_brain_hermes">Používá vaše předplatné ChatGPT nebo Claude, případně klíč API. Pamatuje si, co se naučí, a vytváří si vlastní dovednosti.</string>
     <string name="onboarding_agent_sign_in_hermes">Přihlaste se pomocí předplatného ChatGPT nebo Claude, případně připojte jiného poskytovatele nebo klíč API.</string>
     <string name="onboarding_agent_download_hermes">Jednou se stáhne asi 210 MB (Buddyho Linux, Python a Hermes).</string>
@@ -2795,11 +2795,11 @@
     <string name="core_why_speech">Čte se odpověď nahlas</string>
     <string name="core_why_ending">Dokončování</string>
     <string name="core_continue">Klepnutím pokračujte</string>
-    <string name="core_terminal_switch">I když Buddy není otevřený</string>
-    <string name="core_terminal_switch_info">Agenti ve vašich vlastních terminálech pak mohou kdykoli používat nástroje telefonu. Dokud je tato možnost zapnutá, zůstává zobrazené oznámení. Vypnuto: odpověď dostanou, jen když je Buddy otevřený nebo pracuje.</string>
-    <string name="core_battery_schedule">Pro Buddyho je zapnutá optimalizace baterie. Pokud Buddy není otevřený, když má úkol začít, může ho Android pozdržet, dokud neklepnete na oznámení.</string>
+    <string name="core_terminal_switch">I když Soul není otevřený</string>
+    <string name="core_terminal_switch_info">Agenti ve vašich vlastních terminálech pak mohou kdykoli používat nástroje telefonu. Dokud je tato možnost zapnutá, zůstává zobrazené oznámení. Vypnuto: odpověď dostanou, jen když je Soul otevřený nebo pracuje.</string>
+    <string name="core_battery_schedule">Pro Buddyho je zapnutá optimalizace baterie. Pokud Soul není otevřený, když má úkol začít, může ho Android pozdržet, dokud neklepnete na oznámení.</string>
     <string name="core_battery_allow">Vypnout optimalizaci baterie</string>
-    <string name="core_battery_rules">Pro Buddyho je zapnutá optimalizace baterie. Pokud Buddy není otevřený, když přijde odpovídající oznámení, může Android pravidlo pozdržet, dokud neklepnete na oznámení. Android se vás teď zeptá.</string>
+    <string name="core_battery_rules">Pro Buddyho je zapnutá optimalizace baterie. Pokud Soul není otevřený, když přijde odpovídající oznámení, může Android pravidlo pozdržet, dokud neklepnete na oznámení. Android se vás teď zeptá.</string>
 
     <!-- ===== Settings, Storage: the automatic cleanup and its notifications ===== -->
     <!-- Settings, Storage: a switch. Once a day Buddy clears the download caches of its Linux by itself. -->
@@ -2810,31 +2810,31 @@
     <!-- A switch: a notification when Buddy uses much more storage than before. -->
     <string name="maint_growth">Upozornit na rychlý růst</string>
     <!-- Under maint_growth. %1$s = a size, 1 GB. -->
-    <string name="maint_rate">Když Buddy za den naroste o více než %1$s. Kontroluje se zhruba každé 3 hodiny.</string>
+    <string name="maint_rate">Když Soul za den naroste o více než %1$s. Kontroluje se zhruba každé 3 hodiny.</string>
     <!-- A switch: a notification when downloads are left after a cleanup. -->
     <string name="maint_residue">Upozornit, co zbylo</string>
     <!-- Under maint_residue. %1$s = a size, e.g. 250 MB. -->
     <string name="maint_residue_info">Když stažené soubory npm a pip i po úklidu zabírají více než %1$s.</string>
     <!-- Above a choice of sizes (5 GB, 8 GB...) and maint_off: a notification when Buddy uses more than that. -->
-    <string name="maint_limit">Upozornit, když Buddy zabírá více než</string>
+    <string name="maint_limit">Upozornit, když Soul zabírá více než</string>
     <!-- The first choice under maint_limit: no notification. Short. -->
     <string name="maint_off">Ne</string>
     <!-- In place of the list of cleanups, before the first one. -->
     <string name="maint_empty">Zatím žádný úklid.</string>
     <!-- A notification. %1$s = what Buddy uses, %2$s = the size picked under maint_limit. -->
-    <string name="maint_alert">Buddy zabírá %1$s, více než nastavených %2$s.</string>
+    <string name="maint_alert">Soul zabírá %1$s, více než nastavených %2$s.</string>
     <!-- The switch maint_title couldn't be turned on. -->
     <string name="maint_failed">Nepodařilo se zapnout: Android nepřijal denní úlohu.</string>
     <!-- A notification. %1$s = a size, %2$s = a time, e.g. 3 hr. -->
-    <string name="maint_grew">Buddy narostl o %1$s za %2$s.</string>
+    <string name="maint_grew">Soul narostl o %1$s za %2$s.</string>
     <!-- A notification after a cleanup. %1$s = a size. -->
     <string name="maint_left">Stažené soubory npm a pip stále zabírají %1$s.</string>
     <!-- Beside the switches above when their notifications can't show. -->
     <string name="maint_blocked">Oznámení o úložišti jsou v nastavení Androidu vypnutá.</string>
     <!-- In the list of cleanups, after its date: it didn't run, or stopped, and is tried again later. -->
-    <string name="maint_defer">Odloženo: Buddy byl zaneprázdněn</string>
+    <string name="maint_defer">Odloženo: Soul byl zaneprázdněn</string>
     <!-- Under maint_read, when Buddy's growth in a day isn't known. -->
-    <string name="maint_gap">Poslední kontrola byla příliš dávno, takže nejde říct, jak rychle Buddy roste.</string>
+    <string name="maint_gap">Poslední kontrola byla příliš dávno, takže nejde říct, jak rychle Soul roste.</string>
     <!-- Before a date and the size Buddy had then: the last time it was measured. -->
     <string name="maint_read">Poslední kontrola</string>
 </resources>

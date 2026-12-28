@@ -321,13 +321,18 @@ final class Helper {
                 mergeAgents(c, f[0], Integer.parseInt(f[2], 8));
                 continue;
             }
-            LinuxPath.write(root, place(c, f[1]), o -> {
-                try (InputStream in = c.getAssets().open(f[0])) {
-                    byte[] buf = new byte[8192];
-                    int n;
-                    while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
-                }
-            }, Integer.parseInt(f[2], 8));
+            try {
+                LinuxPath.write(root, place(c, f[1]), o -> {
+                    try (InputStream in = c.getAssets().open(f[0])) {
+                        byte[] buf = new byte[8192];
+                        int n;
+                        while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
+                    }
+                }, Integer.parseInt(f[2], 8));
+            } catch (IOException e) {
+                throw new IOException("Missing or unreadable bundled Linux file: " + f[0]
+                        + " (" + e.getMessage() + ")", e);
+            }
         }
         LinuxPath.folder(root, "root/.buddy/sessions");
         writePrompts(c); // (with the skill, which agents started outside Buddy's chats read too)

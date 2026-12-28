@@ -262,7 +262,7 @@ final class Attachments {
         if (f == null || !f.isFile()) return false;
         try (Cursor q = c.getContentResolver().query(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
                 new String[]{OpenableColumns.DISPLAY_NAME}, "relative_path = ? AND _size = ? AND is_pending = 0",
-                new String[]{"Download/Buddy/", String.valueOf(f.length())}, null)) {
+                new String[]{"Download/Soul/", String.valueOf(f.length())}, null)) {
             while (q != null && q.moveToNext()) if (isApk(String.valueOf(q.getString(0)))) return true;
         } catch (Exception ignored) { // (not told: the sheet offers to save it)
         }
@@ -279,9 +279,9 @@ final class Attachments {
                 a.getString(there ? R.string.files_show_downloads : R.string.files_save), false, there ? () -> showDownloads(a) : save);
     }
 
-    /** The phone's own files app at Downloads/Buddy; Android's Downloads when it doesn't open folders for others. */
+    /** The phone's own files app at Downloads/Soul; Android's Downloads when it doesn't open folders for others. */
     private static void showDownloads(android.app.Activity a) {
-        Uri folder = android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download/Buddy");
+        Uri folder = android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:Download/Soul");
         android.content.Intent[] ways = {
                 new android.content.Intent(android.content.Intent.ACTION_VIEW)
                         .setDataAndType(folder, android.provider.DocumentsContract.Document.MIME_TYPE_DIR),

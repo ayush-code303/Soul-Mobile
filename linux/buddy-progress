@@ -106,22 +106,30 @@ case "${1:-}" in
     a=$2
     shift 2
     parent=$$
-    mark=$(mktemp) || mark=/dev/null
+    mark=$(mktemp) || mark=""
     watch "$a" & w=$!
-    trap 'kill "$w" 2>/dev/null; rm -f "$mark" "$mark.seen" "$mark.seen.new"' EXIT
+    trap 'kill "$w" 2>/dev/null; [ -z "$mark" ] || rm -f "$mark" "$mark.seen" "$mark.seen.new" "$mark.rc"' EXIT
     trap 'exit 143' TERM INT HUP
-    set -o pipefail
-    "$@" 2>&1 </dev/null | tail -n 8
-    exit $? ;;
+    if [ -n "$mark" ]; then
+      ( "$@" 2>&1 </dev/null; echo $? >"$mark.rc" ) | tail -n 8
+      rc=$(cat "$mark.rc" 2>/dev/null)
+      exit "${rc:-1}"
+    else
+      "$@" 2>&1 </dev/null | tail -n 8
+      exit $?
+    fi ;;
   apk)
     shift
     # (apk writes "<bytes>/<of how many> install" lines, hundreds of them, beside what it says: said a hundred times
     # at most. Its own words and its exit status stay as they are.)
-    set -o pipefail
-    { apk --progress-fd 3 "$@" 3>&1 >&4 2>&4 | awk -F '[/ ]' '
+    rcf=$(mktemp) || rcf=""
+    trap '[ -z "$rcf" ] || rm -f "$rcf"' EXIT
+    { ( apk --progress-fd 3 "$@" 3>&1 >&4 2>&4; _rc=$?; [ -z "$rcf" ] || echo "$_rc" >"$rcf" ) | awk -F '[/ ]' '
         $2 > 0 && int($1 * 100 / $2) != last { last = int($1 * 100 / $2); print "BUDDY_PROGRESS tools " $1 " " $2; fflush() }'
     } 4>&1
-    exit $? ;;
+    rc=$([ -n "$rcf" ] && cat "$rcf" 2>/dev/null)
+    [ -z "$rcf" ] || rm -f "$rcf"
+    exit "${rc:-1}" ;;
   file)
     parent=$PPID
     while kill -0 "$parent" 2>/dev/null; do

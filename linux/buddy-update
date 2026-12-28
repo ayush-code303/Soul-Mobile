@@ -51,12 +51,17 @@ num() { grep -oE '[0-9]+[.][0-9]+[.][0-9]+' | sed -n 1p; }
 # The version that answers in that folder of programs ($BIN: the one in use); the new Copilot from where it unpacked.
 # Fails when the program fails or hangs (pipefail), even if it printed a version first.
 version_in() {
+  _vrcf=$(mktemp) || _vrcf=""
   case $a in
-    pi) PI_SKIP_VERSION_CHECK=1 timeout 120 "$1/pi" --version ;;
-    copilot) if [ "$1" = "$BIN" ]; then timeout 120 /root/.local/bin/copilot --version
-             else COPILOT_AUTO_UPDATE=false timeout 120 node "$staged/index.js" --version; fi ;;
-    *) timeout 120 "$1/$bin" --version ;;
+    pi) ( PI_SKIP_VERSION_CHECK=1 timeout 120 "$1/pi" --version; _rc=$?; [ -z "$_vrcf" ] || echo "$_rc" >"$_vrcf" ) ;;
+    copilot) ( if [ "$1" = "$BIN" ]; then timeout 120 /root/.local/bin/copilot --version
+               else COPILOT_AUTO_UPDATE=false timeout 120 node "$staged/index.js" --version; fi
+               _rc=$?; [ -z "$_vrcf" ] || echo "$_rc" >"$_vrcf" ) ;;
+    *) ( timeout 120 "$1/$bin" --version; _rc=$?; [ -z "$_vrcf" ] || echo "$_rc" >"$_vrcf" ) ;;
   esac 2>/dev/null </dev/null 9>&- | num
+  _vrc=$([ -n "$_vrcf" ] && cat "$_vrcf" 2>/dev/null)
+  [ -z "$_vrcf" ] || rm -f "$_vrcf"
+  [ "${_vrc:-1}" = 0 ]
 }
 
 # A switch not seen through goes back as it was: the links to its programs and a Copilot it unpacked first, the
@@ -146,9 +151,16 @@ unlink_hard() {
   [ -z "$(find "$NEW" -name '.l2s.*' | head -n 1)" ]
 }
 
-set -o pipefail
 : >"$LOG"
-v=${BUDDY_UPDATE_VERSION:-$(npm view "$pkg" version 2>>"$LOG" | num)}
+if [ -n "${BUDDY_UPDATE_VERSION:-}" ]; then
+  v=$BUDDY_UPDATE_VERSION
+else
+  _vrcf=$(mktemp) || _vrcf=""
+  v=$( ( npm view "$pkg" version 2>>"$LOG"; _rc=$?; [ -z "$_vrcf" ] || echo "$_rc" >"$_vrcf" ) | num )
+  _vrc=$([ -n "$_vrcf" ] && cat "$_vrcf" 2>/dev/null)
+  [ -z "$_vrcf" ] || rm -f "$_vrcf"
+  [ "${_vrc:-1}" = 0 ] || v=""
+fi
 [ -n "$v" ] || { tail -n 3 "$LOG"; fail find "Couldn't find $pkg's newest version on npm."; }
 echo "BUDDY_TO $v"
 have=$(version_in "$BIN") || have=
@@ -165,8 +177,12 @@ if [ -z "${BUDDY_UPDATE_SPEC:-}" ] && [ -f "${0%/*}/buddy-progress" ]; then
   sh "${0%/*}/buddy-progress" npm "$pkg@$v" $flags 2>/dev/null </dev/null 9>&- &
   looks=$!
 fi
-npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&- | tee -a "$LOG" \
-  || fail install "npm couldn't install $pkg $v."
+_nrcf=$(mktemp) || _nrcf=""
+( npm install -g --prefix "$NEW" --no-fund --no-audit --loglevel http $flags $allow "${BUDDY_UPDATE_SPEC:-$pkg@$v}" 2>&1 9>&-
+  _rc=$?; [ -z "$_nrcf" ] || echo "$_rc" >"$_nrcf" ) | tee -a "$LOG"
+_nrc=$([ -n "$_nrcf" ] && cat "$_nrcf" 2>/dev/null)
+[ -z "$_nrcf" ] || rm -f "$_nrcf"
+[ "${_nrc:-1}" = 0 ] || fail install "npm couldn't install $pkg $v."
 [ -z "$looks" ] || kill "$looks" 2>/dev/null
 looks=""
 echo "BUDDY_PROGRESS install 0 0"

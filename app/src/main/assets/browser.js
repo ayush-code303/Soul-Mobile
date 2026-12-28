@@ -255,7 +255,7 @@
         var host = frameHost(n);
         if (host && host !== location.host) {
           flush();
-          lines.push('(embedded frame from ' + host + ': Buddy can\'t read or use it; the user can, in the live view)');
+          lines.push('(embedded frame from ' + host + ': Soul can\'t read or use it; the user can, in the live view)');
         }
         return;
       }

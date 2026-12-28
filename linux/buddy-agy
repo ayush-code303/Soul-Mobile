@@ -66,7 +66,7 @@ mark() { mkdir -p "$R/etc/buddy" && { echo "$1"; seen; } >"$MARK.new" && mv -f "
 gcompat() {
   apk info -W "$LOADER" 2>/dev/null | grep -q gcompat || return 1
   say "Antigravity needs glibc's own $LOADER, and Alpine's gcompat package has another one there."
-  say "To use Antigravity, remove that package in Buddy's terminal (apk del gcompat) and try again."
+  say "To use Antigravity, remove that package in Soul's terminal (apk del gcompat) and try again."
 }
 
 deb() { # deb <its path at Debian's> <SHA-256> <SHA-1>: its libraries into $WORK/glibc
@@ -86,7 +86,7 @@ deb() { # deb <its path at Debian's> <SHA-256> <SHA-1>: its libraries into $WORK
 }
 
 put_glibc() {
-  [ "$(uname -m)" = aarch64 ] || { say "Buddy has glibc for arm64 phones only."; return 1; }
+  [ "$(uname -m)" = aarch64 ] || { say "Soul has glibc for arm64 phones only."; return 1; }
   if ! command -v bsdtar >/dev/null; then
     out=$(apk --wait 120 add -q libarchive-tools 2>&1) || { say "Couldn't install libarchive-tools: $out"; return 1; }
   fi
@@ -137,7 +137,7 @@ install_agy() {
   sum=$(printf '%s' "$m" | jq -r '.sha512 // empty' 2>/dev/null)
   case $new:$url:$sum in
     [0-9]*:https://*.tar.gz:????????*) ;;
-    *) tell BUDDY_FAIL find; fail "Google's answer about Antigravity's newest version isn't one Buddy knows: $(printf '%s' "$m" | head -c 200)" ;;
+    *) tell BUDDY_FAIL find; fail "Google's answer about Antigravity's newest version isn't one Soul knows: $(printf '%s' "$m" | head -c 200)" ;;
   esac
   tell "BUDDY_TO $new"
   if [ -x "$BIN" ]; then

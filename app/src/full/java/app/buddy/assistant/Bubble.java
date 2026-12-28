@@ -199,7 +199,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         face.setBackground(null);
         face.setElevation(dp(5));
         showFace(R.drawable.bubble_face);
-        face.setContentDescription("Buddy");
+        face.setContentDescription("Soul");
         // room around the face for the working ring
         bubbleFrame.setPaddingRelative(dp(4), dp(4), dp(4), dp(4));
         bubbleFrame.setClipToPadding(false);
@@ -367,7 +367,7 @@ final class Bubble extends Cards implements ChatHub.Listener {
         titles.setPaddingRelative(dp(4), dp(2), dp(4), dp(2));
         titles.setOnClickListener(v -> toggleSessionList());
         header = new TextView(svc);
-        header.setText("Buddy");
+        header.setText("Soul");
         header.setTextColor(Ui.TEXT);
         header.setTypeface(Ui.sans(svc, 600));
         header.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);

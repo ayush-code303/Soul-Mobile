@@ -119,7 +119,7 @@ EOF
 # goes where a pasted one goes (Vibe's .env, as Account.useKey keeps it), under a comment line that tells Buddy it came
 # from the account's sign-in (a pasted key's save drops that line); it's never printed.
 sign_in() {
-  [ -x "$PY/bin/python3" ] || { say "Mistral Vibe isn't installed in $V. Install it in Buddy's Settings."; return 1; }
+  [ -x "$PY/bin/python3" ] || { say "Mistral Vibe isn't installed in $V. Install it in Soul's Settings."; return 1; }
   "$PY/bin/python3" -I - <<'EOF'
 import asyncio, os, sys
 from vibe.setup.auth import BrowserSignInError, BrowserSignInService, HttpBrowserSignInGateway
@@ -176,7 +176,7 @@ case "${1:-}" in
 esac
 bin=$(site)/vibe/_bin/vibe-rs
 if [ ! -x "$bin" ] || [ ! -x "$G/ld-linux-aarch64.so.1" ]; then
-  say "Mistral Vibe isn't installed in $V. Install it in Buddy's Settings."
+  say "Mistral Vibe isn't installed in $V. Install it in Soul's Settings."
   exit 1
 fi
 export VIBE_APP_SERVER_CMD="$(readlink -f "$0") --buddy-app-server"

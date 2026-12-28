@@ -157,7 +157,7 @@ exit 4
 EOF
 chmod +x "$T/no-net/apk"
 out=$(PATH=$T/no-net:$PATH sh "$L/buddy-progress" apk --wait 5 add -q nothing 2>&1); rc=$?
-check "apk: its status and words" "$rc|$(printf '%s\n' "$out" | grep -v '^BUDDY_' | sort | tr '\n' '|')" "4|--wait 5 add -q nothing|ERROR: no such package|"
+check "apk: its status and words" "$rc|$(printf '%s\n' "$out" | grep -v '^BUDDY_' | LC_ALL=C sort | tr '\n' '|')" "4|--wait 5 add -q nothing|ERROR: no such package|"
 check "apk: how much" "$(printf '%s\n' "$out" | grep -c '^BUDDY_PROGRESS tools [0-9]* 20000$') $(printf '%s\n' "$out" | grep '^BUDDY_P' | tail -n 1)" \
   "100 BUDDY_PROGRESS tools 20000 20000"
 [ "$failed" -eq 0 ]

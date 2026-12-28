@@ -852,7 +852,7 @@ if [ -n "${FILES:-}" ]; then
       ATT+=("$S/files/$id")
       case "${id,,}" in *.jpg|*.jpeg|*.png|*.webp|*.gif) IMGS+=("$S/files/$id") ;; esac
     else
-      event buddy_error "Couldn't get the attachment ${id#*_} from Buddy."
+      event buddy_error "Couldn't get the attachment ${id#*_} from Soul Mobile."
     fi
   done
   if [ ${#ATT[@]} -gt 0 ]; then

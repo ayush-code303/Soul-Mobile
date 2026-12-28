@@ -83,9 +83,22 @@ steps_resources() {
     "${manifests[@]}" || return 1
 
   # the first -A folder wins on a duplicate name; the picked files come first
-  local assets=() picked
+  local assets=() picked soul_assets="$out/assets-soul"
   picked=$(editions stage "$app" "$out/assets-pick") || return 1
   if [[ -n $picked ]]; then assets+=(-A "$picked"); fi
+  if [[ $app == github || $app == fdroid || $app == play ]]; then
+    rm -rf "$soul_assets"
+    mkdir -p "$soul_assets/linux" "$soul_assets/third_party" "$soul_assets/linux-edition"
+    cp -r linux/. "$soul_assets/linux/"
+    rm -rf "$soul_assets/linux/test"
+    cp third_party/README.md third_party/*-LICENSE.txt "$soul_assets/third_party/"
+    if [[ $app == play ]]; then
+      cp docs/GUIDE-CODE.md "$soul_assets/linux-edition/GUIDE.md"
+    else
+      cp docs/GUIDE.md "$soul_assets/linux-edition/GUIDE.md"
+    fi
+    assets+=(-A "$soul_assets")
+  fi
   paths assets "$app" || return 1
   for i in "${PATHS[@]}"; do assets+=(-A "$i"); done
 

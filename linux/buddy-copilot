@@ -9,7 +9,7 @@ for d in $(ls -d "$pkg"/[0-9]*/ 2>/dev/null | sort -V); do
   [ -f "$d/index.js" ] && [ -f "$d/.extraction-complete" ] && dir=$d
 done
 if [ -z "$dir" ]; then
-  echo "Copilot isn't unpacked in $pkg. Update or install Copilot again in Buddy's Settings." >&2
+  echo "Copilot isn't unpacked in $pkg. Update or install Copilot again in Soul's Settings." >&2
   exit 1
 fi
 export COPILOT_AUTO_UPDATE=false

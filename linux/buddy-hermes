@@ -67,7 +67,7 @@ hold() {
     case $? in
       0) ;;
       2) say "Hermes is busy. Try again in a moment."; exit 1 ;;
-      *) say "Hermes's last update was cut off, and the Hermes before it couldn't be put back. Update it in Buddy's Settings."; exit 1 ;;
+      *) say "Hermes's last update was cut off, and the Hermes before it couldn't be put back. Update it in Soul's Settings."; exit 1 ;;
     esac
   fi
   exec 9>"$V/.recover.lock" || return 0
@@ -246,9 +246,9 @@ case "${1:-}" in
       *) exec "$V/env/bin/hermes" auth add openai-codex --type oauth ;;                       # a code for any device
     esac ;;
   --buddy-home|--buddy-models|--buddy-run|--buddy-serve)
-    [ -x "$V/env/bin/python" ] || { say "Hermes isn't installed. Install it in Buddy's Settings."; exit 1; }
+    [ -x "$V/env/bin/python" ] || { say "Hermes isn't installed. Install it in Soul's Settings."; exit 1; }
     BUDDY_HERMES_DIR=$V exec "$V/env/bin/python" -I "$(dirname "$(readlink -f "$0")")/buddy-hermes.py" "$@" ;;
   --version) [ -s "$V/version" ] || exit 1; sed 's/^v//' "$V/version"; exit 0 ;;
 esac
-[ -x "$V/env/bin/hermes" ] || { say "Hermes isn't installed. Install it in Buddy's Settings."; exit 1; }
+[ -x "$V/env/bin/hermes" ] || { say "Hermes isn't installed. Install it in Soul's Settings."; exit 1; }
 exec "$V/env/bin/hermes" "$@"

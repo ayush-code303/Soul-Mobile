@@ -272,7 +272,7 @@ final class McpStdio {
         try {
             JSONObject r = ask("initialize", new JSONObject().put("protocolVersion", VERSION)
                     .put("capabilities", new JSONObject())
-                    .put("clientInfo", new JSONObject().put("name", "Buddy").put("version", BuildInfo.VERSION)), null, null, ms, gone);
+                    .put("clientInfo", new JSONObject().put("name", "Soul").put("version", BuildInfo.VERSION)), null, null, ms, gone);
             hideError(r);
             JSONObject result = r.optJSONObject("result");
             JSONObject e = r.optJSONObject("error");

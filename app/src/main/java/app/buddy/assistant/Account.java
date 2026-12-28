@@ -1358,7 +1358,7 @@ final class Account {
                 Helper.sync(app); // (buddy-update and buddy-hermes as this version of Buddy has them)
                 // (an updater's own exit status through the pipe: after a failed one, no version is said, or the old
                 // one answering would read as "up to date")
-                String own = "set -o pipefail; ";
+                String own = "(set -o pipefail) 2>/dev/null && set -o pipefail; ";
                 if (claude()) {
                     o = runUpdate(app, own + "/root/bin/buddy-progress run claude /root/.local/bin/claude update 2>&1"
                             + " && { echo BUDDY_STEP check; echo VER=$(/root/.local/bin/claude --version); }", 900);

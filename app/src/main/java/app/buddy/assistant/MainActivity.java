@@ -285,7 +285,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         top.addView(tile, new LinearLayout.LayoutParams(dp(this, 36), dp(this, 36)));
         LinearLayout name = column(this);
         name.setPaddingRelative(dp(this, 12), 0, 0, 0);
-        name.addView(title(this, "Buddy", 15));
+        name.addView(title(this, "Soul", 15));
         LinearLayout status = row(this);
         status.addView(dot(this, ready ? OK : ACCENT, 7));
         TextView st = single(text(this, !ready ? getString(R.string.main_status_setup, setup.count(), setup.total)

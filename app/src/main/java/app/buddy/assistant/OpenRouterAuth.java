@@ -133,7 +133,7 @@ final class OpenRouterAuth {
 
     private static String page(String text) {
         return "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,"
-                + "initial-scale=1\"><title>Buddy</title></head><body style=\"font-family:sans-serif;margin:32px;font-size:18px\">"
+                + "initial-scale=1\"><title>Soul Mobile</title></head><body style=\"font-family:sans-serif;margin:32px;font-size:18px\">"
                 + "<p>" + android.text.TextUtils.htmlEncode(text) + "</p></body></html>";
     }
 

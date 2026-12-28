@@ -85,7 +85,7 @@ else
 fi
 if [ ! -f "$KEYDIR/apps.jks" ]; then
   MADE=$(keytool -genkeypair -keystore "$KEYDIR/apps.jks" -alias apps -keyalg RSA -keysize 2048 -validity 10000 \
-    -storepass:$FROM "$WHERE" -keypass:$FROM "$WHERE" -dname "CN=Buddy apps" 2>&1) \
+    -storepass:$FROM "$WHERE" -keypass:$FROM "$WHERE" -dname "CN=Soul apps" 2>&1) \
     || { echo "The signing key couldn't be made: $MADE" >&2; exit 1; }
 fi
 apksigner sign --ks "$KEYDIR/apps.jks" --ks-key-alias apps --ks-pass "$FROM:$WHERE" \

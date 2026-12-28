@@ -325,7 +325,7 @@ final class WatchLink {
         while (current(mine)) {
             BluetoothServerSocket s = null;
             try {
-                s = adapter(app).listenUsingRfcommWithServiceRecord("Buddy", Edition.WATCH_SERVICE);
+                s = adapter(app).listenUsingRfcommWithServiceRecord("Soul", Edition.WATCH_SERVICE);
                 synchronized (WatchLink.class) {
                     if (mine == round) server = s;
                 }

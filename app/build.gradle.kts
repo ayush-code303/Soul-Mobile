@@ -174,10 +174,58 @@ android {
     }
 }
 
+// Stage linux/, third_party licenses, and user guides directly from the repo root instead of relying on git symlinks
+// (which can break on checkouts without symlink support and previously shipped 17-byte placeholder files in the APK).
+val mainSoulAssetsDir = layout.buildDirectory.dir("generated/soulAssets/main")
+val fullSoulAssetsDir = layout.buildDirectory.dir("generated/soulAssets/full")
+val playSoulAssetsDir = layout.buildDirectory.dir("generated/soulAssets/play")
+
+val syncMainSoulAssets = tasks.register<Sync>("syncMainSoulAssets") {
+    into(mainSoulAssetsDir)
+    from(rootProject.file("linux")) {
+        into("linux")
+        exclude("test/**")
+        exclude("test")
+    }
+    from(rootProject.file("third_party")) {
+        into("third_party")
+        include("README.md", "*-LICENSE.txt")
+    }
+}
+val syncFullSoulAssets = tasks.register<Sync>("syncFullSoulAssets") {
+    into(fullSoulAssetsDir)
+    from(rootProject.file("docs/GUIDE.md")) {
+        into("linux-edition")
+    }
+}
+val syncPlaySoulAssets = tasks.register<Sync>("syncPlaySoulAssets") {
+    into(playSoulAssetsDir)
+    from(rootProject.file("docs/GUIDE-CODE.md")) {
+        into("linux-edition")
+        rename { "GUIDE.md" }
+    }
+}
+
 androidComponents {
     onVariants { variant ->
         if (variant.flavorName == "play") {
             variant.packaging.jniLibs.excludes.addAll(playLeavesOut.map { "**/$it" })
         }
+    }
+}
+
+afterEvaluate {
+    android.sourceSets.getByName("main").assets.directories.add(mainSoulAssetsDir.get().asFile.path)
+    android.sourceSets.getByName("github").assets.directories.add(fullSoulAssetsDir.get().asFile.path)
+    android.sourceSets.getByName("fdroid").assets.directories.add(fullSoulAssetsDir.get().asFile.path)
+    android.sourceSets.getByName("play").assets.directories.add(playSoulAssetsDir.get().asFile.path)
+    tasks.named("preBuild") {
+        dependsOn(syncMainSoulAssets, syncFullSoulAssets, syncPlaySoulAssets)
+    }
+    tasks.matching {
+        it.name.startsWith("merge") && it.name.endsWith("Assets") ||
+            it.name.startsWith("generate") && it.name.endsWith("Assets")
+    }.configureEach {
+        dependsOn(syncMainSoulAssets, syncFullSoulAssets, syncPlaySoulAssets)
     }
 }

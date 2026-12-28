@@ -5,51 +5,51 @@
      to the front by itself, so no text here may say so: tools/strings_check.py checks the English ones (its wording option). -->
 <resources>
     <!-- The app's name under its icon and in Android's settings. A name: not translated. -->
-    <string name="app_name" translatable="false">Buddy Code</string>
+    <string name="app_name" translatable="false">Soul Code</string>
     <!-- Shown in Termux after the copied command ran, and as a toast. "ssh buddy-code" is a command: keep it as is.
          Buddy Code's Linux has its own name in Termux, so "ssh buddy" stays the full Buddy's. -->
-    <string name="ssh_key_added">Done. To open Buddy\'s Linux from Termux, type ssh buddy-code.</string>
+    <string name="ssh_key_added">Done. To open Soul\'s Linux from Termux, type ssh buddy-code.</string>
     <!-- "ssh buddy-code" is a command: keep it as is. -->
-    <string name="setup_ssh_how">Copy this command and run it once in Termux, within 10 minutes. After that, type ssh buddy-code in Termux to open Buddy\'s Linux.</string>
+    <string name="setup_ssh_how">Copy this command and run it once in Termux, within 10 minutes. After that, type ssh buddy-code in Termux to open Soul\'s Linux.</string>
 
     <!-- ===== First run (OnboardingActivity) ===== -->
     <!-- Large title of the first page, under the app's icon. "Buddy Code" is the app's name: keep it as is. -->
-    <string name="onboarding_welcome_title">Meet Buddy Code</string>
+    <string name="onboarding_welcome_title">Meet Soul Code</string>
     <!-- Under "Meet Buddy Code". Product names stay in English. -->
     <string name="onboarding_welcome_text">Claude Code, Codex and other AI agents, in a chat on your phone.</string>
     <!-- Two example requests a user could type. Translate them naturally and use your language's quotation marks. -->
     <string name="onboarding_welcome_ask_text">\"Make a web page for my bakery\", \"what\'s new on this site?\".</string>
     <!-- Under "You stay in control". The web pages are those an agent opens in Buddy's background browser. -->
-    <string name="onboarding_welcome_control_text">Buddy asks you before an agent sends, posts, buys or deletes something on a web page, or answers a message.</string>
+    <string name="onboarding_welcome_control_text">Soul asks you before an agent sends, posts, buys or deletes something on a web page, or answers a message.</string>
 
     <!-- ===== Signing in (OnboardingActivity, SetupActivity, SignInActivity) ===== -->
     <!-- The user signs in on the agent's page in the browser and then comes back to Buddy by themselves; where the page shows
          a code, they copy it there. "Authorize" is the button on Claude's page. -->
-    <string name="onboarding_agent_sign_in_claude">Sign in with your Claude account. Your browser opens; tap Authorize there, copy the code it shows and come back to Buddy.</string>
-    <string name="onboarding_agent_sign_in_agy">Sign in with your Google account. Your browser opens; sign in there, copy the code it shows and come back to Buddy. Antigravity waits about a minute.</string>
-    <string name="onboarding_agent_sign_in_grok">Sign in with your Grok account. Your browser opens with a code; confirm it there, then come back to Buddy.</string>
-    <string name="onboarding_agent_sign_in_muse">Use your Meta account. Your browser opens with a code; confirm it there, then come back to Buddy. A Meta API key works too.</string>
+    <string name="onboarding_agent_sign_in_claude">Sign in with your Claude account. Your browser opens; tap Authorize there, copy the code it shows and come back to Soul.</string>
+    <string name="onboarding_agent_sign_in_agy">Sign in with your Google account. Your browser opens; sign in there, copy the code it shows and come back to Soul. Antigravity waits about a minute.</string>
+    <string name="onboarding_agent_sign_in_grok">Sign in with your Grok account. Your browser opens with a code; confirm it there, then come back to Soul.</string>
+    <string name="onboarding_agent_sign_in_muse">Use your Meta account. Your browser opens with a code; confirm it there, then come back to Soul. A Meta API key works too.</string>
     <!-- Setup card, step Sign in: a sentence without a verb before it, as in "Sign in: with your Claude account". -->
-    <string name="setup_step_signin_claude">With your Claude account (Pro or Max). Your browser opens; tap Authorize there, copy the code it shows and come back to Buddy.</string>
-    <string name="setup_step_signin_codex">With your ChatGPT account. Your browser opens; approve there, then come back to Buddy.</string>
-    <string name="setup_step_signin_grok">With your Grok account. Your browser opens with a code; confirm it there, then come back to Buddy.</string>
+    <string name="setup_step_signin_claude">With your Claude account (Pro or Max). Your browser opens; tap Authorize there, copy the code it shows and come back to Soul.</string>
+    <string name="setup_step_signin_codex">With your ChatGPT account. Your browser opens; approve there, then come back to Soul.</string>
+    <string name="setup_step_signin_grok">With your Grok account. Your browser opens with a code; confirm it there, then come back to Soul.</string>
     <!-- Sign-in screen, before the browser opens. -->
-    <string name="signin_sub_claude">Use your Claude account (Pro or Max). Your browser opens; tap Authorize there, copy the code it shows and come back to Buddy.</string>
-    <string name="signin_sub_chatgpt">Use your ChatGPT account (Plus, Pro or Business). Your browser opens; approve there, then come back to Buddy.</string>
-    <string name="signin_sub_agy">Use your Google account. Your browser opens; sign in there, copy the code it shows and come back to Buddy. Antigravity waits about a minute.</string>
-    <string name="signin_sub_grok">Use your Grok account; signing in with Google or X works too. Your browser opens with a code; confirm it there, then come back to Buddy.</string>
-    <string name="signin_sub_muse">Use your Meta account. Your browser opens with a code; confirm it there, then come back to Buddy. Or paste a Meta API key.</string>
+    <string name="signin_sub_claude">Use your Claude account (Pro or Max). Your browser opens; tap Authorize there, copy the code it shows and come back to Soul.</string>
+    <string name="signin_sub_chatgpt">Use your ChatGPT account (Plus, Pro or Business). Your browser opens; approve there, then come back to Soul.</string>
+    <string name="signin_sub_agy">Use your Google account. Your browser opens; sign in there, copy the code it shows and come back to Soul. Antigravity waits about a minute.</string>
+    <string name="signin_sub_grok">Use your Grok account; signing in with Google or X works too. Your browser opens with a code; confirm it there, then come back to Soul.</string>
+    <string name="signin_sub_muse">Use your Meta account. Your browser opens with a code; confirm it there, then come back to Soul. Or paste a Meta API key.</string>
     <!-- Sign-in screen, while the browser has the page. "Authorize", "Copy Code" and "Copy to Clipboard" are buttons on the pages. -->
-    <string name="signin_approve_claude">Tap Authorize on the Claude page, then Copy Code, and come back to Buddy: it takes the code from the clipboard.</string>
-    <string name="signin_approve_agy">Sign in and allow Antigravity, tap Copy to Clipboard and come back to Buddy: it takes the code from the clipboard. If it takes over a minute, start again.</string>
+    <string name="signin_approve_claude">Tap Authorize on the Claude page, then Copy Code, and come back to Soul: it takes the code from the clipboard.</string>
+    <string name="signin_approve_agy">Sign in and allow Antigravity, tap Copy to Clipboard and come back to Soul: it takes the code from the clipboard. If it takes over a minute, start again.</string>
     <!-- %1$s = the code the page has to show. -->
-    <string name="signin_approve_grok">Check that the page shows %1$s, then confirm and sign in. Then come back to Buddy; it finishes by itself.</string>
+    <string name="signin_approve_grok">Check that the page shows %1$s, then confirm and sign in. Then come back to Soul; it finishes by itself.</string>
     <!-- %1$s = the code the page has to show. -->
-    <string name="signin_approve_opencode">Check that the page shows %1$s, then approve. Then come back to Buddy; it finishes by itself.</string>
-    <string name="signin_approve_vibe">Sign in to your Mistral account on the page. Then come back to Buddy; it finishes by itself.</string>
+    <string name="signin_approve_opencode">Check that the page shows %1$s, then approve. Then come back to Soul; it finishes by itself.</string>
+    <string name="signin_approve_vibe">Sign in to your Mistral account on the page. Then come back to Soul; it finishes by itself.</string>
     <!-- Over the text box for the code, which is open from the start. The same for Claude's and Antigravity's code. -->
-    <string name="signin_paste_help">If Buddy doesn\'t take the code from the clipboard, paste it here.</string>
-    <string name="signin_paste_help_agy">If Buddy doesn\'t take the code from the clipboard, paste it here.</string>
+    <string name="signin_paste_help">If Soul doesn\'t take the code from the clipboard, paste it here.</string>
+    <string name="signin_paste_help_agy">If Soul doesn\'t take the code from the clipboard, paste it here.</string>
 
     <!-- ===== A chat (ChatActivity) ===== -->
     <!-- Shown in a chat with no messages yet. %1$s = agent name (Claude Code, Codex, OpenCode, Antigravity, Grok). -->
@@ -66,16 +66,16 @@
     <!-- Warning before Linux tools are turned on. "it" = the chat's agent. -->
     <string name="chat_linux_tools_risk">A malicious message or web page could try to trick it into running commands. Approval cards still guard sending, posting, buying and deleting on web pages.</string>
     <!-- At the top of the Schedule sheet. -->
-    <string name="schedule_info">At the set time Buddy sends this message into the chat as if you typed it, with this chat\'s agent and options. Approval cards still wait for you. A step that opens another app, such as setting an alarm, needs your tap.</string>
+    <string name="schedule_info">At the set time Soul sends this message into the chat as if you typed it, with this chat\'s agent and options. Approval cards still wait for you. A step that opens another app, such as setting an alarm, needs your tap.</string>
     <!-- Hint in the empty box for the scheduled message, with an example. -->
     <string name="schedule_message_hint">What to send, e.g. Look at this page and tell me what\'s new</string>
     <!-- Toast after the user stopped the running task. -->
     <string name="service_stopped_toast">Stopped.</string>
     <!-- Result of the check of a model: it can use tools. No period. -->
-    <string name="conn_check_tools">It can use Buddy’s tools</string>
-    <string name="conn_check_tools_failed">It can’t use Buddy’s tools</string>
+    <string name="conn_check_tools">It can use Soul’s tools</string>
+    <string name="conn_check_tools_failed">It can’t use Soul’s tools</string>
     <!-- %1$s = the service or model. -->
-    <string name="conn_no_tools_warning">%1$s answered, but couldn\'t call a tool when Buddy tested it. Like this it can chat, but not use Buddy\'s tools.</string>
+    <string name="conn_no_tools_warning">%1$s answered, but couldn\'t call a tool when Soul tested it. Like this it can chat, but not use Soul\'s tools.</string>
 
     <!-- ===== Settings (SetupActivity) ===== -->
     <!-- What is on each page of the Settings menu, two short lines at most. -->
@@ -83,7 +83,7 @@
     <string name="settings_safety_sub">Button rules, notification rules, Linux tools, files</string>
     <string name="settings_background_sub">Scheduled tasks, background browser</string>
     <!-- "Check Buddy" = the page that tests each part of Buddy (check_title). -->
-    <string name="settings_about_sub">Backup and move, storage, the guide, Check Buddy</string>
+    <string name="settings_about_sub">Backup and move, storage, the guide, Check Soul</string>
     <!-- "They" = the safety checks, which Claude Code or Codex can run. -->
     <string name="agents_small_none_info">They check the replies that notification rules send for you. Set up either one.</string>
     <!-- Row that opens the page named perms_title. -->
@@ -100,8 +100,8 @@
     <string name="setup_face_too_big">That animation is over 16 MB, so only a still picture of it was kept.</string>
     <!-- Settings → Voice, under "When Buddy is the phone's assistant". The first sentence is the path in Android's settings:
          use Android's own names there. "Buddy Code" is how the app is listed. "then opens": from that moment on. -->
-    <string name="setup_assist_info">Pick Buddy Code in Android\'s Settings → Apps → Default apps → Digital assistant app. Long-pressing the power button, or pressing a headset\'s or car\'s voice button, then opens a new chat that listens and sends when you pause. Nothing listens while the phone is locked.</string>
-    <string name="setup_phone_tools_info">Buddy\'s phone tools are a regular MCP server on this phone. Run this once in a terminal on the phone (Termux, for example) and that agent gets the phone tools in every session.</string>
+    <string name="setup_assist_info">Pick Soul Code in Android\'s Settings → Apps → Default apps → Digital assistant app. Long-pressing the power button, or pressing a headset\'s or car\'s voice button, then opens a new chat that listens and sends when you pause. Nothing listens while the phone is locked.</string>
+    <string name="setup_phone_tools_info">Soul\'s phone tools are a regular MCP server on this phone. Run this once in a terminal on the phone (Termux, for example) and that agent gets the phone tools in every session.</string>
     <!-- "Remove" = the button next to each computer (schedule_remove). -->
     <string name="setup_tailnet_info">Agents on your own computers get these phone tools over Tailscale, with Tailscale on both. Each computer you add has a key of its own, which Remove takes back. Cards and questions still come to you on the phone.</string>
     <string name="skills_intro">Skills are instructions an agent follows for a kind of task: a writing style, a checklist, the steps of a release. Claude Code, Codex and OpenCode use one when a task fits, or when you type / in the message box and pick it. They use the SKILL.md format, so skills from Claude or ChatGPT work here too.</string>
@@ -131,11 +131,11 @@
     <!-- Under what Buddy downloads: Buddy's Linux, the agents, the browser, a model. The main text says this of F-Droid. -->
     <string name="fdroid_download_note">These come from their makers, not from Google Play, so Google Play hasn\'t checked them.</string>
     <!-- Small print under the models. The engine is the program that runs the model. "Hugging Face" is a name. -->
-    <string name="onphone_source">The engine is part of Buddy; the model comes from Hugging Face. Buddy checks each download against its checksum.</string>
+    <string name="onphone_source">The engine is part of Soul; the model comes from Hugging Face. Soul checks each download against its checksum.</string>
     <!-- "Auto" is the choice onphone_dev_auto. -->
     <string name="onphone_runs_on_own">Auto tries the GPU, then the CPU.</string>
     <!-- On the card of the model Qwen4, the only one Buddy Code runs on the phone. -->
-    <string name="onphone_note_qwen4">By Alibaba. Big and slow, for longer tasks such as building an app. Runs on Buddy\'s own engine.</string>
+    <string name="onphone_note_qwen4">By Alibaba. Big and slow, for longer tasks such as building an app. Runs on Soul\'s own engine.</string>
     <!-- One of three short facts side by side, next to "Works without internet". A few words. -->
     <string name="onphone_lead">It works without internet, and nothing you write leaves the phone. It handles longer tasks, but slowly.</string>
     <string name="conn_phone_small">Qwen4 is slower than the models online and makes more mistakes. It can still do tasks with several steps, such as building a small app.</string>
@@ -148,7 +148,7 @@
     <!-- The button under a reply (read out by TalkBack) and the title of its sheet: tell the app's developer about a bad reply. -->
     <string name="report_title">Report this reply</string>
     <!-- Under the title. "Its" = the reply's: the agent (Claude Code, for example) and the model that wrote it. -->
-    <string name="report_intro">Buddy sends the start of this reply, its agent and its model to Buddy\'s developer.</string>
+    <string name="report_intro">Soul sends the start of this reply, its agent and its model to Soul\'s developer.</string>
     <!-- What is wrong with the reply, one of four to pick: insulting, hateful or sexual. -->
     <string name="report_offensive">Offensive</string>
     <!-- Same list: it could hurt someone. -->
@@ -168,9 +168,9 @@
     <!-- It arrived. -->
     <string name="report_sent">Sent. Thank you.</string>
     <!-- It didn't get through, for example without internet. "opens" = the next time the app starts. -->
-    <string name="report_queued">Queued: it couldn\'t be sent now. Buddy tries again when the phone is back online, and when Buddy opens.</string>
+    <string name="report_queued">Queued: it couldn\'t be sent now. Soul tries again when the phone is back online, and when Soul opens.</string>
     <!-- The same in an incognito chat, of which nothing is saved. -->
-    <string name="report_queued_incognito">Queued: it couldn\'t be sent now. Buddy tries again when the phone is back online. As this chat is incognito, the report isn\'t saved: it is lost if Buddy closes first.</string>
+    <string name="report_queued_incognito">Queued: it couldn\'t be sent now. Soul tries again when the phone is back online. As this chat is incognito, the report isn\'t saved: it is lost if Soul closes first.</string>
     <!-- It didn't get through either, and the most reports that are kept (20) are waiting already. -->
     <string name="report_full">Not sent: 20 reports are waiting already, so this one wasn\'t kept. Try again once the phone is online.</string>
 
@@ -194,15 +194,15 @@
     <!-- State. %1$s = the other app's name. -->
     <string name="screen_app_silent">%1$s isn\'t answering. Its screen access may be off.</string>
     <!-- State: the user removed Buddy Code there. %1$s = the other app's name. -->
-    <string name="screen_app_refused">%1$s doesn\'t accept Buddy Code any more.</string>
+    <string name="screen_app_refused">%1$s doesn\'t accept Soul Code any more.</string>
     <!-- State. %1$s = the other app's name. Disabled = switched off in Android's settings. -->
     <string name="screen_app_missing">%1$s is no longer installed, or it is disabled.</string>
     <!-- The versions of the two apps are too far apart. %1$s = the app to update, this one or the other. -->
     <string name="screen_app_outdated">The two apps don\'t work together in these versions. Update %1$s.</string>
     <!-- Under the package name (like com.example.app) of an app that says it can lend the screen, but was made by someone else. -->
-    <string name="screen_app_foreign">This app isn\'t from the Buddy project, so Buddy Code can\'t connect to it.</string>
+    <string name="screen_app_foreign">This app isn\'t from the Soul project, so Soul Code can\'t connect to it.</string>
     <!-- After Connect. %1$s = the other app's name, %2$s = the start of a certificate, like 5D9A B7EF 9518 2D6E. -->
-    <string name="screen_app_no_answer">%1$s didn\'t answer. It may not know this copy of Buddy Code (certificate %2$s). Update both apps, then try again.</string>
+    <string name="screen_app_no_answer">%1$s didn\'t answer. It may not know this copy of Soul Code (certificate %2$s). Update both apps, then try again.</string>
     <!-- On the page Check Buddy, no problem. %1$s = the other app's name. -->
     <string name="screen_app_not_connected">%1$s is installed, but not connected.</string>
     <!-- Switch under that app's row. Terminals: Termux, and agents on the user's computers that use this phone's tools. An agent is told this English name: keep the English one the same as in Tools.shut. -->

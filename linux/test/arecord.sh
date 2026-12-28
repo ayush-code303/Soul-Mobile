@@ -32,7 +32,7 @@ c.sendall(b"sound")
 c.close()
 EOF
 rec() { PATH=$T/bin:$PATH BUDDY_MIC_SOCKET=$T/mic.sock timeout 5 sh ../arecord "$@"; }
-check "off: it says so" "$(rec -r 16000 2>&1; echo $?)" "arecord: Buddy's microphone is off (open Buddy's Terminal)
+check "off: it says so" "$(rec -r 16000 2>&1; echo $?)" "arecord: Soul's microphone is off (open Soul's Terminal)
 1"
 python3 "$T/app.py" "$T" & app=$!
 for _ in $(seq 50); do [ -S "$T/mic.sock" ] && break; sleep 0.1; done

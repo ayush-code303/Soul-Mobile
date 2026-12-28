@@ -3,10 +3,10 @@
 <resources>
     <string name="ssh_key_added">Hotovo. Buddyho Linux otevřete z Termuxu příkazem ssh buddy-code.</string>
     <string name="setup_ssh_how">Zkopírujte tento příkaz a do 10 minut ho jednou spusťte v Termuxu. Buddyho Linux pak otevřete tak, že v Termuxu zadáte ssh buddy-code.</string>
-    <string name="onboarding_welcome_title">Poznejte Buddy Code</string>
+    <string name="onboarding_welcome_title">Poznejte Soul Code</string>
     <string name="onboarding_welcome_text">Claude Code, Codex a další agenti AI v chatu na vašem telefonu.</string>
     <string name="onboarding_welcome_ask_text">„Vytvoř web pro moji pekárnu.“ „Co je na téhle stránce nového?“</string>
-    <string name="onboarding_welcome_control_text">Buddy se vás zeptá, než agent na webové stránce něco odešle, zveřejní, koupí nebo smaže nebo než odpoví na zprávu.</string>
+    <string name="onboarding_welcome_control_text">Soul se vás zeptá, než agent na webové stránce něco odešle, zveřejní, koupí nebo smaže nebo než odpoví na zprávu.</string>
     <string name="onboarding_agent_sign_in_claude">Přihlaste se svým účtem Claude. Otevře se prohlížeč; klepněte tam na Authorize, zkopírujte zobrazený kód a vraťte se do Buddyho.</string>
     <string name="onboarding_agent_sign_in_agy">Přihlaste se svým účtem Google. Otevře se prohlížeč; přihlaste se tam, zkopírujte zobrazený kód a vraťte se do Buddyho. Antigravity čeká asi minutu.</string>
     <string name="onboarding_agent_sign_in_grok">Přihlaste se svým účtem Grok. Otevře se prohlížeč s kódem; potvrďte ho tam a vraťte se do Buddyho.</string>
@@ -24,15 +24,15 @@
     <string name="signin_approve_grok">Zkontrolujte, že stránka ukazuje %1$s, potom to potvrďte a přihlaste se. Pak se vraťte do Buddyho; zbytek dokončí sám.</string>
     <string name="signin_approve_opencode">Zkontrolujte, že stránka ukazuje %1$s, a schvalte to. Pak se vraťte do Buddyho; zbytek dokončí sám.</string>
     <string name="signin_approve_vibe">Na stránce se přihlaste ke svému účtu Mistral. Pak se vraťte do Buddyho; zbytek dokončí sám.</string>
-    <string name="signin_paste_help">Pokud si Buddy kód ze schránky nevezme, vložte ho sem.</string>
-    <string name="signin_paste_help_agy">Pokud si Buddy kód ze schránky nevezme, vložte ho sem.</string>
+    <string name="signin_paste_help">Pokud si Soul kód ze schránky nevezme, vložte ho sem.</string>
+    <string name="signin_paste_help_agy">Pokud si Soul kód ze schránky nevezme, vložte ho sem.</string>
     <string name="chat_empty_hint">Nový chat %1$s. Na něco se zeptejte nebo nechte něco vyhledat na webu.</string>
     <string name="chat_empty_hint_dev">Nový chat %1$s s nástroji Linuxu. Nechte něco vytvořit nebo vyhledat na webu.</string>
     <string name="chat_keep_awake_short">Dokud je tento chat otevřený, obrazovka zůstane zapnutá až do konce práce; výsledek najdete v oznámení. Zamknutí obrazovku stále vypne.</string>
     <string name="live_option_sub">Mluvte s agentem %1$s nahlas. Odpovídá hlasem ChatGPT a pracuje v tomto chatu.</string>
     <string name="helpers_title">Subagenti</string>
     <string name="chat_linux_tools_risk">Škodlivá zpráva nebo webová stránka se může pokusit přimět agenta ke spuštění příkazů. Schvalovací karty stále hlídají odesílání, zveřejňování, nákup a mazání na webových stránkách.</string>
-    <string name="schedule_info">V nastavený čas Buddy odešle tuto zprávu do chatu, jako byste ji napsali vy, s agentem a možnostmi tohoto chatu. Schvalovací karty na vás stále čekají. Krok, který otevírá jinou aplikaci, například nastavení budíku, vyžaduje vaše klepnutí.</string>
+    <string name="schedule_info">V nastavený čas Soul odešle tuto zprávu do chatu, jako byste ji napsali vy, s agentem a možnostmi tohoto chatu. Schvalovací karty na vás stále čekají. Krok, který otevírá jinou aplikaci, například nastavení budíku, vyžaduje vaše klepnutí.</string>
     <string name="schedule_message_hint">Co odeslat, např. Podívej se na tuto stránku a řekni mi, co je nového</string>
     <string name="service_stopped_toast">Zastaveno.</string>
     <string name="conn_check_tools">Umí používat Buddyho nástroje</string>
@@ -41,7 +41,7 @@
     <string name="settings_voice_sub">Hlasový vstup a výstup, jazyky, čtení odpovědí nahlas</string>
     <string name="settings_safety_sub">Pravidla tlačítek, pravidla pro oznámení, nástroje Linuxu, soubory</string>
     <string name="settings_background_sub">Naplánované úkoly, prohlížeč na pozadí</string>
-    <string name="settings_about_sub">Zálohy a přenos dat, úložiště, průvodce a kontrola aplikace Buddy</string>
+    <string name="settings_about_sub">Zálohy a přenos dat, úložiště, průvodce a kontrola aplikace Soul</string>
     <string name="agents_small_none_info">Kontrolují odpovědi, které za vás odesílají pravidla pro oznámení. Nastavte jednoho z nich.</string>
     <string name="setup_app_permissions">Pravidla tlačítek a druhá AI</string>
     <string name="setup_app_permissions_info">Která tlačítka na webových stránkách se vás vždy nejdřív zeptají a která nikdy, a AI, která kontroluje odpovědi vašich pravidel pro oznámení.</string>
@@ -51,7 +51,7 @@
     <string name="setup_face_note">Nejlépe funguje PNG nebo WebP s průhledným pozadím. Zobrazuje se nahoře v Chatech a vedle odpovědí v Relacích.</string>
     <string name="setup_face_gif">GIF nebo animovaný WebP se zobrazí jako statický obrázek.</string>
     <string name="setup_face_too_big">Animace má přes 16 MB, takže se uložil jen její statický obrázek.</string>
-    <string name="setup_assist_info">V Nastavení Androidu vyberte Buddy Code: Aplikace → Výchozí aplikace → Digitální asistent. Dlouhé stisknutí vypínače nebo stisknutí hlasového tlačítka na sluchátkách či v autě pak otevře nový chat, který poslouchá a po odmlce zprávu odešle. Když je telefon zamčený, nic neposlouchá.</string>
+    <string name="setup_assist_info">V Nastavení Androidu vyberte Soul Code: Aplikace → Výchozí aplikace → Digitální asistent. Dlouhé stisknutí vypínače nebo stisknutí hlasového tlačítka na sluchátkách či v autě pak otevře nový chat, který poslouchá a po odmlce zprávu odešle. Když je telefon zamčený, nic neposlouchá.</string>
     <string name="setup_phone_tools_info">Buddyho nástroje telefonu jsou běžný server MCP v tomto telefonu. Spusťte tento příkaz jednou v terminálu na telefonu (například v Termuxu) a daný agent dostane nástroje telefonu v každé relaci.</string>
     <string name="setup_tailnet_info">Agenti na vašich vlastních počítačích dostanou tyto nástroje telefonu přes Tailscale, který musí běžet na obou stranách. Každý přidaný počítač má vlastní klíč, který zrušíte tlačítkem Odebrat. Karty a otázky vám stále chodí na telefon.</string>
     <string name="skills_intro">Dovednosti jsou pokyny, kterými se agent řídí u určitého druhu úkolu: styl psaní, kontrolní seznam, kroky vydání nové verze. Claude Code, Codex a OpenCode dovednost použijí, když se k úkolu hodí, nebo když v poli pro zprávu napíšete / a vyberete ji. Používají formát SKILL.md, takže tu fungují i dovednosti z Claude nebo ChatGPT.</string>
@@ -66,7 +66,7 @@
     <string name="tool_notify_info">Zobrazí v chatu krátký řádek, když agent pracuje</string>
     <string name="tool_wait_info">Před dalším krokem počká několik sekund</string>
     <string name="fdroid_download_note">Pocházejí přímo od svých tvůrců, ne z Google Play, takže je Google Play nezkontroloval.</string>
-    <string name="onphone_source">Modul je součástí Buddyho; model pochází z Hugging Face. Buddy u každého staženého souboru ověří kontrolní součet.</string>
+    <string name="onphone_source">Modul je součástí Buddyho; model pochází z Hugging Face. Soul u každého staženého souboru ověří kontrolní součet.</string>
     <string name="onphone_runs_on_own">Auto zkusí nejprve GPU, potom CPU.</string>
     <string name="onphone_note_qwen4">Od Alibaby. Velký a pomalý, pro delší úkoly, například sestavení aplikace. Běží na vlastním modulu Buddyho.</string>
     <string name="onphone_lead">Funguje bez internetu a nic, co napíšete, neopustí telefon. Zvládne i delší úkoly, ale pomalu.</string>
@@ -74,7 +74,7 @@
     <string name="conn_phone_ram">Tento telefon má %1$s paměti. Qwen4 z ní za běhu používá asi 7 GB a zbytek modelu čte z úložiště.</string>
     <string name="storage_models_info">Modely stažené pro chaty</string>
     <string name="report_title">Nahlásit tuto odpověď</string>
-    <string name="report_intro">Buddy odešle vývojáři Buddyho začátek této odpovědi a název agenta a modelu.</string>
+    <string name="report_intro">Soul odešle vývojáři Buddyho začátek této odpovědi a název agenta a modelu.</string>
     <string name="report_offensive">Urážlivá</string>
     <string name="report_harmful">Škodlivá nebo nebezpečná</string>
     <string name="report_wrong">Chybná nebo zavádějící</string>
@@ -84,8 +84,8 @@
     <string name="report_include_info">Začátek zprávy, na kterou tato odpověď reaguje. Pokud obsahuje něco osobního, nechte tuto možnost vypnutou.</string>
     <string name="report_sending">Odesílání…</string>
     <string name="report_sent">Odesláno. Děkujeme.</string>
-    <string name="report_queued">Ve frontě: teď to nešlo odeslat. Buddy to zkusí znovu, až bude telefon opět online a až se Buddy otevře.</string>
-    <string name="report_queued_incognito">Ve frontě: teď to nešlo odeslat. Buddy to zkusí znovu, až bude telefon opět online. Protože je tento chat inkognito, hlášení se neukládá: pokud se Buddy mezitím zavře, ztratí se.</string>
+    <string name="report_queued">Ve frontě: teď to nešlo odeslat. Soul to zkusí znovu, až bude telefon opět online a až se Soul otevře.</string>
+    <string name="report_queued_incognito">Ve frontě: teď to nešlo odeslat. Soul to zkusí znovu, až bude telefon opět online. Protože je tento chat inkognito, hlášení se neukládá: pokud se Soul mezitím zavře, ztratí se.</string>
     <string name="report_full">Neodesláno: na odeslání už čeká 20 hlášení, takže se toto neuložilo. Zkuste to znovu, až bude telefon online.</string>
     <string name="screen_app_title">Obrazovka telefonu</string>
     <string name="screen_app_available">Umožní agentům používat obrazovku tohoto telefonu</string>
@@ -96,11 +96,11 @@
     <string name="screen_app_on">Připojeno. Agenti mohou používat obrazovku tohoto telefonu.</string>
     <string name="screen_app_off">Připojeno, ale přístup k obrazovce je vypnutý. Otevřete %1$s a zapněte ho.</string>
     <string name="screen_app_silent">%1$s neodpovídá. Možná má vypnutý přístup k obrazovce.</string>
-    <string name="screen_app_refused">%1$s už Buddy Code nepřijímá.</string>
+    <string name="screen_app_refused">%1$s už Soul Code nepřijímá.</string>
     <string name="screen_app_missing">%1$s už není v telefonu, nebo je tato aplikace vypnutá.</string>
     <string name="screen_app_outdated">Obě aplikace v těchto verzích spolu nefungují. Aktualizujte %1$s.</string>
-    <string name="screen_app_foreign">Tato aplikace není z projektu Buddy, takže se k ní Buddy Code nemůže připojit.</string>
-    <string name="screen_app_no_answer">%1$s neodpovídá. Možná nezná tuto kopii Buddy Code (certifikát %2$s). Aktualizujte obě aplikace a zkuste to znovu.</string>
+    <string name="screen_app_foreign">Tato aplikace není z projektu Soul, takže se k ní Soul Code nemůže připojit.</string>
+    <string name="screen_app_no_answer">%1$s neodpovídá. Možná nezná tuto kopii Soul Code (certifikát %2$s). Aktualizujte obě aplikace a zkuste to znovu.</string>
     <string name="screen_app_not_connected">%1$s je v telefonu, ale není připojeno.</string>
     <string name="screen_app_outside">Povolit obrazovku telefonu i jiným terminálům</string>
     <string name="screen_app_outside_info">Jiné aplikace pak mohou přes %1$s používat i agenti v Termuxu a na počítačích, které jste přidali, nejen vaše chaty tady.</string>
