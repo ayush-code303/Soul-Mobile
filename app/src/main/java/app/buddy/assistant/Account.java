@@ -969,18 +969,27 @@ final class Account {
                     new java.io.File(Linux.root(app), "tmp/buddy-update-" + agent + ".gate").delete(); // (see runUpdate)
                     progress.tools(android.os.SystemClock.elapsedRealtime());
                     set(Step.INSTALLING, app.getString(step = R.string.account_installing_tools));
-                    String o = runUpdate(app, Linux.apk(240) + "update -q && /root/bin/buddy-progress " + Linux.apk(240)
+                    String toolsCmd = Linux.apk(240) + "update -q && /root/bin/buddy-progress " + Linux.apk(240)
                             + "add -q bash curl jq libgcc libstdc++ ripgrep git ca-certificates procps coreutils findutils"
                             + (claude() || agy() || grok() || vibe() || muse() || hermes() ? "" : " nodejs npm")
                             + (agy() ? " util-linux-misc" : "") // script: Antigravity's sign-in needs a terminal
                             + (Edition.PYTHON || vibe() || hermes() ? " python3" : "") // (Vibe and Hermes are written in it)
                             + (vibe() ? " zstd" : "") // for the glibc it runs on
-                            + " && echo TOOLS_OK", 1200);
+                            + " && echo TOOLS_OK";
+                    String o = runUpdate(app, toolsCmd, 1200);
+                    if (!o.contains("TOOLS_OK") && isDnsError(o) && Mirrors.seedHosts(app, true)) {
+                        o = runUpdate(app, toolsCmd, 1200);
+                    }
                     if (!o.contains("TOOLS_OK")) throw new IOException(Linux.lockNote(app, tail(words(o))));
                 }
                 progress.start(android.os.SystemClock.elapsedRealtime());
                 set(Step.INSTALLING, app.getString(step = R.string.account_downloading, name()));
-                String o = runUpdate(app, installCommand(), hermes() ? 3600 : vibe() || muse() ? 2400 : 1800);
+                String cmd = installCommand();
+                int timeout = hermes() ? 3600 : vibe() || muse() ? 2400 : 1800;
+                String o = runUpdate(app, cmd, timeout);
+                if (!o.contains("AGENT_OK") && isDnsError(o) && Mirrors.seedHosts(app, true)) {
+                    o = runUpdate(app, cmd, timeout);
+                }
                 if (!o.contains("AGENT_OK")) throw new IOException(tail(words(o)));
                 Prefs.setInstallFailure(app, agent, null, null);
                 checkFollows = true;
@@ -1963,11 +1972,17 @@ final class Account {
         return s.replaceAll("\u001B\\[[0-9;?]*[ -/]*[@-~]", "").replaceAll("\u001B\\][^\u0007]*\u0007", "");
     }
 
+    /** True when apk/curl/npm/git/python output failed due to a DNS lookup error inside Linux. */
+    static boolean isDnsError(String out) {
+        return out != null && out.matches("(?s).*(DNS:|transient error \\(try again later\\)"
+                + "|temporary error \\(try again later\\)|Temporary failure in name resolution"
+                + "|Could not resolve host|No address associated with hostname|curl: \\(6\\)|ENOTFOUND|EAI_AGAIN).*");
+    }
+
     /** The common ways an install fails, in plain words (null: none of them; the raw output is shown instead). */
     private static String plainError(Context c, String out) {
         if (out.contains("No space left")) return c.getString(R.string.account_install_no_space);
-        if (out.matches("(?s).*(Could not resolve host|curl: \\((6|7|28)\\)|ENOTFOUND|ETIMEDOUT|EAI_AGAIN|ECONNRESET"
-                + "|Network is unreachable|temporary error \\(try again later\\)).*")) {
+        if (isDnsError(out) || out.matches("(?s).*(curl: \\((7|28)\\)|ETIMEDOUT|ECONNRESET|Network is unreachable).*")) {
             return c.getString(R.string.account_install_network);
         }
         if (out.matches("(?s).*(error: 403|error: 429|\\b403 Forbidden|\\b429 Too Many|E403|E429).*")) {

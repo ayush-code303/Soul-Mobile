@@ -31,3 +31,5 @@ native/out/
 runtime/.cache/
 dist/
 *.log
+__pycache__/
+*.pyc

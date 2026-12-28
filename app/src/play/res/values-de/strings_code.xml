@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Buddy Code's own wording, in German. Source and translator notes: app/src/play/res/values/strings_code.xml. -->
 <resources>
-    <string name="ssh_key_added">Fertig. Um Buddys Linux aus Termux zu öffnen, gib ssh buddy-code ein.</string>
-    <string name="setup_ssh_how">Kopiere diesen Befehl und führe ihn einmal in Termux aus, innerhalb von 10 Minuten. Danach öffnest du Buddys Linux, indem du in Termux ssh buddy-code eingibst.</string>
+    <string name="ssh_key_added">Fertig. Um Souls Linux aus Termux zu öffnen, gib ssh buddy-code ein.</string>
+    <string name="setup_ssh_how">Kopiere diesen Befehl und führe ihn einmal in Termux aus, innerhalb von 10 Minuten. Danach öffnest du Souls Linux, indem du in Termux ssh buddy-code eingibst.</string>
     <string name="onboarding_welcome_title">Das ist Soul Code</string>
     <string name="onboarding_welcome_text">Claude Code, Codex und andere KI-Agenten, in einem Chat auf deinem Smartphone.</string>
     <string name="onboarding_welcome_ask_text">„Bau eine Webseite für meine Bäckerei“, „was gibt es Neues auf dieser Seite?“.</string>
@@ -35,9 +35,9 @@
     <string name="schedule_info">Zur festgelegten Zeit schickt Soul diese Nachricht in den Chat, als hättest du sie getippt, mit dem Agenten und den Optionen dieses Chats. Freigabekarten warten weiterhin auf dich. Ein Schritt, der eine andere App öffnet, etwa um einen Wecker zu stellen, braucht dein Tippen.</string>
     <string name="schedule_message_hint">Was gesendet wird, z. B. Sieh dir diese Seite an und sag mir, was neu ist</string>
     <string name="service_stopped_toast">Gestoppt.</string>
-    <string name="conn_check_tools">Es kann Buddys Tools nutzen</string>
-    <string name="conn_check_tools_failed">Es kann Buddys Tools nicht nutzen</string>
-    <string name="conn_no_tools_warning">%1$s hat geantwortet, konnte aber beim Test von Soul kein Tool aufrufen. So kann es chatten, aber Buddys Tools nicht nutzen.</string>
+    <string name="conn_check_tools">Es kann Souls Tools nutzen</string>
+    <string name="conn_check_tools_failed">Es kann Souls Tools nicht nutzen</string>
+    <string name="conn_no_tools_warning">%1$s hat geantwortet, konnte aber beim Test von Soul kein Tool aufrufen. So kann es chatten, aber Souls Tools nicht nutzen.</string>
     <string name="settings_voice_sub">Spracheingabe und -ausgabe, Sprachen, Antworten vorlesen</string>
     <string name="settings_safety_sub">Button-Regeln, Benachrichtigungsregeln, Linux-Tools, Dateien</string>
     <string name="settings_background_sub">Geplante Aufgaben, Hintergrund-Browser</string>
@@ -52,7 +52,7 @@
     <string name="setup_face_gif">Ein GIF oder animiertes WebP wird als Standbild angezeigt.</string>
     <string name="setup_face_too_big">Die Animation ist größer als 16 MB, deshalb wurde nur ein Standbild davon gespeichert.</string>
     <string name="setup_assist_info">Wähle Soul Code in Androids Einstellungen → Apps → Standard-Apps → App für digitalen Assistenten. Langes Drücken der Ein-/Aus-Taste oder die Sprachtaste eines Headsets oder Autos öffnet dann einen neuen Chat, der zuhört und sendet, sobald du eine Pause machst. Bei gesperrtem Handy hört nichts zu.</string>
-    <string name="setup_phone_tools_info">Buddys Smartphone-Tools sind ein normaler MCP-Server auf diesem Smartphone. Führe diesen Befehl einmal in einem Terminal auf dem Smartphone aus (zum Beispiel in Termux), dann bekommt der Agent dort die Smartphone-Tools in jeder Sitzung.</string>
+    <string name="setup_phone_tools_info">Souls Smartphone-Tools sind ein normaler MCP-Server auf diesem Smartphone. Führe diesen Befehl einmal in einem Terminal auf dem Smartphone aus (zum Beispiel in Termux), dann bekommt der Agent dort die Smartphone-Tools in jeder Sitzung.</string>
     <string name="setup_tailnet_info">Agenten auf deinen eigenen Computern bekommen diese Telefon-Tools über Tailscale, mit Tailscale auf beiden. Jeder hinzugefügte Computer hat einen eigenen Schlüssel, den Entfernen zurücknimmt. Karten und Fragen kommen weiter auf dem Telefon zu dir.</string>
     <string name="skills_intro">Skills sind Anleitungen, denen ein Agent bei einer bestimmten Art von Aufgabe folgt: ein Schreibstil, eine Checkliste, die Schritte einer Veröffentlichung. Claude Code, Codex und OpenCode nutzen einen, wenn er zur Aufgabe passt oder wenn du / ins Nachrichtenfeld tippst und ihn auswählst. Sie nutzen das SKILL.md-Format, also funktionieren Skills aus Claude oder ChatGPT hier auch.</string>
     <string name="perms_title">Button-Regeln und zweite KI</string>
@@ -68,7 +68,7 @@
     <string name="fdroid_download_note">Diese Downloads kommen direkt von ihren Herstellern, nicht von Google Play, daher hat Google Play sie nicht geprüft.</string>
     <string name="onphone_source">Die Engine ist Teil von Soul; das Modell kommt von Hugging Face. Soul prüft jeden Download anhand seiner Prüfsumme.</string>
     <string name="onphone_runs_on_own">Auto versucht erst die GPU, dann die CPU.</string>
-    <string name="onphone_note_qwen4">Von Alibaba. Groß und langsam, für längere Aufgaben wie das Bauen einer App. Läuft auf Buddys eigener Engine.</string>
+    <string name="onphone_note_qwen4">Von Alibaba. Groß und langsam, für längere Aufgaben wie das Bauen einer App. Läuft auf Souls eigener Engine.</string>
     <string name="onphone_lead">Es läuft ohne Internet, und nichts, was du schreibst, verlässt das Handy. Es schafft längere Aufgaben, aber langsam.</string>
     <string name="conn_phone_small">Qwen4 ist langsamer als die Modelle im Netz und macht mehr Fehler. Aufgaben mit mehreren Schritten schafft es trotzdem, zum Beispiel eine kleine App bauen.</string>
     <string name="conn_phone_ram">Dieses Telefon hat %1$s Arbeitsspeicher. Qwen4 belegt davon etwa 7 GB, während es läuft, und liest den Rest des Modells aus dem Speicher des Telefons.</string>

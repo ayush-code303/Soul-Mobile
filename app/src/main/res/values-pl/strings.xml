@@ -892,7 +892,7 @@
     <string name="setup_copy_command">Kopiuj polecenie</string>
     <string name="setup_new_key">Nowy klucz</string>
     <string name="setup_new_key_ask">Utworzyć nowy klucz?</string>
-    <string name="setup_new_key_info">Stary klucz od razu przestanie działać. Agenci skonfigurowani poza Buddym potrzebują nowego polecenia. Czaty i sparowane komputery działają dalej jak dotąd.</string>
+    <string name="setup_new_key_info">Stary klucz od razu przestanie działać. Agenci skonfigurowani poza Soulem potrzebują nowego polecenia. Czaty i sparowane komputery działają dalej jak dotąd.</string>
     <string name="setup_show_command">Pokaż polecenie</string>
     <string name="setup_command_copied">Skopiowano. Wklej je w terminalu.</string>
     <string name="setup_tailnet">Narzędzia telefonu przez Tailscale</string>
@@ -1475,7 +1475,7 @@
     <string name="check_server">Serwer narzędzi telefonu</string>
     <string name="check_server_bad">Nie odpowiada na 127.0.0.1:%1$d.</string>
     <string name="server_port_taken">Inna aplikacja na tym telefonie używa portu %1$d, którego potrzebuje Soul. Zamknij ją lub uruchom telefon ponownie, a potem spróbuj jeszcze raz.</string>
-    <string name="server_key_changed">Inna aplikacja używała portu Soul’ego, więc Soul utworzył nowy klucz. Agenci skonfigurowani poza Buddym ponownie potrzebują polecenia z Ustawień.</string>
+    <string name="server_key_changed">Inna aplikacja używała portu Soul’ego, więc Soul utworzył nowy klucz. Agenci skonfigurowani poza Soulem ponownie potrzebują polecenia z Ustawień.</string>
     <string name="check_agent_version">Wersja %1$s</string>
     <string name="check_network">Internet</string>
     <string name="check_network_bad">Nie można znaleźć %1$s. Sprawdź Wi-Fi lub dane komórkowe albo VPN czy prywatny DNS, który to blokuje.</string>
@@ -1935,7 +1935,7 @@
     <!-- Routines: tasks saved as their steps, done again without the agent (RoutinesActivity, the routine tool). -->
     <string name="routines_title">Rutyny</string>
     <string name="shortcut_talk">Mów</string>
-    <string name="shortcut_talk_long">Rozmawiaj z Buddym</string>
+    <string name="shortcut_talk_long">Rozmawiaj z Soulem</string>
     <string name="shortcut_bubble">Dymek</string>
     <string name="shortcut_bubble_long">Pokaż dymek</string>
     <string name="hub_tool_routine">Przegląda rutyny</string>
@@ -2595,7 +2595,7 @@
     <string name="signin_remote_opencode">Na dowolnym urządzeniu otwórz link poniżej, zaloguj się do OpenCode i zatwierdź kod. Soul dokończy sam.</string>
     <string name="signin_opencode_sign_out">Wyloguj z OpenCode</string>
     <string name="signin_opencode_sign_out_title">Wylogować z OpenCode?</string>
-    <string name="signin_opencode_sign_out_text">Modele Zen oraz modele Go bez klucza Go przestaną działać w Buddym, dopóki nie zalogujesz się ponownie. Darmowe modele zostają. To usuwa też konto OpenCode dodane w terminalu.</string>
+    <string name="signin_opencode_sign_out_text">Modele Zen oraz modele Go bez klucza Go przestaną działać w Soulem, dopóki nie zalogujesz się ponownie. Darmowe modele zostają. To usuwa też konto OpenCode dodane w terminalu.</string>
     <string name="signin_opencode_sign_out_failed">Wylogowanie się nie zakończyło. %1$s</string>
     <string name="go_key_add">Dodaj klucz OpenCode Go</string>
     <string name="go_key_change">Zmień klucz OpenCode Go</string>

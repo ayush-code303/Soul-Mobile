@@ -199,6 +199,9 @@ final class Browser {
             try {
                 Helper.sync(a);
                 String out = Linux.exec(a, "/bin/sh /root/bin/buddy-browser install 2>&1", 1800);
+                if (!out.contains("BUDDY_INSTALLED") && Account.isDnsError(out) && Mirrors.seedHosts(a, true)) {
+                    out = Linux.exec(a, "/bin/sh /root/bin/buddy-browser install 2>&1", 1800);
+                }
                 if (out.contains("BUDDY_INSTALLED")) upToDate(a);
                 set(out.contains("BUDDY_INSTALLED") ? State.OFF : State.ERROR,
                         out.contains("BUDDY_INSTALLED") ? "" : Linux.lockNote(a, lastLines(out)));
