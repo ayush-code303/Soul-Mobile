@@ -275,14 +275,14 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         tile.setOutlineProvider(new android.view.ViewOutlineProvider() {
             @Override
             public void getOutline(View v, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), dp(MainActivity.this, 12));
+                o.setOval(0, 0, v.getWidth(), v.getHeight());
             }
         });
         ImageView face = new ImageView(this);
         Face.set(face, R.drawable.bubble_face);
-        int fs = dp(this, Face.size(this, 26, 32));
+        int fs = dp(this, Face.size(this, 30, 34));
         tile.addView(face, new FrameLayout.LayoutParams(fs, fs, Gravity.CENTER));
-        top.addView(tile, new LinearLayout.LayoutParams(dp(this, 36), dp(this, 36)));
+        top.addView(tile, new LinearLayout.LayoutParams(dp(this, 38), dp(this, 38)));
         LinearLayout name = column(this);
         name.setPaddingRelative(dp(this, 12), 0, 0, 0);
         name.addView(title(this, "Soul", 15));
@@ -320,7 +320,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         if (!ready || setup.next() >= 0 && setup.next() < 3) {
             LinearLayout warn = row(this);
             warn.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 12), dp(this, 14));
-            warn.setBackground(rounded(this, ACCENT_SOFT, 20));
+            warn.setBackground(outlined(this, ACCENT_SOFT, 20, Theme.withAlpha(ACCENT, 0x44), 1));
             warn.addView(icon(this, R.drawable.ms_build_circle, ACCENT_TEXT, 24));
             LinearLayout wt = column(this);
             wt.setPaddingRelative(dp(this, 12), 0, dp(this, 8), 0);
@@ -345,7 +345,7 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             LinearLayout wb = row(this);
             wb.setGravity(Gravity.CENTER_VERTICAL);
             wb.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 12), dp(this, 14));
-            wb.setBackground(rounded(this, ACCENT_SOFT, 20));
+            wb.setBackground(outlined(this, ACCENT_SOFT, 20, Theme.withAlpha(ACCENT, 0x44), 1));
             wb.addView(icon(this, R.drawable.ms_chat_bubble, ACCENT_TEXT, 24));
             LinearLayout wt = column(this);
             wt.setPaddingRelative(dp(this, 12), 0, dp(this, 8), 0);

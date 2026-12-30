@@ -77,13 +77,13 @@
     <string name="update_downloading">Завантаження…</string>
     <!-- "Update" = the button (update_action). -->
     <string name="update_needs_permission">Дозвольте Soul встановлювати додатки, а потім знову натисніть «Оновити».</string>
-    <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">У релізі ще немає buddy.apk.</string>
+    <!-- Why an update failed (%1$s of update_failed_manual). soul-mobile.apk is a file name. -->
+    <string name="update_error_no_apk">У релізі ще немає soul-mobile.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
     <string name="update_error_download">Не вдалося завантажити файл (%1$s).</string>
     <string name="update_error_not_newer">Завантажений файл не є новішою версією Soul, тому його не відкрито.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s Оновлення також можна завантажити з %2$s (buddy.apk) або отримувати автоматично через Obtainium (див. %3$s).</string>
+    <string name="update_failed_manual">%1$s Оновлення також можна завантажити з %2$s (soul-mobile.apk) або отримувати автоматично через Obtainium (див. %3$s).</string>
 
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <!-- Floating bubble, read by TalkBack. -->

@@ -26,7 +26,7 @@ import android.widget.TextView;
  * otherwise the Chats home screen) without delaying deep-links or shortcuts.
  */
 public class SplashActivity extends Activity {
-    private static final long SPLASH_MS = 1150L;
+    private static final long SPLASH_MS = 680L;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ValueAnimator ringAnim;
     private boolean navigated;
@@ -56,54 +56,47 @@ public class SplashActivity extends Activity {
         center.setGravity(Gravity.CENTER_HORIZONTAL);
 
         FrameLayout orbStack = new FrameLayout(this);
-        int stackSize = Ui.dp(this, 210);
+        int stackSize = Ui.dp(this, 204);
 
         final View halo = new View(this);
         GradientDrawable ringBg = new GradientDrawable();
         ringBg.setShape(GradientDrawable.OVAL);
-        ringBg.setColor(0x167C6CF6);
-        ringBg.setStroke(Ui.dp(this, 2), 0xAA38BDF8);
+        ringBg.setColor(0x107C6CF6);
+        ringBg.setStroke(Ui.dp(this, 1), 0x6638BDF8);
         halo.setBackground(ringBg);
         FrameLayout.LayoutParams haloLp = new FrameLayout.LayoutParams(
-                Ui.dp(this, 186), Ui.dp(this, 186), Gravity.CENTER);
+                Ui.dp(this, 184), Ui.dp(this, 184), Gravity.CENTER);
         orbStack.addView(halo, haloLp);
 
         ImageView orb = new ImageView(this);
-        orb.setImageResource(R.drawable.soul_onboarding);
-        orb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        orb.setClipToOutline(true);
-        orb.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override
-            public void getOutline(View v, android.graphics.Outline o) {
-                o.setOval(0, 0, v.getWidth(), v.getHeight());
-            }
-        });
+        orb.setImageResource(R.drawable.welcome_logo);
+        orb.setScaleType(ImageView.ScaleType.FIT_CENTER);
         FrameLayout.LayoutParams orbLp = new FrameLayout.LayoutParams(
-                Ui.dp(this, 162), Ui.dp(this, 162), Gravity.CENTER);
+                Ui.dp(this, 168), Ui.dp(this, 168), Gravity.CENTER);
         orbStack.addView(orb, orbLp);
 
         center.addView(orbStack, new LinearLayout.LayoutParams(stackSize, stackSize));
 
         TextView title = new TextView(this);
         title.setText(R.string.app_name);
-        title.setTextSize(32);
+        title.setTextSize(30);
         title.setTextColor(Color.parseColor("#F5F7FF"));
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setLetterSpacing(-0.02f);
         title.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        titleLp.topMargin = Ui.dp(this, 18);
+        titleLp.topMargin = Ui.dp(this, 16);
         center.addView(title, titleLp);
 
         TextView sub = new TextView(this);
-        sub.setText(Prefs.onboarded(this) ? "Starting your AI assistant…" : "Preparing setup guide…");
+        sub.setText(Prefs.onboarded(this) ? "Starting…" : "Welcome");
         sub.setTextSize(14);
-        sub.setTextColor(Color.parseColor("#A2ACC6"));
+        sub.setTextColor(Color.parseColor("#94A3B8"));
         sub.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = Ui.dp(this, 8);
+        subLp.topMargin = Ui.dp(this, 6);
         center.addView(sub, subLp);
 
         FrameLayout.LayoutParams centerLp = new FrameLayout.LayoutParams(
@@ -111,20 +104,20 @@ public class SplashActivity extends Activity {
         root.addView(center, centerLp);
         setContentView(root);
 
-        // Smooth entrance + breathing glow
+        // Smooth entrance + subtle breathing halo
         center.setAlpha(0f);
-        center.animate().alpha(1f).setDuration(420L).start();
+        center.animate().alpha(1f).setDuration(300L).start();
 
-        ObjectAnimator scaleX = ObjectAnimator.ofFloat(orb, View.SCALE_X, 0.94f, 1.03f);
-        ObjectAnimator scaleY = ObjectAnimator.ofFloat(orb, View.SCALE_Y, 0.94f, 1.03f);
+        ObjectAnimator scaleX = ObjectAnimator.ofFloat(orb, View.SCALE_X, 0.94f, 1.02f);
+        ObjectAnimator scaleY = ObjectAnimator.ofFloat(orb, View.SCALE_Y, 0.94f, 1.02f);
         AnimatorSet pulse = new AnimatorSet();
         pulse.playTogether(scaleX, scaleY);
-        pulse.setDuration(900L);
+        pulse.setDuration(600L);
         pulse.setInterpolator(new AccelerateDecelerateInterpolator());
         pulse.start();
 
-        ringAnim = ValueAnimator.ofFloat(0.92f, 1.10f);
-        ringAnim.setDuration(1100L);
+        ringAnim = ValueAnimator.ofFloat(0.94f, 1.08f);
+        ringAnim.setDuration(900L);
         ringAnim.setRepeatMode(ValueAnimator.REVERSE);
         ringAnim.setRepeatCount(ValueAnimator.INFINITE);
         ringAnim.setInterpolator(new AccelerateDecelerateInterpolator());
@@ -132,7 +125,7 @@ public class SplashActivity extends Activity {
             float s = (float) a.getAnimatedValue();
             halo.setScaleX(s);
             halo.setScaleY(s);
-            halo.setAlpha(1.18f - s * 0.6f);
+            halo.setAlpha(1.16f - s * 0.6f);
         });
         ringAnim.start();
 

@@ -26,8 +26,8 @@ final class Theme {
 
     /** {@link #ACCENTS} with the colour names in the user's language (the labels above are English). */
     static String[][] accents(Context c) {
-        return labeled(c, ACCENTS, R.string.prefs_accent_coral, R.string.prefs_accent_ocean, R.string.prefs_accent_mint,
-                R.string.prefs_accent_violet, R.string.prefs_accent_rose, R.string.prefs_accent_amber);
+        return labeled(c, ACCENTS, R.string.prefs_accent_violet, R.string.prefs_accent_ocean, R.string.prefs_accent_mint,
+                R.string.prefs_accent_coral, R.string.prefs_accent_rose, R.string.prefs_accent_amber);
     }
 
     /** {@link #SURFACES} with labels in the user's language. */

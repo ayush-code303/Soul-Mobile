@@ -347,8 +347,8 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
             if (!java.util.Arrays.asList(ids).contains(id)) continue;
             String now = pageLine(id);
             FrameLayout tile = new FrameLayout(this);
-            tile.setBackground(rounded(this, CARD2, 12));
-            tile.addView(icon(this, (Integer) p[1], ACCENT_TEXT, 22), new FrameLayout.LayoutParams(dp(this, 22), dp(this, 22), Gravity.CENTER));
+            tile.setBackground(outlined(this, CARD2, 20, LINE, 1));
+            tile.addView(icon(this, (Integer) p[1], ACCENT_TEXT, 20), new FrameLayout.LayoutParams(dp(this, 20), dp(this, 20), Gravity.CENTER));
             tile.setLayoutParams(new LinearLayout.LayoutParams(dp(this, 40), dp(this, 40)));
             ListRow r = linkRow(this, getString((Integer) p[2]), now != null ? now : getString((Integer) p[3]), null,
                     v -> startActivity(new Intent(this, SetupActivity.class).putExtra("page", id)));

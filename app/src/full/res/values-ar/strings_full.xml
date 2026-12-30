@@ -52,10 +52,10 @@
     <string name="update_later">لاحقًا</string>
     <string name="update_downloading">جارٍ التنزيل…</string>
     <string name="update_needs_permission">اسمح لـ Soul بتثبيت التطبيقات، ثم انقر على «تحديث» مرة أخرى.</string>
-    <string name="update_error_no_apk">لا يتضمن هذا الإصدار ملف buddy.apk بعد.</string>
+    <string name="update_error_no_apk">لا يتضمن هذا الإصدار ملف soul-mobile.apk بعد.</string>
     <string name="update_error_download">تعذّر التنزيل (%1$s).</string>
     <string name="update_error_not_newer">الملف الذي تم تنزيله ليس إصدارًا أحدث من Soul، لذا لم يُفتح.</string>
-    <string name="update_failed_manual">%1$s يمكنك أيضًا تنزيله من %2$s (الملف buddy.apk)، أو باستخدام Obtainium للحصول على تحديثات تلقائية (راجع %3$s).</string>
+    <string name="update_failed_manual">%1$s يمكنك أيضًا تنزيله من %2$s (الملف soul-mobile.apk)، أو باستخدام Obtainium للحصول على تحديثات تلقائية (راجع %3$s).</string>
 
     <!-- ===== The bubble, its hold menu, chat panel and approval cards (Bubble, RadialMenu, ControlIndicator) ===== -->
     <!-- Floating bubble, read by TalkBack. -->

@@ -456,7 +456,7 @@ final class Ui {
      */
     static LinearLayout rowGroup(Context c, int bg, int textStartDp) {
         LinearLayout g = group(c);
-        g.setBackground(rounded(c, bg, bg == CARD ? 20 : 18));
+        g.setBackground(outlined(c, bg, bg == CARD ? 20 : 18, LINE, 1));
         GradientDrawable line = new GradientDrawable();
         line.setColor(LINE);
         line.setSize(1, Math.max(1, dp(c, 1)));
@@ -2449,9 +2449,9 @@ final class Ui {
     static LinearLayout bottomNav(Activity a, int active, int sessionsBadge) {
         LinearLayout bar = row(a);
         bar.setGravity(Gravity.CENTER);
-        bar.setPaddingRelative(dp(a, 6), dp(a, 6), dp(a, 6), dp(a, 6));
-        bar.setBackground(DARK ? rounded(a, NAV, 34) : outlined(a, NAV, 34, LINE, 1));
-        bar.setElevation(dp(a, DARK ? 8 : 4));
+        bar.setPaddingRelative(dp(a, 5), dp(a, 5), dp(a, 5), dp(a, 5));
+        bar.setBackground(outlined(a, NAV, 30, LINE, 1));
+        bar.setElevation(dp(a, DARK ? 6 : 3));
         Object[][] items = {
                 {R.drawable.ms_chat_bubble, a.getString(R.string.ui_nav_chats), MainActivity.class},
                 {R.drawable.ms_terminal, a.getString(R.string.ui_nav_sessions), MonitorActivity.class},
@@ -2463,8 +2463,8 @@ final class Ui {
             LinearLayout it = row(a);
             it.setGravity(Gravity.CENTER);
             it.setPaddingRelative(dp(a, 8), 0, dp(a, 8), 0);
-            it.setMinimumHeight(dp(a, 56));
-            if (on) it.setBackground(rounded(a, Theme.withAlpha(ACCENT, 0x29), 28));
+            it.setMinimumHeight(dp(a, 52));
+            if (on) it.setBackground(rounded(a, Theme.withAlpha(ACCENT, 0x26), 26));
             else it.setBackgroundResource(ripple(a, true));
             FrameLayout iconBox = new FrameLayout(a);
             iconBox.addView(icon(a, (Integer) items[i][0], on ? TEXT : MUTED, 20),
@@ -2496,13 +2496,13 @@ final class Ui {
                 if (!(a instanceof MainActivity)) a.finish();
             });
             // its own text's width and an equal share of the rest, so a long word gets the room short ones leave
-            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(a, 56), 1);
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(a, 52), 1);
             if (i > 0) ip.setMarginStart(dp(a, 4));
             bar.addView(it, ip);
         }
         LinearLayout wrap = column(a);
         wrap.setBackgroundColor(BG);
-        wrap.setPaddingRelative(dp(a, 16), dp(a, 8), dp(a, 16), dp(a, 14));
+        wrap.setPaddingRelative(dp(a, 16), dp(a, 6), dp(a, 16), dp(a, 12));
         wrap.setClipToPadding(false);
         wrap.addView(bar, full());
         return wrap;

@@ -91,7 +91,7 @@ public final class Updates extends BroadcastReceiver {
     static final String OPENED = "opened", NEEDS_PERMISSION = "permission";
 
     /**
-     * Downloads the release's buddy.apk, checks it's a newer Buddy, and opens Android's installer (network: off the
+     * Downloads the release's soul-mobile.apk, checks it's a newer Soul, and opens Android's installer (network: off the
      * main thread). Returns OPENED, NEEDS_PERMISSION, or what went wrong (in English, for the agent).
      */
     static String install(Context c, Release r) {

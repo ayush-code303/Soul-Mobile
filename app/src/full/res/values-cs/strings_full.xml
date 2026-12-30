@@ -47,10 +47,10 @@
     <string name="update_later">Později</string>
     <string name="update_downloading">Stahování…</string>
     <string name="update_needs_permission">Povolte Soulu instalovat aplikace a poté znovu klepněte na Aktualizovat.</string>
-    <string name="update_error_no_apk">Vydání zatím neobsahuje soubor buddy.apk.</string>
+    <string name="update_error_no_apk">Vydání zatím neobsahuje soubor soul-mobile.apk.</string>
     <string name="update_error_download">Stahování se nezdařilo (%1$s).</string>
     <string name="update_error_not_newer">Stažený soubor není novější verze Soulu, takže se neotevřel.</string>
-    <string name="update_failed_manual">%1$s Můžete ho také stáhnout na %2$s (buddy.apk), nebo použít Obtainium s automatickými aktualizacemi (viz %3$s).</string>
+    <string name="update_failed_manual">%1$s Můžete ho také stáhnout na %2$s (soul-mobile.apk), nebo použít Obtainium s automatickými aktualizacemi (viz %3$s).</string>
     <string name="bubble_face_description">Soul. Klepnutím otevřete chat, podržením zobrazíte další akce.</string>
     <string name="bubble_show_actions">zobrazit akce</string>
     <string name="bubble_pill_waiting_answer">Čeká se na vaši odpověď</string>
