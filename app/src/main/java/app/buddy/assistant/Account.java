@@ -582,7 +582,7 @@ final class Account {
                     // (first its glibc, should a new Linux around the old home folder lack it; at once when it's there)
                     String out = Linux.exec(app, "[ -x " + AGY_BIN + " ] || { echo NOTINSTALLED; exit 0; }; "
                             + "[ ! -x /root/bin/buddy-agy ] || /root/bin/buddy-agy --buddy-ready >/dev/null 2>&1; "
-                            + "[ -s " + AGY_TOKEN + " ] && echo AGY_SIGNED; echo VER=$(" + AGY_BIN + " --version 2>/dev/null)", 180);
+                            + AGY_CHECK + " && echo AGY_SIGNED; echo VER=$(" + AGY_BIN + " --version 2>/dev/null)", 180);
                     version = verOr(out);
                     if (out.contains("NOTINSTALLED")) {
                         settle(then, Step.NEED_INSTALL, "");
@@ -1181,6 +1181,8 @@ final class Account {
     private static volatile boolean agyModelsBusy;
     private static volatile long agyModelsAt;
     private static final String AGY_TOKEN = "/root/.gemini/antigravity-cli/antigravity-oauth-token";
+    private static final String AGY_CHECK = "{ [ -s " + AGY_TOKEN + " ] || AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 timeout 15 "
+            + AGY_BIN + " login --status >/dev/null 2>&1; }";
 
     private static final String GROK_BIN = "/root/.local/bin/grok";
     private static final String GROK_AUTH = "/root/.grok/auth.json";
@@ -1634,6 +1636,7 @@ final class Account {
                 Process p = (claude()
                         ? Linux.builder(app, "/root/.local/bin/claude", "auth", "login", "--claudeai")
                         : agy() ? Linux.builder(app, "/bin/sh", "-c", "command -v script >/dev/null || " + Linux.apk(120) + "add -q util-linux-misc;"
+                                + " export AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1;"
                                 + " if " + AGY_BIN + " --help 2>&1 | grep -qw login; then"
                                 + " exec script -qec \"" + AGY_BIN + " login --no-browser\" /dev/null;"
                                 + " else exec script -qec \"" + AGY_BIN + " -p 'Reply with just: ok'\" /dev/null; fi")
@@ -1659,7 +1662,7 @@ final class Account {
                         while (p.isAlive()) {
                             Thread.sleep(3000);
                             if (step == Step.FINISHING && System.currentTimeMillis() - codeSentAt > 20_000
-                                    && Linux.exec(app, "[ -s " + AGY_TOKEN + " ] && echo AGY_SIGNED", 20).contains("AGY_SIGNED")) {
+                                    && Linux.exec(app, AGY_CHECK + " && echo AGY_SIGNED", 20).contains("AGY_SIGNED")) {
                                 Linux.killTree(p);
                             }
                         }
@@ -1729,8 +1732,8 @@ final class Account {
                 }
             }
             url = null;
-            // (Vibe's link carries the sign-in's own token: not in the error shown)
-            final String why = tail(stripAnsi(out.toString()).replaceAll("VIBE_SIGN_IN_URL \\S+\\s*", ""));
+            final String rawOut = stripAnsi(out.toString());
+            final String why = tail(rawOut.replaceAll("VIBE_SIGN_IN_URL \\S+\\s*", ""));
             if (hermes()) hermesModelsAt = 0; // (another provider: its models are asked for now)
             if ((opencode() || hermes()) && exitCode != 0 && !loginCancelled) {
                 // OpenCode is ready whether signed in or not (and Hermes with another provider), so a check would only
@@ -1738,11 +1741,26 @@ final class Account {
                 set(Step.ERROR, app.getString(R.string.signin_not_finished, why));
                 return;
             }
+            // Newer agy prints "Signed in as <email>" on success; avoid falsely failing if token storage moved
+            boolean agyConfirmed = false;
+            if (agy() && !loginCancelled) {
+                Matcher sm = Pattern.compile("Signed in as\\s+(\\S+)").matcher(rawOut);
+                if (sm.find()) {
+                    agyConfirmed = true;
+                    email = sm.group(1);
+                }
+            }
             step = Step.CHECKING;
             refresh(app);
+            final boolean confirmed = agyConfirmed;
+            final int code = exitCode;
             main.postDelayed(() -> {
-                if (step == Step.SIGNED_OUT) set(Step.ERROR, app.getString(R.string.signin_not_finished, why));
-            }, 4000);
+                if (step == Step.SIGNED_OUT && !confirmed) {
+                    set(Step.ERROR, app.getString(R.string.signin_not_finished, why));
+                } else if (step == Step.SIGNED_OUT && confirmed && code == 0) {
+                    set(Step.SIGNED_IN, "");
+                }
+            }, confirmed ? 12_000 : 4000);
         }).start();
     }
 
@@ -1865,7 +1883,7 @@ final class Account {
     /** Removes the saved sign-in in Buddy's Linux. Used by sign-out and by uninstall (before the program goes). */
     private void clearCredentials(Context app) {
         try {
-            if (agy()) Linux.exec(app, AGY_BIN + " logout >/dev/null 2>&1; rm -f " + AGY_TOKEN, 60);
+            if (agy()) Linux.exec(app, "AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 " + AGY_BIN + " logout >/dev/null 2>&1; rm -f " + AGY_TOKEN, 60);
             else if (grok()) Linux.exec(app, GROK_BIN + " logout", 60);
             // (every provider: its sign-ins and its keys in Hermes's .env; what else is there, memory, skills and chats stay)
             else if (hermes()) {

@@ -53,6 +53,7 @@ have() { command -v "$1" >/dev/null 2>&1; }
 npm_settled() { [ ! -x "$HOME/bin/buddy-update" ] || BUDDY_UPDATE_WAIT=${2:-0} "$HOME/bin/buddy-update" --recover "$1" >/dev/null 2>&1; }
 # agy_ready: the glibc Antigravity needs is there; put there when it is missing (see buddy-agy). It says why it can't be.
 agy_ready() { [ ! -x "$HOME/bin/buddy-agy" ] || "$HOME/bin/buddy-agy" --buddy-ready 2>&1; }
+agy_signed() { [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ] || AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 timeout 15 agy login --status >/dev/null 2>&1; }
 # Whether agents can see and use the phone's screen now: Buddy writes what they are told of it (Helper.writePrompts), or
 # takes it away, before each run
 screen_now() { if [ -s "$D/screen-prompt.md" ]; then printf on; else printf off; fi; }
@@ -295,7 +296,7 @@ case "$CMD" in
     # (or a service saved in Buddy that the agent can use: $D/providers, without the keys)
     signed=$({ { [ -s "$HOME/.claude/.credentials.json" ] || grep -qs '"anthropic":true' "$D"/providers/*.json; } && echo claude
       { [ -s "$HOME/.codex/auth.json" ] || grep -qs '"openai":"responses"' "$D"/providers/*.json; } && echo codex
-      have opencode && echo opencode; [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ] && echo agy
+      have opencode && echo opencode; agy_signed && echo agy
       [ -s "$HOME/.grok/auth.json" ] && echo grok; [ -x "$COPILOT" ] && copilot_signed && echo copilot
       have pi && { pi_signed || pi_service; } && echo pi; [ -x "$VIBE" ] && vibe_signed && echo vibe
       [ -x "$MUSE" ] && muse_signed && echo muse; [ -x "$HERMES" ] && { hermes_signed || pi_service; } && echo hermes; } | paste -sd, -)
@@ -322,8 +323,8 @@ case "$CMD" in
     have opencode && npm_settled opencode && timeout 30 opencode models $(oc2 && echo --standalone) >"$D/opencode-models.new" 2>/dev/null \
       && [ -s "$D/opencode-models.new" ] && mv "$D/opencode-models.new" "$D/opencode-models"
     # Antigravity's models ("id<TAB>name" lines; the list depends on the account's plan)
-    if have agy && [ -s "$HOME/.gemini/antigravity-cli/antigravity-oauth-token" ] && agy_ready >/dev/null; then
-      timeout 30 agy models >"$D/agy-models.new" 2>/dev/null && grep -q "$(printf '\t')" "$D/agy-models.new" \
+    if have agy && agy_signed && agy_ready >/dev/null; then
+      AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 timeout 30 agy models >"$D/agy-models.new" 2>/dev/null && grep -q "$(printf '\t')" "$D/agy-models.new" \
         && mv "$D/agy-models.new" "$D/agy-models"
     fi
     am=$(jq -Rsc 'split("\n") | map(select(test("^[A-Za-z0-9._-]+\t.")) | split("\t") | [.[0], .[1]])' "$D/agy-models" 2>/dev/null)
@@ -1695,7 +1696,7 @@ $h/.gemini/antigravity-cli/mcp/phone/<tool>.json.$(mcp_extra_note)"
   : > "$S/agy-run.log"
   args+=(--log-file "$S/agy-run.log")
   cd "$CWD" || return 1
-  HOME=$h agy "${args[@]}" </dev/null 2>"$S/last-error.log" &
+  HOME=$h AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1 agy "${args[@]}" </dev/null 2>"$S/last-error.log" &
   local apid=$! wpid
   agy_capacity_watch "$S/agy-run.log" "$apid" >/dev/null 2>&1 &
   wpid=$!
