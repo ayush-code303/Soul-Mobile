@@ -5,6 +5,17 @@ The visible version name restarts at **`v1.0`** for the public open-source & Ori
 
 ---
 
+## [v1.1] — 2026-12-31
+
+*Antigravity (`agy`) sign-in fix (Android `versionCode 106`).*
+
+- **Fixed Antigravity CLI sign-in failure** (`Error: authentication required. Run 'agy login' or 'agy' to log in, then retry`): switched `Account.startLogin()` from `agy -p 'Reply with just: ok'` (which `agy` 1.6.5+ rejects when unauthenticated) to the official `agy login --no-browser` flow (with automatic fallback for older `<1.5.28` binaries).
+- Widened the Google OAuth URL matcher in `Account.java` to accept both `/o/oauth2/auth` and `/o/oauth2/v2/auth`.
+- Updated Antigravity sign-out to call `agy logout` before clearing the saved token file.
+- Signed with the same permanent RSA-4096 release key as `v1.0` so `v1.1` installs right over `v1.0` in place.
+
+---
+
 ## [v1.0] — 2026-12-31
 
 *Open-source launch & Orion Store release (Android `versionCode 105`).*

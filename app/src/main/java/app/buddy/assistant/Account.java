@@ -1634,7 +1634,9 @@ final class Account {
                 Process p = (claude()
                         ? Linux.builder(app, "/root/.local/bin/claude", "auth", "login", "--claudeai")
                         : agy() ? Linux.builder(app, "/bin/sh", "-c", "command -v script >/dev/null || " + Linux.apk(120) + "add -q util-linux-misc;"
-                                + " exec script -qec \"" + AGY_BIN + " -p 'Reply with just: ok'\" /dev/null")
+                                + " if " + AGY_BIN + " --help 2>&1 | grep -qw login; then"
+                                + " exec script -qec \"" + AGY_BIN + " login --no-browser\" /dev/null;"
+                                + " else exec script -qec \"" + AGY_BIN + " -p 'Reply with just: ok'\" /dev/null; fi")
                         : grok() ? Linux.builder(app, GROK_BIN, "login", "--device-auth")
                         // (needs no terminal: it prints the code and the link, and waits for the approval)
                         : opencode() ? Linux.builder(app, "opencode", "auth", "login", "opencode", "--method", "device", "--standalone")
@@ -1669,7 +1671,7 @@ final class Account {
                 // (the whitespace after it: output comes in pieces)
                 Pattern u = Pattern.compile(opencode() ? "(?s)Authorization started.*?(https://(?:[a-z0-9-]+\\.)*opencode\\.ai/\\S*)\\s"
                         : vibe() ? "VIBE_SIGN_IN_URL (https://console\\.mistral\\.ai/\\S+)\\s"
-                        : agy() ? "https://accounts\\.google\\.com/o/oauth2/auth\\?\\S+"
+                        : agy() ? "https://accounts\\.google\\.com/o/oauth2/(?:v2/)?auth\\?\\S+"
                         : grok() ? "https://accounts\\.x\\.ai/oauth2/device\\S*"
                         : muse() ? "https://auth\\.meta\\.com/\\S*device\\S*"
                         : copilot() ? "https://github\\.com/login/device"
@@ -1863,7 +1865,7 @@ final class Account {
     /** Removes the saved sign-in in Buddy's Linux. Used by sign-out and by uninstall (before the program goes). */
     private void clearCredentials(Context app) {
         try {
-            if (agy()) Linux.exec(app, "rm -f " + AGY_TOKEN, 60); // agy only signs out from its own screen (/logout)
+            if (agy()) Linux.exec(app, AGY_BIN + " logout >/dev/null 2>&1; rm -f " + AGY_TOKEN, 60);
             else if (grok()) Linux.exec(app, GROK_BIN + " logout", 60);
             // (every provider: its sign-ins and its keys in Hermes's .env; what else is there, memory, skills and chats stay)
             else if (hermes()) {
