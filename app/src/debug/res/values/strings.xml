@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Soul Debug</string>
+    <string name="service_label">Soul Debug assistant</string>
+    <string name="rules_service_label">Soul Debug notification rules</string>
+    <string name="share_label">Ask Soul Debug</string>
+</resources>

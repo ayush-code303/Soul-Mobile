@@ -34,7 +34,7 @@ final class Edition {
      * Buddy's apps (Ids.ours): their windows are off-limits to agents, none may be allowed without asking, and their
      * calls never pause the phone. Buddy Code's and Buddy MCP's count too, as they can be installed beside this one.
      */
-    static final String[] OWN_APPS = {"app.soul.mobile", "app.buddy.assistant", "app.buddy.code", "app.buddy.mcp"};
+    static final String[] OWN_APPS = {"app.soul.mobile", "app.soul.mobile.debug", "app.buddy.assistant", "app.buddy.code", "app.buddy.mcp"};
 
     /** The one of them with the chats the screen's agents answer in: they may bring the user back to it (open_app). */
     static final String CHAT_APP = "app.soul.mobile";

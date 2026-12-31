@@ -1,15 +1,15 @@
 # Soul Mobile — Architecture
 
-This document describes the architecture, module boundaries, runtime bridge, and security model for **Soul Mobile**.
+This document describes the actual architecture, build layout, runtime components, and security model of **Soul Mobile** (`v1.0`).
 
 ---
 
 ## 1. Design Principles
 
-- **Clean UI / Engine separation:** Presentation, chat timelines, themes, and companion animations stay decoupled from Android Accessibility, foreground services, and CLI agent processes.
-- **Local-first safety:** Phone automation runs exclusively over a local, token-authenticated `127.0.0.1` MCP server with app-level approval gates enforced natively on Android.
-- **Multi-provider by design:** One normalized agent event stream supports CLI-based agents (including Google Antigravity CLI) as well as standard HTTP/OpenAI-compatible providers.
-- **Cloud-first builds:** Every commit can produce an installable `arm64-v8a` APK via GitHub Actions without needing a local Android Studio setup.
+- **100% Native Android (Java):** Lightweight programmatic UI using custom `Theme` tokens, `Ui` building blocks, Geist / Geist Mono typography, and minimal hairline surfaces — zero heavy cross-platform UI frameworks.
+- **Embedded Linux runtime (`proot`):** Runs real CLI coding agents inside an isolated Alpine Linux rootfs on the device with no root required.
+- **Local-first safety:** Phone control executes exclusively over a `127.0.0.1` MCP server protected by a per-install random token and native Android approval gates.
+- **Dual-channel builds:** **Stable** (`app.soul.mobile`) and **Debug** (`app.soul.mobile.debug`) install side by side with distinct signing keys, icons, labels, shortcuts, and provider authorities.
 
 ---
 
@@ -17,78 +17,73 @@ This document describes the architecture, module boundaries, runtime bridge, and
 
 ```mermaid
 flowchart TD
-    subgraph UI["Application UI Layer (Flutter / Dart)"]
-        CHAT["Chat & Steering Timeline"]
-        FIG["Animated Soul Figure & Companion"]
-        SET["Settings: Accessibility, Background, Providers"]
-        VOX["Voice UI & On-Device VAD"]
+    subgraph UI["Native Android UI (Java)"]
+        SPLASH["SplashActivity & OnboardingActivity"]
+        MAIN["MainActivity (Chats) / MonitorActivity (Sessions)"]
+        CHAT["ChatActivity, TerminalActivity, FilesActivity"]
+        SETUP["SetupActivity (Agents, Voice, Appearance, About)"]
+        BUBBLE["Floating Bubble Overlay & Approval Cards"]
     end
 
-    subgraph BRIDGE["Platform Channel Bridge"]
-        C_AGENT["soul/agent — Start/Stop, Stream Events, Approvals"]
-        C_PHONE["soul/phone — Accessibility Status, Rules, Actions"]
-        C_BG["soul/background — Foreground Service, Battery Guides"]
-        C_PET["soul/overlay — Floating Companion State & Mood"]
+    subgraph CORE["Android Services & Core"]
+        SVC["CoreService & BuddyCore"]
+        A11Y["BuddyService (AccessibilityService)"]
+        MCP["McpServer (127.0.0.1 + secret token)"]
+        BG["Background Helper (Wireless ADB + HelperKeys)"]
+        UPD["Updates (GitHub Releases, Stable only)"]
     end
 
-    subgraph NATIVE["Native Android Host (Kotlin + Java)"]
-        CORE["Core Service & Run Controller"]
-        A11Y["Accessibility Service & Screen Overlay"]
-        MCP["Local MCP Server (127.0.0.1 + Token)"]
-        GATE["Safety & Approval Gate"]
-        BG["Background Execution & Virtual Display"]
-        FLOAT["Floating Companion Overlay Service"]
+    subgraph LINUX["Embedded Alpine Linux (proot)"]
+        RUN["buddy-run / agent wrappers"]
+        AGTS["CLI Agents (Claude, Codex, OpenCode, Antigravity, Copilot, Grok, Hermes)"]
+        LLM["On-phone Engine (llama.cpp / Vulkan) & LAN Servers"]
+        DNS["Mirrors.java (IPv4/IPv6 resolv.conf + netd /etc/hosts)"]
     end
 
-    subgraph RUNTIME["Embedded Agent Runtime"]
-        RUNNER["Agent Process Runner & Event Normalizer"]
-        AGY["Antigravity CLI Adapter"]
-        PROV["Additional CLI & OpenAI-Compatible Adapters"]
-    end
-
-    UI --> BRIDGE
-    BRIDGE --> NATIVE
-    CORE --> RUNTIME
-    RUNTIME -->|"Localhost MCP"| MCP
-    MCP --> GATE
-    GATE --> A11Y
-    CORE --> BG
-    CORE --> FLOAT
+    UI --> SVC
+    SVC --> LINUX
+    AGTS -->|"Loopback HTTP/JSON-RPC"| MCP
+    MCP --> A11Y
+    A11Y --> BUBBLE
+    SVC --> BG
+    SVC --> UPD
 ```
 
 ---
 
-## 3. Core Subsystems
+## 3. Source Set & Build Channel Matrix
 
-| Subsystem | Responsibility | Key Interfaces |
-| --- | --- | --- |
-| **Chat & Timeline UI** | Displays streaming responses, collapsible tool calls, queued steering messages, and interactive approval cards | `soul/agent` |
-| **Animated Companion** | Expressive animated figure reflecting agent state (`idle`, `thinking`, `working`, `needs_approval`, `done`, `error`) inside chat and as a floating overlay | `soul/overlay` |
-| **Accessibility Engine** | Reads the active window tree, dispatches taps/swipes/text input, highlights guided steps, and stops immediately on user cancel | `soul/phone`, `AccessibilityService` |
-| **Local MCP Server** | Exposes phone tools (screen snapshot, tap, type, scroll, launch app, wait) on `127.0.0.1` protected by a random per-install token | HTTP/JSON-RPC loopback |
-| **Safety & Approval Gate** | Intercepts high-risk actions (send, post, buy, delete, system changes) and requires explicit user confirmation | Native approval prompt + chat card |
-| **Background Execution** | Maintains persistent foreground notification, guides OEM battery exemptions, and supports optional hidden virtual display tasks | `soul/background` |
-| **Provider Runtime** | Spawns and normalizes output from Antigravity CLI, other CLI agents, and HTTP/OpenAI-compatible providers | `soul/agent` event stream |
-| **Voice Pipeline** | On-device VAD (`silero_vad`), speech-to-text, and optional text-to-speech playback | Local audio stream |
+Defined via `tools/editions.list` and `app/build.gradle.kts` (AGP `9.4.1`):
 
----
+| Variant | Application ID | App Name | Signing Key | Purpose |
+| --- | --- | --- | --- | --- |
+| `githubRelease` | `app.soul.mobile` | **Soul Mobile** | `SOUL_KEYSTORE_*` (RSA-4096) | **Stable** — Orion Store & self-updates |
+| `githubDebug` | `app.soul.mobile.debug` | **Soul Debug** | `SOUL_DEBUG_KEYSTORE_BASE64` | **Debug** — side-by-side dev & testing |
+| `fdroidRelease` | `app.soul.mobile` | Soul Mobile | Unsigned (built by F-Droid) | F-Droid reproducible build |
+| `playRelease` | `app.buddy.code` | Companion edition | Upload key | Separate Play variant |
 
-## 4. Platform & Build Configuration
-
-| Setting | Target | Rationale |
-| --- | --- | --- |
-| **Application ID** | `app.soul.mobile` | Clean standalone Android identity |
-| **Target ABI** | `arm64-v8a` | Covers modern 64-bit Android devices while keeping APK size lean |
-| **Minimum SDK** | API 26 (Android 8.0+) | Modern notification channels, `java.nio.file`, and background service APIs |
-| **Java / Kotlin** | JDK 17 / 21 | Standard Android Gradle & GitHub Actions runner compatibility |
-| **Native Packaging** | `useLegacyPackaging = true` | Ensures bundled native executables (`proot`, helpers) extract cleanly to `nativeLibraryDir` |
-| **NDK** | `27.2.12479018` | Reproducible native builds in CI |
+Gradle `Sync` tasks (`syncMainSoulAssets`, `syncFullSoulAssets`, `syncPlaySoulAssets`) stage `linux/`, `third_party/*-LICENSE.txt`, and `docs/GUIDE*.md` directly into generated assets at build time so symlinks can never flatten into broken placeholders.
 
 ---
 
-## 5. Security Boundaries
+## 4. Platform & Native Configuration
 
-1. **Loopback isolation:** The MCP tool server never binds to external interfaces (`0.0.0.0`); it accepts only authenticated localhost requests.
-2. **Native enforcement:** Approval checks run in native Android code rather than relying solely on prompt instructions.
-3. **Prompt-injection resilience:** On-screen content is treated as untrusted data; destructive or financial actions always pause for user review.
-4. **Secret hygiene:** API keys, signing keystores, and auth tokens are never committed to the repository.
+| Setting | Value | Rationale |
+| --- | --- | --- |
+| **Compile / Target SDK** | API `36` | Modern Android APIs, per-app locales, predictive back |
+| **Minimum SDK** | API `30` (Android 11+) | Scoped storage, Wireless debugging, modern Foreground Service APIs |
+| **Target ABI** | `arm64-v8a` | Covers modern 64-bit Android phones with lean APK size |
+| **Java / Gradle** | JDK `21` / AGP `9.4.1` | Standard CI & Android toolchain |
+| **NDK** | `27.2.12479018` | Builds `proot`, `talloc`, `libandroid-shmem`, `pty`, `stt`, `clshim`, and local engine |
+| **Native Packaging** | `useLegacyPackaging = true` | Extracts native executables cleanly to `nativeLibraryDir` for `proot` execution |
+| **Version source** | `BuildInfo.java` | Single source of truth (`VERSION = "1.0"`, `VERSION_CODE = 105`) |
+
+---
+
+## 5. Key Provider & Security Boundaries
+
+1. **Dynamic authorities:** Both `FilesProvider` (`${applicationId}.files`) and `HelperKeys` (`${applicationId}.helper`) scope their authorities to `${applicationId}`, enabling safe side-by-side Stable/Debug installs and accurate Background Mode IPC.
+2. **Loopback isolation:** `McpServer` listens strictly on `127.0.0.1` with a random per-install secret token.
+3. **Own-app protection:** `Edition.OWN_APPS` includes `app.soul.mobile` and `app.soul.mobile.debug` so agents cannot click their own approval prompts.
+4. **Native approval gates:** High-risk actions (send, post, buy, delete) pause in native Android UI before execution.
+5. **No telemetry / no backups:** `android:allowBackup="false"`, zero analytics SDKs, zero ads.

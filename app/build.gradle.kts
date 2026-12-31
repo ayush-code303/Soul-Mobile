@@ -62,16 +62,26 @@ android {
         versionName = appVersionName
     }
 
-    // Release signing comes from environment variables (set as GitHub Actions secrets).
-    // Without them, assembleRelease produces an unsigned APK.
+    // Release and debug signing come from environment variables (set as GitHub Actions secrets).
+    // Without them, release falls back to the local debug key for github builds (CI enforces release
+    // secrets on tagged releases so updates always install in place with the same certificate).
     val keystorePath = System.getenv("BUDDY_KEYSTORE")
+    val debugKeystorePath = System.getenv("BUDDY_DEBUG_KEYSTORE")
     val uploadKeystorePath = System.getenv("BUDDY_UPLOAD_KEYSTORE")
     signingConfigs {
+        if (debugKeystorePath != null) {
+            getByName("debug") {
+                storeFile = file(debugKeystorePath)
+                storePassword = System.getenv("BUDDY_DEBUG_KEYSTORE_PASSWORD") ?: "android"
+                keyAlias = System.getenv("BUDDY_DEBUG_KEY_ALIAS") ?: "androiddebugkey"
+                keyPassword = System.getenv("BUDDY_DEBUG_KEY_PASSWORD") ?: "android"
+            }
+        }
         if (keystorePath != null) {
             create("release") {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("BUDDY_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("BUDDY_KEY_ALIAS") ?: "buddy"
+                keyAlias = System.getenv("BUDDY_KEY_ALIAS") ?: "soul"
                 keyPassword = System.getenv("BUDDY_KEY_PASSWORD") ?: System.getenv("BUDDY_KEYSTORE_PASSWORD")
             }
         }
@@ -87,20 +97,18 @@ android {
         }
     }
 
-    // github: the release on GitHub, which updates itself from GitHub releases.
+    // github: the stable release on GitHub / Orion Store (app.soul.mobile), which updates itself from GitHub releases.
+    //         Its debug build type installs side by side as app.soul.mobile.debug ("Soul Debug").
     // fdroid: built and signed by F-Droid from this source; the same app without the self-updater (F-Droid updates it).
     // play: Buddy Code, the Google Play app, uploaded to Play by hand as an AAB.
-    // Each flavour signs its own release, because a signingConfig on the release build type would win over the
-    // flavour's, and Buddy Code may need the upload key. Debug builds keep the debug key. findByName rather than
-    // getByName: F-Droid's build deletes the signingConfigs block (and lines that only set a signingConfig), and the
-    // flavours must then find no key, so its APK stays unsigned.
+    // github gets its signingConfig from buildTypes (so debug and release never collide on keys). fdroid and play keep
+    // flavor-level signingConfig so F-Droid stays unsigned when signingConfigs is stripped and play keeps its upload key.
     flavorDimensions += "store"
     productFlavors {
         create("github") {
             dimension = "store"
             applicationId = editionId("github")
             minSdk = editionMinSdk("github")
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         create("fdroid") {
             dimension = "store"
@@ -158,9 +166,16 @@ android {
     }
 
     buildTypes {
+        getByName("debug") {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            isDebuggable = true
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
             vcsInfo.include = false
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

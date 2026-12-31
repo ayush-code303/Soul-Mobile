@@ -1642,7 +1642,8 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         LinearLayout legal = section(null, 16);
         legal.addView(linkRow(this, getString(R.string.setup_licences), null, null, v -> licences()));
         legal.addView(linkRow(this, getString(R.string.setup_privacy_policy), null, null, v -> openUrl(Edition.PRIVACY_URL)));
-        TextView ver = monoText(this, "buddy " + BuildInfo.VERSION + " · " + getPackageName(), 12, MUTED);
+        String ch = getPackageName().endsWith(".debug") ? " (debug)" : "";
+        TextView ver = monoText(this, "Soul Mobile " + BuildInfo.VERSION + ch + " · " + getPackageName(), 12, MUTED);
         ver.setGravity(Gravity.CENTER);
         ver.setTextIsSelectable(true); // (for a report)
         ver.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), 0);

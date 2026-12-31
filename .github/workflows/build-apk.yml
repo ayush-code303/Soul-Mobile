@@ -8,12 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: Publish APK to GitHub Releases
+        description: Publish Stable & Debug APKs to GitHub Releases
         required: false
         default: false
         type: boolean
       release_tag:
-        description: Release tag (e.g. v1.0.0; required if publish_release is true)
+        description: Release tag (e.g. v1.0; required if publish_release is true)
         required: false
         default: ""
         type: string
@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build Soul Mobile arm64 APK
+    name: Build Soul Mobile APKs (Stable + Debug)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -69,36 +69,70 @@ jobs:
           set -euo pipefail
           ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" tools/engine_for_gradle.sh
 
-      - name: Decode optional release keystore
+      - name: Decode permanent signing keystores (stable + debug)
         env:
           KEYSTORE_BASE64: ${{ secrets.SOUL_KEYSTORE_BASE64 }}
-        if: env.KEYSTORE_BASE64 != ''
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.SOUL_DEBUG_KEYSTORE_BASE64 }}
+          IS_RELEASE_TAG: ${{ startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true) }}
         run: |
           set -euo pipefail
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "BUDDY_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Release keystore decoded."
+          elif [ "$IS_RELEASE_TAG" = "true" ]; then
+            echo "::error::SOUL_KEYSTORE_BASE64 secret is required for tagged/published releases so in-place updates keep the same signature!"
+            exit 1
+          fi
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/debug.jks"
+            echo "BUDDY_DEBUG_KEYSTORE=$RUNNER_TEMP/debug.jks" >> "$GITHUB_ENV"
+            echo "Debug keystore decoded."
+          fi
 
-      - name: Build Soul Mobile release APK (github flavor)
+      - name: Build Soul Mobile Stable & Debug APKs (github flavor)
         env:
           BUDDY_KEYSTORE_PASSWORD: ${{ secrets.SOUL_KEYSTORE_PASSWORD }}
           BUDDY_KEY_ALIAS: ${{ secrets.SOUL_KEY_ALIAS }}
           BUDDY_KEY_PASSWORD: ${{ secrets.SOUL_KEY_PASSWORD }}
-        run: ./gradlew --no-daemon assembleGithubRelease
+        run: ./gradlew --no-daemon assembleGithubRelease assembleGithubDebug
 
-      - name: Remove temporary signing key
+      - name: Remove temporary signing keys
         if: always()
-        run: rm -f "$RUNNER_TEMP/release.jks"
+        run: rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/debug.jks"
 
-      - name: Package APK & checksum
+      - name: Verify, package & checksum Stable and Debug APKs
         run: |
           set -euo pipefail
-          mkdir -p dist
-          raw_apk=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
-          test -f "$raw_apk"
-          echo "Packaged APK: $raw_apk"
-          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
-          "$APKSIGNER" verify --print-certs "$raw_apk"
-          python3 - "$raw_apk" <<'PY'
+          mkdir -p dist-stable dist-debug
+          stable_apk=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
+          debug_apk=$(find app/build/outputs/apk/github/debug -name '*.apk' | head -1)
+          test -f "$stable_apk"
+          test -f "$debug_apk"
+
+          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          AAPT2="$BUILD_TOOLS/aapt2"
+
+          echo "=== Stable APK ==="
+          echo "File: $stable_apk"
+          "$AAPT2" dump badging "$stable_apk" | head -n 5
+          "$APKSIGNER" verify --print-certs "$stable_apk"
+
+          echo "=== Debug APK ==="
+          echo "File: $debug_apk"
+          "$AAPT2" dump badging "$debug_apk" | head -n 5
+          "$APKSIGNER" verify --print-certs "$debug_apk"
+
+          # Verify both APKs contain distinct package IDs so they install side-by-side
+          stable_pkg=$("$AAPT2" dump packagename "$stable_apk")
+          debug_pkg=$("$AAPT2" dump packagename "$debug_apk")
+          echo "Stable package: $stable_pkg | Debug package: $debug_pkg"
+          test "$stable_pkg" = "app.soul.mobile"
+          test "$debug_pkg" = "app.soul.mobile.debug"
+
+          # Verify required Linux/guide/license assets inside both APKs
+          python3 - "$stable_apk" "$debug_apk" <<'PY'
           import sys, zipfile
           required = [
               "assets/linux/buddy-run",
@@ -133,49 +167,77 @@ jobs:
               "assets/third_party/jlatexmath-LICENSE.txt",
               "assets/third_party/sherpa-onnx-LICENSE.txt",
           ]
-          with zipfile.ZipFile(sys.argv[1]) as z:
-              names = set(z.namelist())
-              bad = []
-              for r in required:
-                  if r not in names:
-                      bad.append(f"MISSING: {r}")
-                  elif z.getinfo(r).file_size < 50:
-                      bad.append(f"TOO SMALL ({z.getinfo(r).file_size}B): {r}")
-              leaked = [n for n in names if n.startswith("assets/linux/test/")]
-              if leaked:
-                  bad.append(f"LEAKED TEST FILES: {len(leaked)}")
-              if bad:
-                  print("\n".join(bad), file=sys.stderr)
-                  sys.exit(1)
-              print(f"Verified {len(required)} required Linux/guide/license APK assets OK.")
+          for apk in sys.argv[1:]:
+              with zipfile.ZipFile(apk) as z:
+                  names = set(z.namelist())
+                  bad = []
+                  for r in required:
+                      if r not in names:
+                          bad.append(f"MISSING: {r}")
+                      elif z.getinfo(r).file_size < 50:
+                          bad.append(f"TOO SMALL ({z.getinfo(r).file_size}B): {r}")
+                  leaked = [n for n in names if n.startswith("assets/linux/test/")]
+                  if leaked:
+                      bad.append(f"LEAKED TEST FILES: {len(leaked)}")
+                  if bad:
+                      print(f"FAIL {apk}:\n" + "\n".join(bad), file=sys.stderr)
+                      sys.exit(1)
+                  print(f"Verified {len(required)} required assets in {apk} OK.")
           PY
-          safe_ref="${GITHUB_REF_NAME//\//-}"
-          versioned="soul-mobile-${safe_ref}-arm64.apk"
-          cp "$raw_apk" "dist/$versioned"
-          # Fixed filename so releases/latest/download/soul-mobile.apk always resolves to the newest release
-          cp "$raw_apk" "dist/soul-mobile.apk"
-          (cd dist && sha256sum "$versioned" "soul-mobile.apk" > SHA256SUMS)
-          ls -lh dist
-          cat dist/SHA256SUMS
 
-      - name: Upload APK artifact
+          safe_ref="${GITHUB_REF_NAME//\//-}"
+          stable_ver="soul-mobile-${safe_ref}-arm64.apk"
+          debug_ver="soul-mobile-${safe_ref}-debug-arm64.apk"
+
+          cp "$stable_apk" "dist-stable/$stable_ver"
+          cp "$stable_apk" "dist-stable/soul-mobile.apk"
+          (cd dist-stable && sha256sum "$stable_ver" "soul-mobile.apk" > SHA256SUMS)
+
+          cp "$debug_apk" "dist-debug/$debug_ver"
+          cp "$debug_apk" "dist-debug/soul-mobile-debug.apk"
+          (cd dist-debug && sha256sum "$debug_ver" "soul-mobile-debug.apk" > SHA256SUMS)
+
+          echo "=== Stable artifacts ==="
+          ls -lh dist-stable && cat dist-stable/SHA256SUMS
+          echo "=== Debug artifacts ==="
+          ls -lh dist-debug && cat dist-debug/SHA256SUMS
+
+      - name: Upload Stable APK artifact (Store / Production)
         uses: actions/upload-artifact@v4
         with:
-          name: soul-mobile-arm64-apk
-          path: dist/*
+          name: soul-mobile-stable-arm64-apk
+          path: dist-stable/*
 
-      - name: Publish GitHub Release
+      - name: Upload Debug APK artifact (Testing / Development)
+        uses: actions/upload-artifact@v4
+        with:
+          name: soul-mobile-debug-arm64-apk
+          path: dist-debug/*
+
+      - name: Publish Stable & Debug GitHub Releases
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true && inputs.release_tag != '')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
         run: |
           set -euo pipefail
+          # 1. Stable release (ONLY stable APK assets — clean for Orion Store & auto-updater)
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/* --clobber
+            gh release upload "$TAG" dist-stable/* --clobber
           else
-            gh release create "$TAG" dist/* \
+            gh release create "$TAG" dist-stable/* \
               --title "Soul Mobile $TAG" \
               --latest \
               --generate-notes
+          fi
+
+          # 2. Separate Debug prerelease (side-by-side app.soul.mobile.debug, never marked latest)
+          DEBUG_TAG="${TAG}-debug"
+          if gh release view "$DEBUG_TAG" >/dev/null 2>&1; then
+            gh release upload "$DEBUG_TAG" dist-debug/* --clobber
+          else
+            gh release create "$DEBUG_TAG" dist-debug/* \
+              --title "Soul Mobile $TAG (Debug)" \
+              --prerelease \
+              --notes "Development/testing build (**Soul Debug**, package \`app.soul.mobile.debug\`). Installs side by side with Stable **Soul Mobile** (\`app.soul.mobile\`). Signed with the persistent debug keystore so future debug builds update in place."
           fi

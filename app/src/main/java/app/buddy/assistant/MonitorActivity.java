@@ -155,7 +155,7 @@ public class MonitorActivity extends Screen implements ChatHub.MonitorListener {
     private View outsideRow(final String key) {
         LinearLayout card = column(this);
         card.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 16), dp(this, 14));
-        card.setBackground(rounded(this, CARD, 20));
+        card.setBackground(outlined(this, CARD, 20, LINE, 1));
         LinearLayout head = row(this);
         head.setGravity(android.view.Gravity.CENTER_VERTICAL);
         head.addView(dot(this, OK, 8));

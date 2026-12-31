@@ -1,75 +1,43 @@
-# Soul Mobile — Implementation Plan
+# Soul Mobile — Implementation Plan & Status
 
-This roadmap defines the phased build-out of **Soul Mobile** from initial foundation to full release.
-
----
-
-## Phase 1 — Foundation & Cloud APK Build *(In Progress)*
-
-**Goal:** Establish the repository structure, clean branding, core Android/native foundation, and a working GitHub Actions APK pipeline.
-
-- [x] Standalone project documentation (`README.md`, `docs/ARCHITECTURE.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/GITHUB_ACTIONS_APK.md`).
-- [ ] Core native Android project foundation and `app.soul.mobile` identity.
-- [ ] Add `.github/workflows/build-apk.yml` to compile `arm64-v8a` APKs in the cloud (debug/unsigned by default, signed when secrets are provided).
-- [ ] First green CI run producing a downloadable `soul-mobile-arm64.apk`.
+Roadmap and milestone tracker for **Soul Mobile**.
 
 ---
 
-## Phase 2 — Accessibility, On-Screen Control & Local MCP Server
+## Phase 1 — Foundation & Cloud CI *(Complete)*
 
-**Goal:** Enable Soul to inspect the screen, perform safe taps/types/scrolls, and enforce approval cards.
+- [x] Native Android Java codebase with `app.soul.mobile` identity (`minSdk 30`, `targetSdk 36`, `arm64-v8a`).
+- [x] Automated GitHub Actions pipeline (`.github/workflows/build-apk.yml`) compiling NDK `27.2.12479018` libraries, Qwen4/Vulkan engine, and Gradle APKs.
+- [x] Gradle `Sync` asset staging replacing fragile symlinks + 31-asset APK integrity checks in CI.
 
-- Implement `AccessibilityService` integration for UI-tree reading and gesture execution.
-- Expose phone tools via a token-authenticated `127.0.0.1` MCP server.
-- Add native approval gating for messaging, shopping, financial, and destructive actions.
-- Add Settings & onboarding screens for Accessibility permissions (including sideload "Restricted settings" guidance) and an instant Emergency Stop control.
+## Phase 2 — Accessibility, On-Screen Control & Local MCP Server *(Complete)*
 
----
+- [x] `BuddyService` (`AccessibilityService`) for UI-tree reading and gesture execution.
+- [x] Token-authenticated `127.0.0.1` MCP tool server (`McpServer`).
+- [x] Mandatory native approval cards for sensitive actions + own-app isolation (`Edition.OWN_APPS`).
+- [x] Sideload "Restricted settings" onboarding guidance and instant Stop controls.
 
-## Phase 3 — Background Running & Reliability
+## Phase 3 — Background Mode & Embedded Linux *(Complete)*
 
-**Goal:** Keep Soul running reliably across app switches, locked screens, and strict OEM power policies.
+- [x] Persistent foreground service (`CoreService`) with live notification actions.
+- [x] Wireless debugging helper with dynamic `${applicationId}.helper` `HelperKeys` authority.
+- [x] Embedded Alpine Linux (`proot`) environment with POSIX `sh` compatible scripts and IPv4/IPv6 + `netd` DNS fallback (`Mirrors.java`).
 
-- Add persistent foreground service with live task notification and Stop action.
-- Add OEM battery-optimization guidance and direct system-settings shortcuts.
-- Support optional hidden virtual display execution so background tasks run without interrupting the foreground app.
+## Phase 4 — Multi-Provider Agents & Local Models *(Complete)*
 
----
+- [x] Browser OAuth sign-in & runners for Claude Code, Codex, OpenCode, Antigravity CLI, Grok Build, Copilot CLI, Pi, Mistral Vibe, Muse Code, and Hermes.
+- [x] On-phone local model engine + LAN server support (Ollama, LM Studio, `llama.cpp`).
 
-## Phase 4 — Antigravity & Multi-Provider Agent Runtime
+## Phase 5 — Branding, Minimal UI & Dual-Channel Release *(Complete — `v1.0`)*
 
-**Goal:** Connect Soul's chat and phone-control tools to multiple AI providers.
+- [x] Full-bleed flat Soul orb launcher icon, monochrome orb vector, and amber `DEV`-badged Debug icon.
+- [x] Minimal UI polish: circular header/Settings badges, subtle hairline card & bottom-nav borders, snappier `SplashActivity`.
+- [x] Permanent RSA-4096 Stable signing key + persistent Debug signing key in GitHub Actions Secrets for seamless in-place updates.
+- [x] Separate **Stable** (`v1.0`, Latest) and **Debug** (`v1.0-debug`, Pre-release) builds that install side by side.
+- [x] Open-source & **Orion Store** readiness docs (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/PRIVACY.md`, `docs/ORION_STORE.md`, `docs/store/icon-512.png`).
 
-- Integrate embedded runtime launcher and normalized event streaming.
-- Add adapters for **Google Antigravity CLI** and additional CLI / OpenAI-compatible providers (Claude Code, Codex, OpenCode, Grok, Copilot, Pi, Ollama, LM Studio).
-- Build provider selection, account/key configuration, and model switching in Settings and the chat header.
+## Next Steps
 
----
-
-## Phase 5 — Animated Soul Figure, Floating Overlay & Voice
-
-**Goal:** Bring Soul to life with expressive body-like animations and hands-free interaction.
-
-- Build the reactive companion state machine (`idle`, `thinking`, `working`, `needs_approval`, `done`, `error`).
-- Add the floating home-screen companion/bubble overlay that mirrors active task progress.
-- Integrate voice dictation, on-device VAD, and optional spoken replies.
-
----
-
-## Phase 6 — Teams, Routines, Polish & Release Pipeline
-
-- Add reusable task routines (save and replay verified automation steps with parameters).
-- Add multi-agent team orchestration inside a single chat.
-- Configure release keystore signing in GitHub Actions with `SHA256SUMS` verification and tagged GitHub Releases.
-- Validate end-to-end on physical Android 11+ (`arm64-v8a`) hardware.
-
----
-
-## Key Risks & Mitigations
-
-| Risk | Mitigation |
-| --- | --- |
-| **Android exec & `targetSdk` constraints** | Use `useLegacyPackaging = true` and verify bundled binaries on real Android 11–15 devices early |
-| **APK size growth** | Target `arm64-v8a` only for mobile releases; keep large local models as optional downloads |
-| **No local Android Studio** | Keep every phase CI-verified through GitHub Actions artifacts |
-| **OEM background killing** | Provide clear Unrestricted Battery setup steps and foreground service protection |
+- [ ] Capture 3–5 real phone screenshots and submit **Soul Mobile `v1.0`** via **Orion Store → About → Submit app**.
+- [ ] Optional: add automated JVM unit tests for `Mirrors`, `Updates.compare`, and `HelperKeys` authority formatting.
+- [ ] Continue refining localization and on-device UX from community feedback.

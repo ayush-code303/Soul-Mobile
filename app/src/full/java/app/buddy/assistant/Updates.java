@@ -162,6 +162,7 @@ public final class Updates extends BroadcastReceiver {
 
     /** At most once a day (if Update notices is on): notify once per new version. */
     static void maybeCheck(Context c) {
+        if (c.getPackageName().endsWith(".debug")) return;
         if (!Prefs.updateNotices(c)) return;
         long now = System.currentTimeMillis();
         if (now - Prefs.updateCheckedAt(c) < DAY) return;
