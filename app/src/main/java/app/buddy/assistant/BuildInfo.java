@@ -4,8 +4,8 @@ package app.buddy.assistant;
 final class BuildInfo {
     // Public release version restarted at 1.0 for open-source / Orion Store launch.
     // Never lower VERSION_CODE: Android requires strictly higher codes to install updates in place.
-    static final String VERSION = "1.1";
-    static final int VERSION_CODE = 106;
+    static final String VERSION = "1.2";
+    static final int VERSION_CODE = 107;
 
     private BuildInfo() {
     }

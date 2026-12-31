@@ -5,6 +5,18 @@ The visible version name restarts at **`v1.0`** for the public open-source & Ori
 
 ---
 
+## [v1.2] — 2026-12-31
+
+*Stable Antigravity (`agy`) sign-in detection & token storage fix (Android `versionCode 107`).*
+
+- **Fixed false "Something went wrong" after successful Antigravity sign-in:** passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` to `agy login --no-browser`, `agy models`, `agy logout`, and `run_agy`.
+- Added `agy login --status` fallback checks in `Account.java` (`AGY_CHECK`) and `linux/buddy-run` (`agy_signed()`).
+- Recognizes `"Signed in as ..."` confirmation directly and avoids the premature 4s error timeout.
+- Added debug-only pre-release tag support (`*-debug*`) in `.github/workflows/build-apk.yml` so testing builds never touch Stable releases.
+- Signed with the same permanent RSA-4096 release key as `v1.0` and `v1.1` for seamless in-place updates.
+
+---
+
 ## [v1.1] — 2026-12-31
 
 *Antigravity (`agy`) sign-in fix (Android `versionCode 106`).*
