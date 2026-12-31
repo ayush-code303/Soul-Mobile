@@ -221,6 +221,21 @@ jobs:
           TAG: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
         run: |
           set -euo pipefail
+          case "$TAG" in
+            *-debug*)
+              # Debug-only pre-release: never touch Stable releases or Latest tag
+              if gh release view "$TAG" >/dev/null 2>&1; then
+                gh release upload "$TAG" dist-debug/* --clobber
+              else
+                gh release create "$TAG" dist-debug/* \
+                  --title "Soul Mobile $TAG" \
+                  --prerelease \
+                  --notes "Development/testing build (**Soul Debug**, package \`app.soul.mobile.debug\`). Installs side by side with Stable **Soul Mobile** (\`app.soul.mobile\`). Signed with the persistent debug keystore so future debug builds update in place."
+              fi
+              exit 0
+              ;;
+          esac
+
           # 1. Stable release (ONLY stable APK assets — clean for Orion Store & auto-updater)
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist-stable/* --clobber
