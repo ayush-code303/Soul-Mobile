@@ -51,7 +51,7 @@ Soul Mobile publishes **two separate Android builds** that can be installed **si
 
 | Build | App Name | Package ID | Purpose | Download |
 | --- | --- | --- | --- | --- |
-| **Stable** *(Store)* | **Soul Mobile** | `app.soul.mobile` | Production release for everyday use, **Orion Store**, and auto-updates | [soul-mobile.apk](https://github.com/ayush-code303/Soul-Mobile/releases/latest/download/soul-mobile.apk) |
+| **Stable** | **Soul Mobile** | `app.soul.mobile` | Recommended release for everyday use with automatic updates | [soul-mobile.apk](https://github.com/ayush-code303/Soul-Mobile/releases/latest/download/soul-mobile.apk) |
 | **Debug** *(Dev)* | **Soul Debug** *(amber `DEV` icon)* | `app.soul.mobile.debug` | Testing changes without touching Stable chats or settings | [Pre-releases (`v*-debug`)](https://github.com/ayush-code303/Soul-Mobile/releases) / [Actions Artifacts](https://github.com/ayush-code303/Soul-Mobile/actions/workflows/build-apk.yml) |
 
 > **In-place updates:** Starting with **`v1.0`**, every Stable release is signed with the same permanent RSA-4096 certificate (`SHA-256: 98:16:CC:B1:5E:64:EF:66:67:4D:FD:7A:06:A6:C0:23:12:AA:68:0C:B0:A6:1F:92:96:18:61:9B:18:3F:E1:32`) and uses a strictly increasing `versionCode` (`105`+). Updates install right over the previous version with no uninstall required. *(If you previously installed an older pre-launch build `v0.2.0`–`v1.0.4`, uninstall once to move to the permanent `v1.0` signing key.)*
@@ -60,7 +60,7 @@ Soul Mobile publishes **two separate Android builds** that can be installed **si
 
 ## Install on Android
 
-1. Download **[soul-mobile.apk](https://github.com/ayush-code303/Soul-Mobile/releases/latest/download/soul-mobile.apk)** *(or install via Orion Store once listed — see [Orion Store Guide](docs/ORION_STORE.md))*.
+1. Download **[soul-mobile.apk](https://github.com/ayush-code303/Soul-Mobile/releases/latest/download/soul-mobile.apk)** from the latest release.
 2. Install on a **64-bit Android 11+ (`arm64-v8a`)** phone.
 3. Open **Soul Mobile** and follow the setup guide:
    - Pick your AI agent (or start free with **OpenCode** / an on-phone **Local model**).
@@ -89,7 +89,6 @@ Soul Mobile publishes **two separate Android builds** that can be installed **si
 - **[User Guide](docs/GUIDE.md)** — Using Soul Mobile, permissions, agents, and troubleshooting.
 - **[Architecture](docs/ARCHITECTURE.md)** — Native Java/NDK architecture, source sets, and security boundaries.
 - **[GitHub Actions APK Build Guide](docs/GITHUB_ACTIONS_APK.md)** — Dual Stable/Debug CI builds, signing secrets, and releases.
-- **[Orion Store Submission Guide](docs/ORION_STORE.md)** — Requirements checklist, store icon, and metadata fields.
 - **[Privacy Policy](docs/PRIVACY.md)** — Local-only storage, network destinations, and permission explanations.
 - **[Implementation Plan](docs/IMPLEMENTATION_PLAN.md)** — Completed milestones and roadmap.
 - **[Changelog](CHANGELOG.md)** · **[Contributing](CONTRIBUTING.md)** · **[Security Policy](SECURITY.md)**
@@ -106,7 +105,7 @@ Soul-Mobile/
 ├── linux/                 # Embedded Alpine Linux runners & agent prompts
 ├── third_party/           # Upstream native components & license texts
 ├── tools/                 # Edition matrix, engine builder, strings & integrity tests
-└── docs/                  # Guides, architecture, privacy, Orion Store assets & images
+└── docs/                  # Guides, architecture, privacy & app artwork
 ```
 
 ---
