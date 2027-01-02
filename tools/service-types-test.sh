@@ -13,6 +13,6 @@ public class ServiceInfo {
             FOREGROUND_SERVICE_TYPE_SPECIAL_USE = 1 << 30;
 }
 JAVA
-javac -encoding UTF-8 -d "$out" "$out/stub/ServiceInfo.java" app/src/main/java/app/buddy/assistant/ServiceTypes.java \
+javac -encoding UTF-8 -d "$out" "$out/stub/ServiceInfo.java" app/src/main/java/app/soul/mobile/ServiceTypes.java \
   tools/ServiceTypesTest.java
-java -cp "$out" app.buddy.assistant.ServiceTypesTest
+java -cp "$out" app.soul.mobile.ServiceTypesTest

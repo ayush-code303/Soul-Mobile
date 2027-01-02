@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** The chat header's pills at many widths: they always fit while the agent's name can give way, and words go in order. */
 public final class PillFitTest {

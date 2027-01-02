@@ -6,6 +6,6 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-J=app/src/main/java/app/buddy/assistant
+J=app/src/main/java/app/soul/mobile
 javac -encoding UTF-8 -d "$out" $J/SpeechText.java $J/SpeechRequest.java tools/SpeechTextTest.java
-java -Dfile.encoding=UTF-8 -cp "$out" app.buddy.assistant.SpeechTextTest
+java -Dfile.encoding=UTF-8 -cp "$out" app.soul.mobile.SpeechTextTest

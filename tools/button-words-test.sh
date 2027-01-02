@@ -9,9 +9,9 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir "$out/src"
 # what Guard needs of the rest of Buddy, for the parts this test doesn't use
-names=$(grep -oE 'R\.string\.\w+' app/src/main/java/app/buddy/assistant/Guard.java | sort -u | sed 's/.*\.//' | paste -sd, -)
+names=$(grep -oE 'R\.string\.\w+' app/src/main/java/app/soul/mobile/Guard.java | sort -u | sed 's/.*\.//' | paste -sd, -)
 cat >"$out/src/Stubs.java" <<EOF
-package app.buddy.assistant;
+package app.soul.mobile;
 import android.content.Context;
 final class R { static final class string { static int $names; } }
 final class BuddyApp { static String str(int id, Object... a) { return ""; } }
@@ -33,6 +33,6 @@ final class ChatHub {
     java.util.Set<String> allowedFor(String chat) { return new java.util.HashSet<>(); }
 }
 EOF
-main=app/src/main/java/app/buddy/assistant
+main=app/src/main/java/app/soul/mobile
 javac -encoding UTF-8 -nowarn -cp "$sdk" -d "$out" "$out/src/Stubs.java" "$main"/{Guard,WebRisk,ApprovalOrder,ApprovalWords,ButtonWords,Risk}.java tools/ButtonWordsTest.java
-java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$out:$sdk" app.buddy.assistant.ButtonWordsTest
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$out:$sdk" app.soul.mobile.ButtonWordsTest

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

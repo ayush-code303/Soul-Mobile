@@ -8,8 +8,8 @@ node report-endpoint/test.mjs
 out=$(mktemp -d)
 server=
 trap '[ -z "$server" ] || kill "$server"; rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/play/java/app/buddy/assistant/ReportQueue.java tools/ReportQueueTest.java
+javac -encoding UTF-8 -d "$out" app/src/play/java/app/soul/mobile/ReportQueue.java tools/ReportQueueTest.java
 node report-endpoint/local.mjs >"$out/url" &
 server=$!
 for _ in $(seq 50); do [ -s "$out/url" ] && break; sleep 0.1; done
-java -cp "$out" app.buddy.assistant.ReportQueueTest "$(cat "$out/url")"
+java -cp "$out" app.soul.mobile.ReportQueueTest "$(cat "$out/url")"

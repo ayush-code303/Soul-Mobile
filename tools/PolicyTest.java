@@ -1,11 +1,11 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import java.io.*;
 import java.nio.file.*;
 import java.nio.file.attribute.FileTime;
 import java.util.*;
 
-import static app.buddy.assistant.CachePolicy.*;
+import static app.soul.mobile.CachePolicy.*;
 
 /** What the automatic cleanup may remove, in which order, and when it stops: tools/maintenance-test.sh. */
 class PolicyTest {

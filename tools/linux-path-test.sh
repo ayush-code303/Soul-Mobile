@@ -5,10 +5,10 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-J=app/src/main/java/app/buddy/assistant
+J=app/src/main/java/app/soul/mobile
 javac -encoding UTF-8 -d "$out/classes" $J/LinuxPath.java tools/LinuxPathTest.java
 mkdir "$out/files"
-java -cp "$out/classes" app.buddy.assistant.LinuxPathTest "$out/files"
+java -cp "$out/classes" app.soul.mobile.LinuxPathTest "$out/files"
 # every other place of the app that opens a file of Buddy's Linux does it through LinuxPath (or, for the folders the
 # user looks at, FilePlaces): no stream straight on a path below Linux.root
 bad=$(grep -rnE '(FileOutputStream|FileInputStream|FileWriter|RandomAccessFile|readAllBytes|createNewFile)\(.*Linux\.root\(' app/src --include=*.java || true)

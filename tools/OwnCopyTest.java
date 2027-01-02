@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** Checks OwnCopy on a computer: tools/owncopy-test.sh. */
 public class OwnCopyTest {

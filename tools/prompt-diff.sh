@@ -21,7 +21,7 @@ cd "$(dirname "$0")/.."
 REF=${1:-HEAD~1}
 git rev-parse -q --verify "$REF^{commit}" >/dev/null || { echo "usage: tools/prompt-diff.sh [<ref>]" >&2; exit 2; }
 source tools/build-steps.sh
-P=app/src/main/java/app/buddy/assistant
+P=app/src/main/java/app/soul/mobile
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/prompt-diff.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
@@ -71,7 +71,7 @@ texts() {
     javac -XDignore.symbol.file -Xlint:none -nowarn -encoding UTF-8 -cp "$classes:$WORK/parts:$SDK_JAR" -d "$made" \
       $(find tools/prompt-diff -name '*.java') 2>&1 | grep -v '^Note: ' >&2
   fi
-  java -cp "$made:$classes:$WORK/parts:$SDK_JAR" app.buddy.assistant.AgentTexts "$files" "$1" "$3" "$WORK/texts/$1-$2-$3" || exit 2
+  java -cp "$made:$classes:$WORK/parts:$SDK_JAR" app.soul.mobile.AgentTexts "$files" "$1" "$3" "$WORK/texts/$1-$2-$3" || exit 2
 }
 mkdir -p "$WORK/texts"
 texts github ref on

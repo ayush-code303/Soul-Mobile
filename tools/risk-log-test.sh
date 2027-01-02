@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-mcp=mcp-app/src/main/java/app/buddy/assistant
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/RunControl.java "$mcp"/RiskHold.java \
+mcp=mcp-app/src/main/java/app/soul/mobile
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/soul/mobile/RunControl.java "$mcp"/RiskHold.java \
   "$mcp"/RiskLog.java tools/RiskLogTest.java
-java -cp "$out" app.buddy.assistant.RiskLogTest
+java -cp "$out" app.soul.mobile.RiskLogTest

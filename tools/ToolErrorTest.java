@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** ToolError on a computer, run by tools/tool-error-test.sh. */
 public final class ToolErrorTest {
@@ -9,7 +9,7 @@ public final class ToolErrorTest {
         check("no words", ToolError.said(new NullPointerException(), "tap"), "NullPointerException in tap");
         check("empty words", ToolError.said(new java.io.IOException(" "), "open_app"), "IOException in open_app");
         String unnamed = ToolError.said(new RuntimeException() { }, "find");
-        check("a class without a name", String.valueOf(unnamed.startsWith("app.buddy.assistant.") && unnamed.endsWith(" in find")), "true");
+        check("a class without a name", String.valueOf(unnamed.startsWith("app.soul.mobile.") && unnamed.endsWith(" in find")), "true");
         System.out.println(n + " checks, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }

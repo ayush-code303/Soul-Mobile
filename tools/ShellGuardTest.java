@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** See tools/shell-guard-test.sh. */
 public final class ShellGuardTest {
@@ -11,11 +11,11 @@ public final class ShellGuardTest {
     }
 
     public static void main(String[] a) {
-        for (String app : new String[]{"app.buddy.assistant", "app.buddy.code", "app.buddy.mcp"}) {
+        for (String app : new String[]{"app.soul.mobile", "app.buddy.code", "app.buddy.mcp"}) {
             if (!Ids.ours(app)) { bad++; System.out.println("FAIL not Buddy's: " + app); }
             for (String c : new String[]{"pm clear ", "am force-stop ", "pm uninstall --user 0 ", "am start -n ", "pm revoke "})
                 is(true, c + app);
-            is(true, "sleep 1; am start " + app + "/app.buddy.assistant.MainActivity");
+            is(true, "sleep 1; am start " + app + "/app.soul.mobile.MainActivity");
         }
         if (Ids.ours("com.example.notes") || Ids.ours(null) || Ids.ours("")) { bad++; System.out.println("FAIL a stranger counts as Buddy"); }
         for (String c : new String[]{"input tap 1 2", "ls; input text a", "/system/bin/input tap 1 2", "cmd  input tap 1 2",

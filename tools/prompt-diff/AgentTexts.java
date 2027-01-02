@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -39,7 +39,7 @@ final class AgentTexts {
         BuddyCore core = (BuddyCore) make.allocateInstance(BuddyCore.class);
         BuddyCore.core = core;
         if (screen) {
-            Object tools = make.allocateInstance(Class.forName("app.buddy.assistant.ScreenTools"));
+            Object tools = make.allocateInstance(Class.forName("app.soul.mobile.ScreenTools"));
             Method list = ToolProvider.class.getDeclaredMethod("list", JSONArray.class);
             core.layer = (ScreenLayer) Proxy.newProxyInstance(AgentTexts.class.getClassLoader(), new Class<?>[]{ScreenLayer.class},
                     (p, m, args) -> {
@@ -117,7 +117,7 @@ final class AgentTexts {
 
     /** A text a class keeps in a field. */
     private static String text(String type, String field) throws Exception {
-        Field f = Class.forName("app.buddy.assistant." + type).getDeclaredField(field);
+        Field f = Class.forName("app.soul.mobile." + type).getDeclaredField(field);
         f.setAccessible(true);
         return (String) f.get(null);
     }

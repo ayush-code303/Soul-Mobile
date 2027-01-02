@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** What comes in from outside: files another app shares, text pasted in the Terminal, a typed npm registry. */
 public class InputRulesTest {
@@ -12,7 +12,7 @@ public class InputRulesTest {
     }
 
     public static void main(String[] a) {
-        String us = "app.buddy.assistant";
+        String us = "app.soul.mobile";
         check("a photo", Rules.theirs("content", "media", us), true);
         check("another app's files", Rules.theirs("content", "com.example.files", us), true);
         check("one of another user's", Rules.theirs("content", "10@media", us), true);

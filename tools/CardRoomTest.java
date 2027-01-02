@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** The chat's page with a card that waits: Send stays on it whatever the height (tools/card-room-test.sh). */
 public class CardRoomTest {

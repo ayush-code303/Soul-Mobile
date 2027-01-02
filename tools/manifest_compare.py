@@ -298,13 +298,13 @@ SELF_TEST_A = """N: android=http://schemas.android.com/apk/res/android (line=2)
         A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.VIBRATE" (Raw: "android.permission.VIBRATE")
       E: application (line=20)
         A: http://schemas.android.com/apk/res/android:label(0x01010001)=@0x7f100012
-        A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.buddy.assistant.BuddyApp" (Raw: "app.buddy.assistant.BuddyApp")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.soul.mobile.BuddyApp" (Raw: "app.soul.mobile.BuddyApp")
           E: activity (line=30)
-            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.buddy.assistant.AssistActivity" (Raw: "app.buddy.assistant.AssistActivity")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.soul.mobile.AssistActivity" (Raw: "app.soul.mobile.AssistActivity")
             A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
           E: activity-alias (line=40)
-            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.buddy.assistant.AssistButtons" (Raw: "app.buddy.assistant.AssistButtons")
-            A: http://schemas.android.com/apk/res/android:targetActivity(0x01010202)="app.buddy.assistant.AssistActivity" (Raw: "app.buddy.assistant.AssistActivity")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.soul.mobile.AssistButtons" (Raw: "app.soul.mobile.AssistButtons")
+            A: http://schemas.android.com/apk/res/android:targetActivity(0x01010202)="app.soul.mobile.AssistActivity" (Raw: "app.soul.mobile.AssistActivity")
           E: meta-data (line=50)
             A: http://schemas.android.com/apk/res/android:name(0x01010003)="some.key" (Raw: "some.key")
             A: http://schemas.android.com/apk/res/android:value(0x01010024)="https://example.org/a:b" (Raw: "https://example.org/a:b")
@@ -348,11 +348,11 @@ def self_test():
     check("another order, other line numbers and another id for the same resource compare the same", a == b)
     check("a different versionCode shows only in the notes", a_settings != b_settings)
 
-    full_name = '"app.buddy.assistant.BuddyApp" (Raw: "app.buddy.assistant.BuddyApp")'
+    full_name = '"app.soul.mobile.BuddyApp" (Raw: "app.soul.mobile.BuddyApp")'
     relative = SELF_TEST_A.replace(full_name, '".BuddyApp"')
     check("a relative class name reads against the package, here app.buddy.code, so it is a difference",
           tree(relative)[0] != a)
-    in_full = SELF_TEST_A.replace('"app.buddy.code" (Raw: "app.buddy.code")', '"app.buddy.assistant"')
+    in_full = SELF_TEST_A.replace('"app.buddy.code" (Raw: "app.buddy.code")', '"app.soul.mobile"')
     check("a relative class name under the Java package compares the same as the full one",
           tree(in_full.replace(full_name, '".BuddyApp"'))[0] == tree(in_full)[0])
 
@@ -368,8 +368,8 @@ def self_test():
     alias = lines[18:21]
     swapped = "".join(lines[:15] + alias + act + lines[21:])
     check("an alias before its target activity is reported",
-          tree(swapped)[2] == ["activity-alias app.buddy.assistant.AssistButtons comes before its target activity "
-                               "app.buddy.assistant.AssistActivity"])
+          tree(swapped)[2] == ["activity-alias app.soul.mobile.AssistButtons comes before its target activity "
+                               "app.soul.mobile.AssistActivity"])
     try:
         parse_dump("  E: application (line=1)\n", {})
         check("a dump without <manifest> fails", False)

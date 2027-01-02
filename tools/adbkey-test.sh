@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/full/java/app/buddy/assistant/AdbKey.java tools/AdbKeyTest.java
+javac -encoding UTF-8 -d "$out" app/src/full/java/app/soul/mobile/AdbKey.java tools/AdbKeyTest.java
 mkdir "$out/bin" "$out/broken"
 cat > "$out/bin/adb" <<'ADB'
 #!/bin/sh
@@ -36,7 +36,7 @@ fresh() { # fresh [key in the old place]: a phone before the update
   [ -z "${1:-}" ] || { echo "$1" > "$old/adbkey"; echo pub > "$old/adbkey.pub"; echo hosts > "$old/adb_known_hosts.pb"; }
 }
 run() { # run <launch|pair|update|forget> [paired]
-  java -cp "$out" app.buddy.assistant.AdbKeyTest "$@" | sed "s|/mnt/buddy-adb|$T/mnt/buddy-adb|g; s|/root/|$T/root/|g; s|HOME=/root;|HOME=$T/root;|g" > "$out/lines"
+  java -cp "$out" app.soul.mobile.AdbKeyTest "$@" | sed "s|/mnt/buddy-adb|$T/mnt/buddy-adb|g; s|/root/|$T/root/|g; s|HOME=/root;|HOME=$T/root;|g" > "$out/lines"
   T=$T PATH="${EXTRA:+$EXTRA:}$out/bin:$PATH" sh "$out/lines" 2>&1 | tr '\n' ' '
 }
 keys() { echo "old=$(cat "$old/adbkey" 2>/dev/null || true) new=$(cat "$new/adbkey" 2>/dev/null || true)"; }

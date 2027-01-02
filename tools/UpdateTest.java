@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** UpdateProgress on the lines linux/buddy-progress printed for real updates, see tools/update-test.sh. */
 final class UpdateTest {

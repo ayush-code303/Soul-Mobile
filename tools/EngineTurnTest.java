@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import java.util.Arrays;
 import java.util.Collection;

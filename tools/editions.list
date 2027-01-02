@@ -1,7 +1,7 @@
 # The one list of what goes into each app. build.sh, tools/check.sh and tools/same-classes.sh read it through
 # tools/editions.py, and the Gradle files read the same lines, so the phone build and Gradle can't drift apart.
 #
-# Apps: github and fdroid are the full Buddy (app.buddy.assistant), play is Buddy Code, mcp is Buddy MCP and watch is
+# Apps: github and fdroid are the full Buddy (app.soul.mobile), play is Buddy Code, mcp is Buddy MCP and watch is
 # Buddy's app for a watch. watch-play is the same watch app for Google Play, where it is a part of Buddy Code: it has that
 # app's id and key, its name and icon, and says where to get the phone's part.
 #

@@ -604,15 +604,15 @@ def self_test():
     quiet = open(os.devnull, "w")
     try:
         put(top, "tools/editions.list", "\n".join([
-            "id github app.buddy.assistant", "id play app.buddy.code", "id mcp app.buddy.mcp",
+            "id github app.soul.mobile", "id play app.buddy.code", "id mcp app.buddy.mcp",
             "apk github build/github.apk", "apk play build/play.apk", "apk mcp build/mcp.apk",
             "java app/src/main/java github play", "java app/src/full/java github",
             "java app/src/screen/java github mcp", "java app/src/play/java play",
             "res app/src/main/res github play", "res app/src/screen/res github mcp", "res app/src/full/res github",
             "res-overlay app/src/play/res play", "manifest app/src/main/AndroidManifest.xml github play",
             "manifest-add app/src/full/AndroidManifest.xml github", ""]))
-        J = "app/src/%s/java/app/buddy/assistant/%s.java"
-        put(top, J % ("main", "Core"), """package app.buddy.assistant;
+        J = "app/src/%s/java/app/soul/mobile/%s.java"
+        put(top, J % ("main", "Core"), """package app.soul.mobile;
 class Core {
     // R.string.in_comment is not a use
     String a(android.content.Context c) { return c.getString(R.string.shared_close) + "R.string.in_literal"; }
@@ -620,7 +620,7 @@ class Core {
     String c(android.content.Context c) { return c.getString(R.string.said_access) + R.plurals.counted + R.string.stays_after; }
 }
 """)
-        put(top, J % ("main", "ToolsScreen"), """package app.buddy.assistant;
+        put(top, J % ("main", "ToolsScreen"), """package app.soul.mobile;
 class ToolsScreen {
     android.content.Context c;
     String row(String tool) { return str("tool_" + tool, tool) + str("tool_" + tool + "_info", "") + str("fixed_name", ""); }
@@ -636,19 +636,19 @@ class ToolsScreen {
     String said = "str(\\"in_a_literal\\", x)";
 }
 """)
-        put(top, J % ("main", "Tools"), """package app.buddy.assistant;
+        put(top, J % ("main", "Tools"), """package app.soul.mobile;
 class Tools {
     void list() { tool("confirm", "Asks."); tool("wait", "Waits."); }
     static Object tool(String n, String d) { return null; }
 }
 """)
-        put(top, J % ("full", "ScreenTools"), """package app.buddy.assistant;
+        put(top, J % ("full", "ScreenTools"), """package app.soul.mobile;
 class ScreenTools {
     void list() { Tools.tool("tap", "Taps."); Tools.tool("wait", "Also waits."); }
     int label() { return R.string.bubble_only_full; }
 }
 """)
-        put(top, J % ("full", "Full"), """package app.buddy.assistant;
+        put(top, J % ("full", "Full"), """package app.soul.mobile;
 class Full {
     int[] a = {R.string.shared_close, R.string.moves, R.string.moves_too, R.string.moves_shared, R.string.full_access,
             R.string.group_one, R.string.group_two};
@@ -801,9 +801,9 @@ class Full {
         expect("a second move has nothing to do", move(top, out=quiet), [])
 
         # the screen layer leaves app/src/full: what it uses goes along, also what app/src/full still uses
-        os.makedirs(os.path.join(top, "app/src/screen/java/app/buddy/assistant"))
+        os.makedirs(os.path.join(top, "app/src/screen/java/app/soul/mobile"))
         os.rename(os.path.join(top, J % ("full", "ScreenTools")), os.path.join(top, J % ("screen", "ScreenTools")))
-        put(top, J % ("screen", "Marks"), """package app.buddy.assistant;
+        put(top, J % ("screen", "Marks"), """package app.soul.mobile;
 class Marks {
     int[] a = {R.string.moves_shared, R.string.group_one, R.string.shared_close};
 }

@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const APP = process.argv[2], BASE = process.argv[3], ROOT = path.dirname(__dirname);
 const PAGE = path.join(ROOT, 'app/src/main/assets/web/index.html');
-const JAVA = dir => path.join(ROOT, 'app/src', dir, 'java/app/buddy/assistant');
+const JAVA = dir => path.join(ROOT, 'app/src', dir, 'java/app/soul/mobile');
 const NOW = Date.UTC(2026, 0, 14, 10, 0, 0);
 
 const problems = [];

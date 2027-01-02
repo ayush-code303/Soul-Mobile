@@ -46,7 +46,7 @@ simulate_split() {
     return 0
   fi
   while read -r file target; do
-    if [[ -f app/src/main/java/app/buddy/assistant/$file ]]; then moved+=("app/src/main/java/app/buddy/assistant/$file"); fi
+    if [[ -f app/src/main/java/app/soul/mobile/$file ]]; then moved+=("app/src/main/java/app/soul/mobile/$file"); fi
   done < <(sed 's/#.*//' tools/move-list.txt | awk 'NF == 2')
   paths java "$app" || return 0
   find "${PATHS[@]}" "$out/gen" -name '*.java' | LC_ALL=C sort | grep -vxF -f <(printf '%s\n' "${moved[@]}") \

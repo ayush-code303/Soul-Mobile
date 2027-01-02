@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;

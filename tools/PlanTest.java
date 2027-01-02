@@ -1,6 +1,6 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
-import static app.buddy.assistant.StoragePlan.*;
+import static app.soul.mobile.StoragePlan.*;
 
 /** How fast Buddy grows, from the readings of a day (StoragePlan): tools/maintenance-test.sh. */
 class PlanTest {

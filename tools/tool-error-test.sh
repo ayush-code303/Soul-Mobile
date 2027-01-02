@@ -6,10 +6,10 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/ToolError.java tools/ToolErrorTest.java
-java -cp "$out" app.buddy.assistant.ToolErrorTest
-if grep -nE '"(Error|FAILED): " \+ e\.getMessage\(\)' app/src/*/java/app/buddy/assistant/*.java \
-    mcp-app/src/main/java/app/buddy/assistant/*.java; then
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/soul/mobile/ToolError.java tools/ToolErrorTest.java
+java -cp "$out" app.soul.mobile.ToolErrorTest
+if grep -nE '"(Error|FAILED): " \+ e\.getMessage\(\)' app/src/*/java/app/soul/mobile/*.java \
+    mcp-app/src/main/java/app/soul/mobile/*.java; then
   echo "FAIL an error without a message would read \"null\" there (ToolError.said)"
   exit 1
 fi

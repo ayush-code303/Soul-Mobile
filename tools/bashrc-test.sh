@@ -8,7 +8,7 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 { # only the method: the rest of its class needs Android
   echo 'class Line {'
-  sed -n '/^    static String keepInBashrc(/,/^    }$/p' app/src/main/java/app/buddy/assistant/SetupActivity.java
+  sed -n '/^    static String keepInBashrc(/,/^    }$/p' app/src/main/java/app/soul/mobile/SetupActivity.java
   echo '    public static void main(String[] a) { System.out.println(keepInBashrc(a[0], a[1])); }'
   echo '}'
 } > "$out/Line.java"

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** RunKind on a computer, run by tools/run-kind-test.sh: which runs are a rule's or Check again's, also after a restart. */
 public final class RunKindTest {

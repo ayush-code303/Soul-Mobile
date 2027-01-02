@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** When the look before a touch is done once more. */
 public final class LookAgainTest {

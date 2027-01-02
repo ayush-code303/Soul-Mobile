@@ -10,14 +10,14 @@ trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/src/android/util"
 echo 'package android.util; public class Log { public static int w(String a, String b, Throwable c) { return 0; } }' > "$out/src/android/util/Log.java"
 { # only the one method: the rest of its class needs Android
-  echo 'package app.buddy.assistant; class Iso {'
-  sed -n '/ static long iso(/,/^    }$/p' app/src/main/java/app/buddy/assistant/FreeUsage.java
+  echo 'package app.soul.mobile; class Iso {'
+  sed -n '/ static long iso(/,/^    }$/p' app/src/main/java/app/soul/mobile/FreeUsage.java
   echo '}'
 } > "$out/src/Iso.java"
 javac -encoding UTF-8 -d "$out/classes" "$out/src/android/util/Log.java" "$out/src/Iso.java" \
-  app/src/main/java/app/buddy/assistant/LinuxZone.java app/src/main/java/app/buddy/assistant/LinuxPath.java tools/LinuxZoneTest.java
+  app/src/main/java/app/soul/mobile/LinuxZone.java app/src/main/java/app/soul/mobile/LinuxPath.java tools/LinuxZoneTest.java
 mkdir "$out/files"
-java -cp "$out/classes" app.buddy.assistant.LinuxZoneTest "$out/files"
+java -cp "$out/classes" app.soul.mobile.LinuxZoneTest "$out/files"
 python3 - "$out/files" <<'PY'
 import datetime, sys, zoneinfo
 bad = 0

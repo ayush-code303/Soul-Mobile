@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-java=app/src/main/java/app/buddy/assistant
+java=app/src/main/java/app/soul/mobile
 javac -encoding UTF-8 -d "$out" $java/CachePolicy.java $java/StoragePlan.java tools/PolicyTest.java tools/PlanTest.java
-java -cp "$out" app.buddy.assistant.PlanTest
-java -cp "$out" app.buddy.assistant.PolicyTest "$out/files"
+java -cp "$out" app.soul.mobile.PlanTest
+java -cp "$out" app.soul.mobile.PolicyTest "$out/files"

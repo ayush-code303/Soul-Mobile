@@ -249,7 +249,7 @@ check('  joiners that shape it are', text.includes('می\u200cخواهم 👨\u2
 
 // what the phone keeps: Clear takes what Gradle downloads, never its folder (gradle.properties), and the browser's
 // cache of web pages has a limit
-const storage = fs.readFileSync(path.join(root, 'app/src/main/java/app/buddy/assistant/Storage.java'), 'utf8');
+const storage = fs.readFileSync(path.join(root, 'app/src/main/java/app/soul/mobile/Storage.java'), 'utf8');
 const caches = (/String\[\] CACHES = \{([^}]*)\}/.exec(storage) || ['', ''])[1].match(/"[^"]*"/g).map((s) => s.slice(1, -1));
 check("Gradle's downloads are among the caches", caches.includes('root/.gradle/caches') && caches.includes('root/.gradle/wrapper/dists'), caches);
 check("Gradle's own folder isn't", !caches.some((c) => /^root\/\.gradle(\/wrapper)?\/?$/.test(c)), caches);

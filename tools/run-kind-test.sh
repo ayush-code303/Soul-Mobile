@@ -6,14 +6,14 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/RunKind.java tools/RunKindTest.java
-java -cp "$out" app.buddy.assistant.RunKindTest
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/soul/mobile/RunKind.java tools/RunKindTest.java
+java -cp "$out" app.soul.mobile.RunKindTest
 if grep -nE 'if \(.*\b(ruleRun\(|call\.rule\b|c\.rule\)).*return .*(Not (available|run|saved)|isn.t available)' \
-    app/src/*/java/app/buddy/assistant/*.java; then
+    app/src/*/java/app/soul/mobile/*.java; then
   echo "FAIL a tool that is off in a rule's run is on in Check again (Triggers.othersRun, ScreenCall.others)"
   exit 1
 fi
-if ! grep -q 'c\.others ? safety\.guardLink(' app/src/screen/java/app/buddy/assistant/ScreenTools.java; then
+if ! grep -q 'c\.others ? safety\.guardLink(' app/src/screen/java/app/soul/mobile/ScreenTools.java; then
   echo "FAIL a link that asks in a rule's run opens without asking in Check again (ScreenTools.openUrlChecked)"
   exit 1
 fi

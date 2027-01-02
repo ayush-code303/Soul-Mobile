@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** See tools/stroke-press-test.sh. A 1080 x 2400 screen at density 3, with a button 900 wide and 150 high. */
 public final class StrokePressTest {

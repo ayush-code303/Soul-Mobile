@@ -6,6 +6,6 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/watch/java/app/buddy/assistant/WatchWire.java \
-  app/src/main/java/app/buddy/assistant/WatchRules.java app/src/main/java/app/buddy/assistant/MicRules.java tools/WatchRulesTest.java
-java -cp "$out" app.buddy.assistant.WatchRulesTest
+javac -encoding UTF-8 -d "$out" app/src/watch/java/app/soul/mobile/WatchWire.java \
+  app/src/main/java/app/soul/mobile/WatchRules.java app/src/main/java/app/soul/mobile/MicRules.java tools/WatchRulesTest.java
+java -cp "$out" app.soul.mobile.WatchRulesTest

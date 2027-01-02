@@ -6,5 +6,5 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/full/java/app/buddy/assistant/HiddenMuteOps.java tools/HiddenMuteTest.java
-java -cp "$out" app.buddy.assistant.HiddenMuteTest
+javac -encoding UTF-8 -d "$out" app/src/full/java/app/soul/mobile/HiddenMuteOps.java tools/HiddenMuteTest.java
+java -cp "$out" app.soul.mobile.HiddenMuteTest

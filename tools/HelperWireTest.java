@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

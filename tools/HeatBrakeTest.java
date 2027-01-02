@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 public final class HeatBrakeTest {
     private static int checks, failed;

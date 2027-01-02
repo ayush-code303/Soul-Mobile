@@ -2,9 +2,9 @@
 # exactly what a build would. Sourced from the checkout's root; what goes into each app comes from tools/editions.list.
 
 SDK_JAR=${SDK_JAR:-$HOME/android-sdk/android-36/android.jar}
-NAMESPACE=app.buddy.assistant # the Java package of every app, so R stays app.buddy.assistant.R
+NAMESPACE=app.soul.mobile # the Java package of every app, so R stays app.soul.mobile.R
 TARGET_SDK=36
-INFO=app/src/main/java/app/buddy/assistant/BuildInfo.java
+INFO=app/src/main/java/app/soul/mobile/BuildInfo.java
 VERSION_NAME=$(sed -n 's/.*VERSION = "\(.*\)";/\1/p' "$INFO")
 VERSION_CODE=$(sed -n 's/.*VERSION_CODE = \([0-9]*\);/\1/p' "$INFO")
 
@@ -45,7 +45,7 @@ can_debug() {
 # Code runs no downloaded native models while play's Edition.DOWNLOADED_NATIVE is false (a missing field counts as
 # false), so the libraries only those models use stay out of it, as in the Gradle build (app/build.gradle.kts).
 leave_out() {
-  local edition=app/src/play/java/app/buddy/assistant/Edition.java
+  local edition=app/src/play/java/app/soul/mobile/Edition.java
   if [[ $1 == play ]] && ! grep -qE 'DOWNLOADED_NATIVE[[:space:]]*=[[:space:]]*true' "$edition"; then
     echo "libbuddystt.so libbuddyopencl.so"
   fi

@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-src=app/src/main/java/app/buddy/assistant
+src=app/src/main/java/app/soul/mobile
 javac -encoding UTF-8 -d "$out" "$src/Limits.java" "$src/AutoPlan.java" tools/LimitsTest.java tools/AutoSwitchTest.java
-java -cp "$out" app.buddy.assistant.LimitsTest linux/test/fixtures
-java -cp "$out" app.buddy.assistant.AutoSwitchTest
+java -cp "$out" app.soul.mobile.LimitsTest linux/test/fixtures
+java -cp "$out" app.soul.mobile.AutoSwitchTest

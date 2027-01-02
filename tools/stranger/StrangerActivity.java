@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import android.app.Activity;
 import android.app.Notification;
@@ -206,7 +206,7 @@ public final class StrangerActivity extends Activity {
         ComponentName n = find(this);
         if (n == null) return;
         try {
-            startActivity(new Intent().setComponent(new ComponentName(n.getPackageName(), "app.buddy.assistant.McpPairActivity")));
+            startActivity(new Intent().setComponent(new ComponentName(n.getPackageName(), "app.soul.mobile.McpPairActivity")));
             say("Started the pairing dialog: nothing of it may show.");
         } catch (RuntimeException e) {
             say("The pairing dialog: " + e);

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** Days of unlocks through FirstUnlock, with what Events keeps of a chat: the day its run was last taken. */
 public final class UnlockTest {

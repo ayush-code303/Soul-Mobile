@@ -1,5 +1,5 @@
-# The files that left app/src/main/java/app/buddy/assistant, and the folder each went to:
-#   <file> <target>       the file is app/src/<target>/java/app/buddy/assistant/<file>
+# The files that left app/src/main/java/app/soul/mobile, and the folder each went to:
+#   <file> <target>       the file is app/src/<target>/java/app/soul/mobile/<file>
 # Targets: full (the full Buddy only: github and fdroid) and screen (the screen layer, which Buddy MCP compiles too).
 # Every file listed today is where its target says. A file added here while it is still in main is one that has to
 # leave: tools/check.sh play --simulate-split compiles Buddy Code without it to count what still names it.

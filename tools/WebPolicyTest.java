@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 public class WebPolicyTest {
     public static void main(String[] args) {

@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://ghorbelhamdi.github.io/buddy-android/"
 PAGES = (("docs/GUIDE-CODE.md", "code/guide.html", "GUIDE_URL", "How to use Buddy Code: AI agents in chats on your Android phone."),
          ("docs/PRIVACY-CODE.md", "code/privacy.html", "PRIVACY_URL", "What data Buddy Code handles, where it goes and why."))
-EDITION = "app/src/play/java/app/buddy/assistant/Edition.java"
+EDITION = "app/src/play/java/app/soul/mobile/Edition.java"
 OPEN = "TO FILL IN"
 
 PAGE = """<!doctype html>

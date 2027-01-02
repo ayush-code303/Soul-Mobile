@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-src=app/src/main/java/app/buddy/assistant
-javac -encoding UTF-8 -d "$out" tools/test/untrusted/android/content/Context.java tools/test/untrusted/app/buddy/assistant/BuddyApp.java \
+src=app/src/main/java/app/soul/mobile
+javac -encoding UTF-8 -d "$out" tools/test/untrusted/android/content/Context.java tools/test/untrusted/app/soul/mobile/BuddyApp.java \
   $src/Untrusted.java $src/LinuxPath.java $src/ChatWords.java $src/ReviewWords.java tools/ChatWordsTest.java
-java -cp "$out" app.buddy.assistant.ChatWordsTest
+java -cp "$out" app.soul.mobile.ChatWordsTest

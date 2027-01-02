@@ -8,8 +8,8 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 n=0 failed=0
 check() { n=$((n + 1)); if [[ $2 != "$3" ]]; then failed=$((failed + 1)); printf 'FAIL %s\n  want: %s\n  got:  %s\n' "$1" "$3" "$2"; fi; }
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/EngineFiles.java tools/EngineFilesTest.java
-t() { java -cp "$out" app.buddy.assistant.EngineFilesTest "$@"; }
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/soul/mobile/EngineFiles.java tools/EngineFilesTest.java
+t() { java -cp "$out" app.soul.mobile.EngineFilesTest "$@"; }
 CC=$(command -v cc || command -v clang)
 
 echo checked > "$out/a"

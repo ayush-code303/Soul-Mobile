@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** Run by tools/port-hold-test.sh. */
 public final class PortHoldTest {

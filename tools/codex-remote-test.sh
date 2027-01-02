@@ -34,7 +34,7 @@ check "and it is ended" "$(gone)" gone
 
 { # only what reads the lines: the rest of the class needs Android
   echo 'class Lines {'
-  sed -n '/^    enum State /p; /^    static final class Said /,/^    }$/p' app/src/main/java/app/buddy/assistant/CodexRemote.java
+  sed -n '/^    enum State /p; /^    static final class Said /,/^    }$/p' app/src/main/java/app/soul/mobile/CodexRemote.java
   echo '    public static void main(String[] a) { Said s = new Said(); for (String l : a) { s.read(l); System.out.print(s.state() + " "); } }'
   echo '}'
 } > "$out/Lines.java"

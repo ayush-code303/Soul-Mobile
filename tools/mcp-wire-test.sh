@@ -19,12 +19,12 @@ if ! right "$jar"; then
   mv "$out/json.jar" "$jar"
 fi
 mkdir "$out/src" "$out/classes"
-echo 'package app.buddy.assistant; final class BuildInfo { static final String VERSION = "1"; static final int VERSION_CODE = 1; }' \
+echo 'package app.soul.mobile; final class BuildInfo { static final String VERSION = "1"; static final int VERSION_CODE = 1; }' \
   >"$out/src/BuildInfo.java"
-main=app/src/main/java/app/buddy/assistant pair=app/src/pair/java/app/buddy/assistant
+main=app/src/main/java/app/soul/mobile pair=app/src/pair/java/app/soul/mobile
 javac -encoding UTF-8 -cp "$jar" -d "$out/classes" "$out/src/BuildInfo.java" "$main"/RunControl.java "$main"/ToolMerge.java "$main"/Risk.java \
-  "$pair"/McpProtocol.java "$pair"/McpPipe.java "$pair"/McpOutbox.java mcp-app/src/main/java/app/buddy/assistant/McpSession.java \
-  mcp-app/src/main/java/app/buddy/assistant/RiskHold.java \
-  $(find app/src/play/java -name CallTable.java) app/src/play/java/app/buddy/assistant/McpWire.java app/src/play/java/app/buddy/assistant/LentControl.java \
+  "$pair"/McpProtocol.java "$pair"/McpPipe.java "$pair"/McpOutbox.java mcp-app/src/main/java/app/soul/mobile/McpSession.java \
+  mcp-app/src/main/java/app/soul/mobile/RiskHold.java \
+  $(find app/src/play/java -name CallTable.java) app/src/play/java/app/soul/mobile/McpWire.java app/src/play/java/app/soul/mobile/LentControl.java \
   tools/McpWireTest.java
-java -cp "$jar:$out/classes" app.buddy.assistant.McpWireTest
+java -cp "$jar:$out/classes" app.soul.mobile.McpWireTest

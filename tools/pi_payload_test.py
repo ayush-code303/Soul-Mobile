@@ -18,7 +18,7 @@ ERROR = json.dumps({'message': MESSAGE, 'type': 'invalid_request_error', 'param'
 def compile_relay(tmp):
     # Exercise the actual Java error path without Android. ANDROID_JSON_JAR is
     # com.vaadin.external.google:android-json:0.0.20131108.vaadin1.
-    source = (ROOT / 'app/src/main/java/app/buddy/assistant/Relay.java').read_text()
+    source = (ROOT / 'app/src/main/java/app/soul/mobile/Relay.java').read_text()
     methods = source[source.index('    static String hideKey'):source.index('    private static String read(')]
     expression = source.split('byte[] said = ', 1)[1].split(';', 1)[0].replace('read(in)', 'body')
     harness = tmp / 'Probe.java'

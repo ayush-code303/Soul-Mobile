@@ -6,6 +6,6 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" tools/test/json/org/json/*.java app/src/main/java/app/buddy/assistant/TeamEffort.java \
+javac -encoding UTF-8 -d "$out" tools/test/json/org/json/*.java app/src/main/java/app/soul/mobile/TeamEffort.java \
   tools/TeamEffortTest.java
-java -cp "$out" app.buddy.assistant.TeamEffortTest
+java -cp "$out" app.soul.mobile.TeamEffortTest

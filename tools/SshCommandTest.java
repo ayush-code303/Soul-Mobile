@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** Run by tools/ssh-command-test.sh: prints the command, or the key read from a .pub file's text. */
 public final class SshCommandTest {

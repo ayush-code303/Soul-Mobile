@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;

@@ -9,7 +9,7 @@ pass	cd /x && pnpm install
 pass	the --pm install flag
 pass	pm installed it
 pass	gadb connect
-pass	app.buddy.assistant
+pass	app.soul.mobile
 pass	content://media/external
 pass	takeScreenshotOfPage
 fail	pm install -r a.apk

@@ -41,8 +41,8 @@ Also ensure:
 - All modified XML files parse cleanly with no UTF-8 BOM.
 - Inline `<script>` changes in `app/src/main/assets/web/index.html` pass `node --check`.
 - Never commit keystores (`.jks`, `.keystore`), passwords, API tokens, or `__pycache__/` files.
-- Never lower `VERSION_CODE` in `app/src/main/java/app/buddy/assistant/BuildInfo.java`.
-- Keep changes focused and preserve existing internal identifiers (`app.buddy.assistant`, `~/.buddy`, `buddy-run`, `ssh buddy`).
+- Never lower `VERSION_CODE` in `app/src/main/java/app/soul/mobile/BuildInfo.java`.
+- Keep changes focused and preserve existing internal identifiers (`app.soul.mobile`, `~/.buddy`, `buddy-run`, `ssh buddy`).
 - **No AI co-author trailers** in commit messages.
 
 ## Bug Reports & Feature Requests

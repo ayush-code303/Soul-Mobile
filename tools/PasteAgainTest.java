@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** When a paste that did nothing is tried again. */
 public final class PasteAgainTest {

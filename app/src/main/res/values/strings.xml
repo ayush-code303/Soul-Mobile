@@ -409,7 +409,7 @@
     <string name="notice_reply_background">Android didn\'t let Soul start in the background. Open the chat to send it.</string>
     <!-- Name of a notification category in Android's settings, and what it is for. -->
     <string name="notice_reply_channel">Answers to your replies</string>
-    <string name="notice_reply_channel_description">Vibrates when a chat answers what you wrote from a notification or a watch.</string>
+    <string name="notice_reply_channel_description">Vibrates when a chat answers what you wrote from a notification.</string>
 
     <!-- Chat options: Schedule (the chat's scheduled task: Buddy sends its message at set times) -->
     <!-- Chat options: section title and the title of its sheet: the chat's scheduled task. Keep short. -->
@@ -1467,11 +1467,11 @@
     <string name="setup_rules_short">What to do when a notification arrives</string>
     <!-- Settings switch, off at first. "Reply" in its explanation is the button notice_reply. -->
     <string name="setup_notice_reply">Reply from notifications</string>
-    <string name="setup_notice_reply_info">The notification of a chat\'s answer or question gets a Reply button. It works from a paired watch too, and while the phone is locked. While this is on, any app with notification access can write to Soul as well.</string>
-    <string name="setup_notice_reply_short">Also from a watch. Apps that read notifications could then write to Soul</string>
+    <string name="setup_notice_reply_info">The notification of a chat\'s answer or question gets a Reply button, even while the phone is locked. While this is on, any app with notification access can write to Soul as well.</string>
+    <string name="setup_notice_reply_short">Apps that read notifications could also write to Soul</string>
     <!-- Settings switch: whether new chats start with Linux tools (chat_linux_tools); each chat can change it. -->
     <string name="setup_dev_mode">Linux tools in new chats</string>
-    <string name="setup_dev_mode_info">Linux tools let the agent run commands, install packages and edit files in ~/.Soul/work, so it can build apps. New chats start with this setting; each chat can change it under its title.</string>
+    <string name="setup_dev_mode_info">Linux tools let the agent run commands, install packages and edit files in ~/.buddy/work, so it can build apps. New chats start with this setting; each chat can change it under its title.</string>
     <string name="setup_dev_mode_short">Best left off: turn it on in the chats that need it</string>
     <string name="setup_agents_tap">Let agents tap Soul\'s screens</string>
     <!-- "App permissions" is the name of a screen in Buddy. -->
@@ -2335,7 +2335,7 @@
     <string name="chat_incognito_restoring">A backup is being restored. Turn incognito on after that.</string>
     <!-- Chat options: whether the files sent to the chat's Linux tools (issue #76) stay after the chat. -->
     <string name="chat_linux_files_keep">Keep files sent to Linux tools after the chat</string>
-    <string name="chat_linux_files_keep_info">When the chat is deleted, they move to ~/.Soul/work/incoming instead of going with it</string>
+    <string name="chat_linux_files_keep_info">When the chat is deleted, they move to ~/.buddy/work/incoming instead of going with it</string>
     <string name="chat_lite">Lite mode</string>
     <string name="models_context">%1$s context</string>
     <string name="models_chip_context">%1$d%% context</string>

@@ -5,7 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/full/java/app/buddy/assistant/FixedPort.java tools/FixedPortTest.java
+javac -encoding UTF-8 -d "$out" app/src/full/java/app/soul/mobile/FixedPort.java tools/FixedPortTest.java
 mkdir "$out/bin"
 # STATE: what the fixed port answers (device from the third look on, or always the same word)
 cat > "$out/bin/adb" <<'ADB'
@@ -24,7 +24,7 @@ chmod +x "$out/bin/adb" "$out/bin/sleep"
 failed=0 checks=0
 run() { # run <open|close> <state> [late]
   rm -f "$out/calls" "$out/n"
-  java -cp "$out" app.buddy.assistant.FixedPortTest "$1" > "$out/lines"
+  java -cp "$out" app.soul.mobile.FixedPortTest "$1" > "$out/lines"
   OUT=$out STATE=$2 LATE=${3:-1} PATH="$out/bin:$PATH" sh "$out/lines" | tr '\n' ' '
 }
 check() { # check <what> <got> <wanted>

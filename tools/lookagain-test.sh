@@ -6,5 +6,5 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/screen/java/app/buddy/assistant/LookAgain.java tools/LookAgainTest.java
-java -cp "$out" app.buddy.assistant.LookAgainTest
+javac -encoding UTF-8 -d "$out" app/src/screen/java/app/soul/mobile/LookAgain.java tools/LookAgainTest.java
+java -cp "$out" app.soul.mobile.LookAgainTest

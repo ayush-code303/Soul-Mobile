@@ -6,5 +6,5 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/screen/java/app/buddy/assistant/{StrokePress,BlindTaps}.java tools/StrokePressTest.java
-java -cp "$out" app.buddy.assistant.StrokePressTest
+javac -encoding UTF-8 -d "$out" app/src/screen/java/app/soul/mobile/{StrokePress,BlindTaps}.java tools/StrokePressTest.java
+java -cp "$out" app.soul.mobile.StrokePressTest

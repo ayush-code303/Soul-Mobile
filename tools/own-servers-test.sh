@@ -8,7 +8,7 @@
 #   tools/own-servers-test.sh
 set -eu
 cd "$(dirname "$0")/.."
-src=app/src/main/java/app/buddy/assistant
+src=app/src/main/java/app/soul/mobile
 jar=${XDG_CACHE_HOME:-$HOME/.cache}/buddy-tests/json-20240303.jar
 [ -f "$jar" ] || bash tools/mcp-wire-test.sh
 out=$(mktemp -d)
@@ -64,7 +64,7 @@ echo 'package android.content; public class Context { public Context getApplicat
 echo 'package android.os; public class Looper { public static Looper getMainLooper() { return null; } }' > "$out/mcp/b/Looper.java"
 echo 'package android.os; public class Handler { public Handler(Looper l) { } public boolean postDelayed(Runnable r, long ms) { return true; } }' > "$out/mcp/b/Handler.java"
 cat > "$out/mcp/b/Stand.java" <<'JAVA'
-package app.buddy.assistant;
+package app.soul.mobile;
 import android.content.Context;
 import java.util.*;
 final class BuildInfo { static final String VERSION = "1"; }
@@ -103,7 +103,7 @@ final class LinuxPath {
 }
 JAVA
 cat > "$out/mcp/b/Lists.java" <<'JAVA'
-package app.buddy.assistant;
+package app.soul.mobile;
 import android.content.Context;
 import org.json.*;
 import java.io.*;
@@ -232,4 +232,4 @@ for line in iter(sys.stdin.readline, ""):
 PY
 mkdir "$out/lists"
 javac -encoding UTF-8 -XDsuppressNotes -nowarn -XDignore.symbol.file -cp "$jar" -d "$out/lists" "$out"/mcp/b/*.java "$src"/McpServers.java "$src"/McpLocal.java "$src"/McpStdio.java
-java -cp "$out/lists:$jar" app.buddy.assistant.Lists "$(command -v python3)" "$out/server.py" "$out/runs.log"
+java -cp "$out/lists:$jar" app.soul.mobile.Lists "$(command -v python3)" "$out/server.py" "$out/runs.log"

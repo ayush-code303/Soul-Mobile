@@ -13,7 +13,7 @@
 # class an inlined constant comes from in the constant pool (static final int PORT = Edition.PORT compiles to the same
 # 8765, with Edition in the pool), and the entry can turn a later ldc into an ldc_w; d8 drops both.
 #   --allow Guard ...      classes that may be added, removed or differ; a name covers its inner classes, and a name
-#                          without a package is in app.buddy.assistant
+#                          without a package is in app.soul.mobile
 #   --map Old=New ...      a class renamed from Old to New: compared under its new name, and a class that differs only
 #                          in naming it (javap -v equal after the rename) counts as the same. A nested class that
 #                          becomes a top-level one (Bubble$Kind=Kind) leaves its users' InnerClasses attribute and
@@ -45,25 +45,25 @@ usage() {
 # string that moves to another res folder and one that is renamed (the old name gone, the new one sorting elsewhere)
 # leave a class that uses neither unchanged, and only the class that names the renamed string and R$string differ.
 self_test() {
-  local t repo out failed=0 p=app/src/main/java/app/buddy/assistant
+  local t repo out failed=0 p=app/src/main/java/app/soul/mobile
   t=$(mktemp -d "${TMPDIR:-/tmp}/same-classes-test.XXXXXX") || return 1
   repo=$t/repo
   mkdir -p "$repo/tools" "$repo/$p" "$repo/app/src/main/res/values" "$repo/app/src/full/res/values"
   cp "$ROOT"/tools/{same-classes.sh,build-steps.sh,editions.py,manifest.py} "$repo/tools/"
-  printf '%s\n' 'id github app.buddy.assistant' 'apk github build/github.apk' 'min-sdk github 30' 'java app/src/main/java github' \
+  printf '%s\n' 'id github app.soul.mobile' 'apk github build/github.apk' 'min-sdk github 30' 'java app/src/main/java github' \
     'res app/src/main/res github' 'res app/src/full/res github' 'manifest app/src/main/AndroidManifest.xml github' \
     >"$repo/tools/editions.list"
   printf '%s\n' '<manifest xmlns:android="http://schemas.android.com/apk/res/android">' \
     '    <application android:label="@string/app_name"/>' '</manifest>' >"$repo/app/src/main/AndroidManifest.xml"
-  printf '%s\n' 'package app.buddy.assistant;' \
+  printf '%s\n' 'package app.soul.mobile;' \
     'final class BuildInfo { static final String VERSION = "1"; static final int VERSION_CODE = 1; }' >"$repo/$p/BuildInfo.java"
   strings_xml() { # a values file with these names, each its own text
     printf '<resources>\n'; for n in $1; do printf '    <string name="%s">%s</string>\n' "$n" "$n"; done; printf '</resources>\n'
   }
   strings_xml "app_name b_close c_moves d_stays e_after" >"$repo/app/src/main/res/values/strings.xml"
-  printf '%s\n' 'package app.buddy.assistant;' \
+  printf '%s\n' 'package app.soul.mobile;' \
     'class Uses { int[] all = {R.string.b_close, R.string.c_moves, R.string.d_stays, R.string.e_after}; }' >"$repo/$p/Uses.java"
-  printf '%s\n' 'package app.buddy.assistant;' \
+  printf '%s\n' 'package app.soul.mobile;' \
     'class Other { int[] some = {R.string.c_moves, R.string.d_stays, R.string.e_after}; }' >"$repo/$p/Other.java"
   (cd "$repo" && git init -q && git add -A && git -c user.name=test -c user.email=test@invalid commit -qm base) || return 1
 
@@ -77,8 +77,8 @@ self_test() {
   sed -i 's/R\.string\.b_close/R.string.z_close/' "$repo/$p/Uses.java"
   out=$(cd "$repo" && bash tools/same-classes.sh HEAD github --allow Uses R 2>&1)
   if [[ $(sed -n '/^differing (/,/^[a-zR]/p' <<<"$out" | grep -c '^  app') != 2 ]] \
-      || ! grep -qx '  app.buddy.assistant.Uses  \[allowed\]' <<<"$out" \
-      || ! grep -qx '  app.buddy.assistant.R\$string  \[allowed\]' <<<"$out" || ! grep -q '^RESULT: PASS$' <<<"$out"; then
+      || ! grep -qx '  app.soul.mobile.Uses  \[allowed\]' <<<"$out" \
+      || ! grep -qx '  app.soul.mobile.R\$string  \[allowed\]' <<<"$out" || ! grep -q '^RESULT: PASS$' <<<"$out"; then
     echo "  a moved and a renamed string: other classes than Uses and R\$string differ"; failed=1
   fi
   out=$(cd "$repo" && bash tools/same-classes.sh HEAD github 2>&1)
@@ -245,7 +245,7 @@ import difflib, filecmp, os, re, subprocess, sys
 
 work, ref, app, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 allow, maps = sys.argv[5:5 + n], [m.split("=", 1) for m in sys.argv[5 + n:]]
-full = lambda c: c.replace("/", ".") if "." in c or "/" in c else "app.buddy.assistant." + c
+full = lambda c: c.replace("/", ".") if "." in c or "/" in c else "app.soul.mobile." + c
 allow = [full(a) for a in allow]
 maps = [(full(o), full(w)) for o, w in maps]
 
@@ -276,8 +276,8 @@ def rewrite(text):
     return text
 
 
-# an InnerClasses entry's class: "  static final #184= #8 of #182;  // Kind=class app/buddy/assistant/Bubble$Kind of
-# class app/buddy/assistant/Bubble", or "  #809;  // class app/buddy/assistant/ChatHub$1" for an anonymous class
+# an InnerClasses entry's class: "  static final #184= #8 of #182;  // Kind=class app/soul/mobile/Bubble$Kind of
+# class app/soul/mobile/Bubble", or "  #809;  // class app/soul/mobile/ChatHub$1" for an anonymous class
 INNER_CLASS = re.compile(r"// (?:\S+=)?class (\S+)")
 
 

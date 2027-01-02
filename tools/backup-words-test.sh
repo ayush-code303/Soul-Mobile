@@ -9,6 +9,6 @@ jar=${XDG_CACHE_HOME:-$HOME/.cache}/buddy-tests/json-20240303.jar
 [ -f "$jar" ] || bash tools/mcp-wire-test.sh
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -cp "$jar" -d "$out" app/src/main/java/app/buddy/assistant/BackupWords.java \
-  app/src/main/java/app/buddy/assistant/BackupChats.java tools/BackupWordsTest.java
-java -cp "$out:$jar" app.buddy.assistant.BackupWordsTest
+javac -encoding UTF-8 -cp "$jar" -d "$out" app/src/main/java/app/soul/mobile/BackupWords.java \
+  app/src/main/java/app/soul/mobile/BackupChats.java tools/BackupWordsTest.java
+java -cp "$out:$jar" app.soul.mobile.BackupWordsTest

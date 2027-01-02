@@ -10,7 +10,7 @@ jar=${XDG_CACHE_HOME:-$HOME/.cache}/buddy-tests/json-20240303.jar
 [ -f "$jar" ] || bash tools/mcp-wire-test.sh
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-echo 'package app.buddy.assistant; final class BuildInfo { static final String VERSION = "1"; }' > "$out/BuildInfo.java"
+echo 'package app.soul.mobile; final class BuildInfo { static final String VERSION = "1"; }' > "$out/BuildInfo.java"
 cat > "$out/server.py" <<'PY'
 import json, os, sys, time
 def send(o, end="\n"):
@@ -74,5 +74,5 @@ for line in iter(sys.stdin.readline, ""):
             sys.stdout.write('{"jsonrpc": "2.0", "id": 4, "result": {"text": "somebody else\'s'); sys.stdout.flush()
             os._exit(1)
 PY
-javac -encoding UTF-8 -cp "$jar" -d "$out" "$out/BuildInfo.java" app/src/main/java/app/buddy/assistant/McpStdio.java tools/McpStdioTest.java
-java -cp "$jar:$out" app.buddy.assistant.McpStdioTest "$(command -v sh)" "$(command -v python3)" "$out/server.py" "$out"
+javac -encoding UTF-8 -cp "$jar" -d "$out" "$out/BuildInfo.java" app/src/main/java/app/soul/mobile/McpStdio.java tools/McpStdioTest.java
+java -cp "$jar:$out" app.soul.mobile.McpStdioTest "$(command -v sh)" "$(command -v python3)" "$out/server.py" "$out"

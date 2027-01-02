@@ -37,7 +37,7 @@ if (( ${#FILES[@]} == 0 )); then
     [[ $target == screen ]] || continue
     found=
     for dir in main full screen; do
-      p=app/src/$dir/java/app/buddy/assistant/$file
+      p=app/src/$dir/java/app/soul/mobile/$file
       if [[ -f $p ]]; then FILES+=("$p"); found=1; break; fi
     done
     [[ -n $found ]] || echo "boundary: $file (tools/move-list.txt) is in none of main, full or screen" >&2

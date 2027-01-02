@@ -3,7 +3,7 @@ plugins {
 }
 
 // Version lives in BuildInfo.java so the Gradle and on-device (build.sh) builds always agree.
-val buildInfo = file("src/main/java/app/buddy/assistant/BuildInfo.java").readText()
+val buildInfo = file("src/main/java/app/soul/mobile/BuildInfo.java").readText()
 val appVersionName = Regex("""VERSION = "([^"]+)"""").find(buildInfo)!!.groupValues[1]
 val appVersionCode = Regex("""VERSION_CODE = (\d+)""").find(buildInfo)!!.groupValues[1].toInt()
 
@@ -40,7 +40,7 @@ fun engine(paths: List<String>, sub: String) = paths.map { "$it/$sub" }
 // Buddy Code runs no downloaded native models while play's Edition.DOWNLOADED_NATIVE is false (a missing field counts
 // as false, as in tools/guard.py), so the libraries only those models use stay out of it. The Hexagon module, built
 // for the phone's DSP rather than its CPU, never goes to Play.
-val playDownloadsNative = file("src/play/java/app/buddy/assistant/Edition.java").let {
+val playDownloadsNative = file("src/play/java/app/soul/mobile/Edition.java").let {
     it.isFile && Regex("""\bDOWNLOADED_NATIVE\s*=\s*true\b""").containsMatchIn(it.readText())
 }
 val playLeavesOut = listOf("libbuddy_q8_skel.so") +
@@ -53,7 +53,7 @@ android {
             useLegacyPackaging = true
         }
     }
-    namespace = "app.buddy.assistant"
+    namespace = "app.soul.mobile"
     compileSdk = 36
 
     defaultConfig {

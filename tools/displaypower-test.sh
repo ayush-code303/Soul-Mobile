@@ -7,6 +7,6 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-src=app/src/full/java/app/buddy/assistant
+src=app/src/full/java/app/soul/mobile
 javac -encoding UTF-8 -d "$out" $src/DisplayPower.java $src/ShellAssociation.java tools/DisplayPowerTest.java
-java -cp "$out" app.buddy.assistant.DisplayPowerTest
+java -cp "$out" app.soul.mobile.DisplayPowerTest

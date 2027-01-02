@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** What is kept of a failed install's error, as tools/install-note-test.sh runs it. */
 public final class InstallNoteTest {
@@ -21,9 +21,9 @@ public final class InstallNoteTest {
         is(null, "");
         is("  \n ", "");
         // no folder of this phone
-        is("/data/user/0/app.buddy.assistant/files/linux/alpine/root/.local: No space", "~/root/.local: No space");
+        is("/data/user/0/app.soul.mobile/files/linux/alpine/root/.local: No space", "~/root/.local: No space");
         is("open '/data/data/app.buddy.code/files/x' failed", "open '~/x' failed");
-        is("/data/user/10/app.buddy.assistant: denied", "~: denied");
+        is("/data/user/10/app.soul.mobile: denied", "~: denied");
         is("rm: /root/.npm/_cacache, '/root': busy", "rm: ~/.npm/_cacache, '~': busy");
         // nothing that signs in
         is("GET https://me:s3cret@mirror.example/x failed", "GET https://…@mirror.example/x failed");

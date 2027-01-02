@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../app/src/main/java/app/buddy/assistant/Theme.java")
+SOURCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../app/src/main/java/app/soul/mobile/Theme.java")
 GROUNDS = ("page", "card", "inner card")
 INKS = ("TEXT", "TEXT2", "MUTED", "OK", "ERR", "WARN")
 

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /**
  * SlotProgress on a computer: llama.cpp's /slots answers and its log, as its builds b12800 and b13583 write them, and the

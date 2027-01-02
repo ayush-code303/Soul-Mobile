@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /** The checks of tools/runends-test.sh: what still comes of a run that is over doesn't end the next one. */
 public final class RunEndsTest {

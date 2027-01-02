@@ -229,17 +229,17 @@ def self_test():
 
         base = file("base.xml", SELF_TEST_BASE)
         add = file("add.xml", SELF_TEST_ADD)
-        out = build("app.buddy.assistant", "app.buddy.code", base, [add])
+        out = build("app.soul.mobile", "app.buddy.code", base, [add])
         root = ET.fromstring(out)
         app = root.find("application")
         names = [c.get(NAME) for c in children(app)]
         alias = app.find("activity-alias")
         check("package= is the application id", root.get("package") == "app.buddy.code")
         check("activity-alias targetActivity is written in full",
-              alias.get("{%s}targetActivity" % ANDROID) == "app.buddy.assistant.AssistActivity")
+              alias.get("{%s}targetActivity" % ANDROID) == "app.soul.mobile.AssistActivity")
         check("relative and bare class names are written in full",
-              names[:3] == ["app.buddy.assistant.AssistActivity", "app.buddy.assistant.AssistButtons",
-                            "app.buddy.assistant.Plain"] and app.get(NAME) == "app.buddy.assistant.App")
+              names[:3] == ["app.soul.mobile.AssistActivity", "app.soul.mobile.AssistButtons",
+                            "app.soul.mobile.Plain"] and app.get(NAME) == "app.soul.mobile.App")
         check("meta-data names stay as they are", "some.key" in names)
         check("${applicationId} is replaced",
               app.find("provider").get("{%s}authorities" % ANDROID) == "app.buddy.code.files")
@@ -250,18 +250,18 @@ def self_test():
               and children(root)[1].tag == "uses-permission")
         check("the added queries intent joins the base's queries",
               len(root.findall("queries")) == 1 and len(root.find("queries")) == 2)
-        check("the added service comes last in the application", names[-1] == "app.buddy.assistant.Extra")
+        check("the added service comes last in the application", names[-1] == "app.soul.mobile.Extra")
 
         def fails(what, adds, base_text=SELF_TEST_BASE):
             try:
-                build("app.buddy.assistant", "app.buddy.code", file("b.xml", base_text), adds)
+                build("app.soul.mobile", "app.buddy.code", file("b.xml", base_text), adds)
             except ManifestError as e:
                 check(what + " (" + str(e).split(": ", 1)[-1] + ")", True)
                 return
             check(what, False)
 
         fails("an activity declared twice fails",
-              [file("dup.xml", SELF_TEST_ADD.replace(".Extra", "app.buddy.assistant.Plain")
+              [file("dup.xml", SELF_TEST_ADD.replace(".Extra", "app.soul.mobile.Plain")
                     .replace("<service", "<activity"))])
         fails("a uses-permission declared twice fails",
               [file("dup2.xml", SELF_TEST_ADD.replace("CAMERA", "INTERNET"))])
@@ -276,8 +276,8 @@ def self_test():
         fails("an unknown placeholder fails", [], SELF_TEST_BASE.replace("${applicationId}", "${other}"))
 
         empty = file("empty.xml", '<manifest xmlns:android="http://schemas.android.com/apk/res/android" />\n')
-        plain = build("app.buddy.assistant", "app.buddy.assistant", base, [empty])
-        again = build("app.buddy.assistant", "app.buddy.assistant", base, [])
+        plain = build("app.soul.mobile", "app.soul.mobile", base, [empty])
+        again = build("app.soul.mobile", "app.soul.mobile", base, [])
         check("an empty addition changes nothing", plain == again)
     print("self-test %s" % ("passed" if not failures else "FAILED: %d" % len(failures)))
     return 0 if not failures else 1

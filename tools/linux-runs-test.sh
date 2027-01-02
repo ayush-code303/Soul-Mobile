@@ -8,7 +8,7 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/LinuxRuns.java tools/LinuxRunsTest.java
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/soul/mobile/LinuxRuns.java tools/LinuxRunsTest.java
 mkdir "$out/session"
 # Android starts an app's programs with these signals blocked (SigBlk in /proc/<pid>/status), and they stay so
 cat > "$out/as-app.py" <<'PY'
@@ -43,4 +43,4 @@ PY
   # (its command line as proot's: python3 under that name takes the script from its options)
   printf '%s "%s" /lib/libproot.so "%s" /usr/bin/env -i "$@"\n' "$as_app" "$(command -v python3)" "$out/proot.py" > "$out/run"
 fi
-java -cp "$out" app.buddy.assistant.LinuxRunsTest "$out/run" "$out/session"
+java -cp "$out" app.soul.mobile.LinuxRunsTest "$out/run" "$out/session"

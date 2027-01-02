@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.soul.mobile;
 
 /**
  * SecretField on a computer, run by tools/secret-field-test.sh: the fields that are the user's to fill in, and those that
