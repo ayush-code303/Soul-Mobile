@@ -5,6 +5,17 @@ The visible version name restarts at **`v1.0`** for the public open-source & Ori
 
 ---
 
+## [v1.3] — 2027-01-02
+
+*Complete `app.soul.mobile` package separation & Watch UI removal (Android `versionCode 108`).*
+
+- **Full package & namespace separation:** renamed Java package, Gradle `namespace`, shortcuts, `tools/` scripts, and `native/pty.c` JNI exports (`Java_app_soul_mobile_Pty_*`) from `app.buddy.assistant` to `app.soul.mobile` (544 files).
+- **Removed Watch Buddy UI & startup:** removed Watch pairing section from **Other devices**, stopped counting Watch devices in **Tools** / **Other devices** summaries, stopped starting Bluetooth `WatchLink` on boot/check, and removed Watch-only Bluetooth/battery permission prompts.
+- **Audit & string fixes:** fixed 3 wrong `~/.Soul/work` folder path descriptions in `strings.xml` back to `~/.buddy/work`, replaced `com.buddyapps.flappy` example in `SideloadTools.java` with `com.example.myapp`, and updated clipboard labels in **Other devices** to `Soul` / `Soul key`.
+- **In-place upgrade:** signed with the same permanent RSA-4096 release key as `v1.0`–`v1.2`. Chats, settings, sign-ins, and Linux data stay intact; re-enable **Accessibility** / **Notification access** once after upgrading due to the new `app.soul.mobile` service class path.
+
+---
+
 ## [v1.2] — 2026-12-31
 
 *Stable Antigravity (`agy`) sign-in detection & token storage fix (Android `versionCode 107`).*
